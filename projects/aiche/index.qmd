@@ -8,13 +8,17 @@ categories: [optimization, python, automation]
 
 ::: {.project-meta}
 **Type:** Constrained optimization<br>
-**Tools:** Python, local search, Excel output<br>
+**Tools:** Python, local search<br>
 **Output:** A repeatable workbook for forming balanced mentorship groups
 :::
 
-Forming mentorship groups by hand gets difficult quickly. Each person can fit with several others, but the groups still have to respect role counts, locked pairings, and the requirement that every person appears exactly once. With my set of 32 mentors and 47 mentees, the number of possible assignments was too large to inspect manually.
+::: {.project-links}
+[View the source on GitHub](https://github.com/kylecapybara/mentorship-clusters/)
+:::
 
-I built a Python pipeline that turn the response workbook into an interest-based grouping. It cleans the responses, scores possible groups, searches across several feasible group shapes, and writes the result back to a formatted Excel workbook with tabs for parsed people, groups, group details, locked pairings, and exceptions.
+When I was first elected as the academic chair of UD's AIChE chapter I had the idea of making mentorship groupings based on career intents / interests. So, when I made the sign up form I added check boxes with all sorts of interests in ChemE (materials, process controls, process saftey, etc) and check boxes with career intents (consulting, grad school, R&D, etc). However, once I got 99 responses I realised forming groups by hand was going to be quite difficult. Each person can fit with several others, but the groups still have to respect role counts, locked pairings, and the requirement that every person appears exactly once. The number of possible assignments was too large to inspect manually.
+
+So, I built a Python pipeline that turn the response workbook into an interest-based grouping. It cleans the responses, scores possible groups, searches across several feasible group shapes, and writes the result back to a Excel workbook with tabs for parsed people, groups, group details, locked pairings, and exceptions. The search is greatly inspired by Lloyd's algorithm (from k-means, for the data scientists reading this). Really, the challenge arises because all of the check boxes are on or off. Maybe future forms can have sliders where students can quantify how much they identify with a label. 
 
 ## The Lloyd-style part
 
@@ -27,10 +31,10 @@ This project has a similar loop:
 
 1. Start with a complete assignment that obeys the available mentor and mentee counts.
 2. Score each group using the interests shared by its members.
-3. Try swapping people between groups, keeping mentors in mentor slots and mentees in mentee slots.
+3. Swap people between groups, keeping mentors in mentor slots and mentees in mentee slots.
 4. Keep the best improving swap, then repeat until a full pass finds no improvement.
 
-The main difference is that a group's "center" is implicit. It is the combination of interests represented by the people in that group. A swap changes that combination, so the pipeline can evaluate whether both affected groups become better. The algorithm never needs to invent a synthetic person who represents the average interest profile.
+The main difference (issue?) is that a group's "center" is implicit. It is the combination of interests represented by the people in that group. A swap changes that combination, so the pipeline can evaluate whether both affected groups become better. The algorithm never needs to invent a synthetic person who represents the average interest profile.
 
 ## Scoring a group
 
@@ -53,6 +57,10 @@ That combination is useful because the local search can find a strong neighborho
 
 ## Result
 
-For the current response set, the pipeline forms 17 groups: 15 groups with 2 mentors and 3 mentees, plus 2 one-to-one groups. All 47 mentees are assigned, and the workbook reports no unassigned mentees.
+For the current response set, the pipeline forms 17 groups: 15 groups with 2 mentors and 3 mentees, plus 2 one-to-one groups. All 47 mentees are assigned.
 
-This was overall a successful POC that you can treat group formation as constrained clustering and then use a Lloyd-like local search to make the problem manageable. The output is repeatable, inspectable, and easy (quick!!) to regenerate when another response arrives. When I originally just told an LLM (Mistral Vibe inside opencode) something along the lines of 'make a python pipeline to make the best groups' it tried to make a manual search through all possibilities!
+This was overall a successful proof of concept that you can treat group formation as constrained clustering and then use a Lloyd-like local search to make the problem manageable. The output is repeatable, inspectable, and easy (quick!!) to regenerate when another response arrives. 
+
+When I originally just told an LLM (Mistral Vibe inside opencode) something along the lines of 'make a python pipeline to make the best groups' it tried to make a manual search through all possibilities... So for now, my toy idea of treating it like k-means beats out a really cheap LLM.
+
+
