@@ -29,14 +29,6 @@ I'm a chemical engineering student at the University of Delaware who builds tool
 ::: {.portfolio-grid}
 
 ::: {.portfolio-card}
-### [PFD TikZ Studio](projects/pfd%20maker%20v2/index.html)
-
-A browser-based editor for drawing chemical engineering process-flow diagrams and exporting editable TikZ code.
-
-[Open the app](https://kylecapybara.github.io/pfd-tikz-studio/) · [View source](https://github.com/kylecapybara/pfd-tikz-studio)
-:::
-
-::: {.portfolio-card}
 ### [Equilibrium Pressure Extractor](projects/pressure%20tool/index.html)
 
 A client-side tool for turning vapor-liquid equilibrium pressure signals into marked regions, statistics, and exportable results.
