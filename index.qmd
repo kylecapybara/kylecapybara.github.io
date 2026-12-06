@@ -12,7 +12,7 @@ about:
         - icon: instagram
           text: Instagram
           url: https://www.instagram.com/kylethedonut/
-image: assets/images/R0001528.png
+image: assets/images/R0001528.webp
 image-alt: "Portrait of Kyle Wodehouse"
 description: "Portfolio of Kyle Wodehouse, a chemical engineering student building scientific tools and studying polymer systems."
 comments: false
