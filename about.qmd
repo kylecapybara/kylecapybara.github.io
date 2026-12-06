@@ -1,6 +1,5 @@
 ---
 title: "About"
-description: "About Kyle Wodehouse, a chemical engineering student focused on polymer science, data analysis, and scientific computing."
 about:
   template: jolla
   links:

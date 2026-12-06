@@ -37,22 +37,37 @@ body {
   letter-spacing: 0.01em;
 }
 
-.quarto-about-trestles .about-contents,
-.quarto-about-jolla .about-contents {
+.quarto-about-trestles .about-contents {
   max-width: none;
 }
 
-.quarto-about-jolla {
+/* About page (jolla template): the template's own rules are div.quarto-about-jolla,
+   so these selectors use the same prefix to win on specificity. */
+body div.quarto-about-jolla {
   align-items: flex-end;
 }
 
-.quarto-about-jolla .quarto-title h1.title,
-.quarto-about-jolla .quarto-title .description,
-.quarto-about-jolla main {
+body div.quarto-about-jolla .about-contents {
+  max-width: none;
+}
+
+body div.quarto-about-jolla .about-image {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+body div.quarto-about-jolla .quarto-title h1.title,
+body div.quarto-about-jolla .quarto-title .description,
+body div.quarto-about-jolla main {
   text-align: right;
 }
 
-.quarto-about-jolla .about-links {
+body div.quarto-about-jolla .about-sep {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+body div.quarto-about-jolla .about-links {
   align-self: flex-end;
 }
 
