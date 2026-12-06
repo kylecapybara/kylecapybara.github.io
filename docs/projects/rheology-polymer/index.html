@@ -207,6 +207,7 @@ window.Quarto = {
   <li><a href="#supplemental-tooling-study-die-bore" id="toc-supplemental-tooling-study-die-bore" class="nav-link" data-scroll-target="#supplemental-tooling-study-die-bore">Supplemental Tooling Study: Die Bore</a></li>
   </ul></li>
   <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a></li>
+  <li><a href="#code-availability" id="toc-code-availability" class="nav-link" data-scroll-target="#code-availability">Code availability</a></li>
   <li><a href="#sec-app-shifting" id="toc-sec-app-shifting" class="nav-link" data-scroll-target="#sec-app-shifting">Appendix A: Shifting Data</a></li>
   <li><a href="#appendix-b-cross-model-with-e_a" id="toc-appendix-b-cross-model-with-e_a" class="nav-link" data-scroll-target="#appendix-b-cross-model-with-e_a">Appendix B: Cross Model with <span class="math inline">\(E_a\)</span></a></li>
   </ul>
@@ -255,7 +256,7 @@ window.Quarto = {
 
 
 <div class="project-meta">
-<p><strong>Type:</strong> Team project (team name: “Viscous Cycle”)<br> <strong>Tools:</strong> Python (lmfit, scipy), TA Trios, Cross model fitting<br> <strong>Role:</strong> Co-author on rheology analysis, numerical optimization, and write-up</p>
+<p><strong>Type:</strong> Team project, “Applied Rheology” <br> <strong>Tools:</strong> Python (lmfit, scipy), TA Trios, Cross model fitting<br></p>
 </div>
 <blockquote class="blockquote">
 <p>This project looks at co-extruding a fluoropolymer wire coating with a strongly shear-thinning outer layer. Polymer rheology was measured in TA Trios, fit to Cross models, and used to find the line speed limit and optimal layer thickness for a pressure-extrusion die.</p>
@@ -271,7 +272,7 @@ window.Quarto = {
 </section>
 <section id="analyzing-trios-data" class="level1">
 <h1>Analyzing Trios Data</h1>
-<p>Master curves were assembled from frequency sweeps for FEP, PFA, and HT inside Trios. For FEP and PFA the auto-shift-finding was done on <span class="math inline">\(\tan(\delta)\)</span>. For HT the auto-shift was done on storage modulus, loss modulus, and complex viscosity, since the <span class="math inline">\(\tan(\delta)\)</span> shift did not make the viscosity data overlap nicely (<a href="#sec-app-shifting" class="quarto-xref">Section&nbsp;8</a>). <span class="math inline">\(b_T\)</span> values were assumed unity. Additionally, a few low-frequency points for HT were excluded as they showed a positive slope. Shifted complex viscosity master curves were fit to a Cross model<span class="citation" data-cites="cross_rheology_1965"><sup><a href="#ref-cross_rheology_1965" role="doc-biblioref">1</a></sup></span> (<a href="#eq-cross" class="quarto-xref">Equation&nbsp;1</a>). The fit parameters are reported in <a href="#tbl-cross" class="quarto-xref">Table&nbsp;1</a>. Since the Cross model adequately fits the shifted viscosity data, a model with more parameters, namely the Carreau–Yasuda model, was not explored.</p>
+<p>Master curves were assembled from frequency sweeps for FEP, PFA, and HT inside Trios. For FEP and PFA the auto-shift-finding was done on <span class="math inline">\(\tan(\delta)\)</span>. For HT the auto-shift was done on storage modulus, loss modulus, and complex viscosity, since the <span class="math inline">\(\tan(\delta)\)</span> shift did not make the viscosity data overlap nicely (<a href="#sec-app-shifting" class="quarto-xref">Section&nbsp;9</a>). <span class="math inline">\(b_T\)</span> values were assumed unity. Additionally, a few low-frequency points for HT were excluded as they showed a positive slope. Shifted complex viscosity master curves were fit to a Cross model<span class="citation" data-cites="cross_rheology_1965"><sup><a href="#ref-cross_rheology_1965" role="doc-biblioref">1</a></sup></span> (<a href="#eq-cross" class="quarto-xref">Equation&nbsp;1</a>). The fit parameters are reported in <a href="#tbl-cross" class="quarto-xref">Table&nbsp;1</a>. Since the Cross model adequately fits the shifted viscosity data, a model with more parameters, namely the Carreau–Yasuda model, was not explored.</p>
 <p><span id="eq-cross"><span class="math display">\[
 \eta(\dot{\gamma}) = \eta_{\infty} + \frac{\eta_{0} - \eta_{\infty}}{1 + (\lambda \dot{\gamma})^{n}}
 \tag{1}\]</span></span></p>
@@ -832,6 +833,10 @@ Figure&nbsp;8: Wire-side HT sweep with total HT fixed at 50 μm, finished FEP fi
 <h1>Conclusions</h1>
 <p>A 0.20 mm FEP 9835 layer on the wire with a 0.029 mm HT 2181 layer outside it, run at a die temperature of 330 °C, allows a line speed of 0.057 m/s (3.4 m/min) before melt fracture. That is about 3.5 times faster than the best single-layer fluoropolymer coating. The gain comes from HT’s much stronger shear thinning: placed against the die wall, it takes up the high-shear region and lets the FEP flow at low stress. FEP was preferred over PFA because of its lower viscosity, and the FEP layer was kept at its minimum thickness because any extra FEP lowers the speed limit. The optimum sits at the top of the temperature window, which relies on extrapolating the HT rheology 15 °C past the measured data. If that extrapolation is not acceptable, running at 315 °C still gives 2.2 m/min.</p>
 <p>Propagating the fitting uncertainty through the optimization gives a 95% interval of 0.028–0.029 mm on the optimal HT thickness, so the design itself is robust, while the speed limit ranges from 0.048 to 0.068 m/s, mostly because of the uncertainty in the HT activation energy. If the die bore can be changed, opening it to about 1.45 mm with a 50 μm outer HT layer is predicted to reach 9.9 m/min, about 2.9 times the assigned-bore design, while adding a third HT layer at the wire gains only 1.5%. Measuring HT at 330 °C, which would narrow the line speed estimate the most, and checking interfacial stability between the two layers are the next steps before trying this design on a line.</p>
+</section>
+<section id="code-availability" class="level1">
+<h1>Code availability</h1>
+<p>All data and code for this project are freely available on <a href="https://github.com/kylecapybara/667-polymer-project">GitHub</a>.</p>
 </section>
 <section id="sec-app-shifting" class="level1">
 <h1>Appendix A: Shifting Data</h1>
