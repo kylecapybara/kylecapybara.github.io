@@ -14,26 +14,26 @@ about:
           url: https://www.instagram.com/kylethedonut/
 image: assets/images/R0001528.webp
 image-alt: "Portrait of Kyle Wodehouse"
-description: "Portfolio of Kyle Wodehouse, a chemical engineering student building scientific tools and studying polymer systems."
+description: "Chemical engineering student developing scientific tools and studying polymer systems."
 comments: false
 toc: false
 ---
 
-# What I work on
+### What I work on
 
-I'm a chemical engineering student at the University of Delaware who builds tools and studies the intersection of polymer science, data analysis, and scientific computing. I'm also an R&D co-op at DuPont Water Solutions, where I work on ion-exchange resin synthesis and applications, and a member of the Jayaraman Lab, where I study the relationship between polymer structure and thermal properties through molecular dynamics (MD) simulations in LAMMPS.
+I'm a chemical engineering student at the University of Delaware who studies the intersection of polymer science, data analysis, and scientific computing. I'm also an R&D co-op at DuPont Water Solutions, where I work on ion-exchange resin synthesis and applications, and a member of the Jayaraman Lab at UD, where I study the relationship between polymer structure and thermal properties through molecular dynamics (MD) simulations in LAMMPS.
 
 
-# Selected work
+### [Selected work](projects/proj.html)
 
 ::: {.portfolio-grid}
 
 ::: {.portfolio-card}
-### [Equilibrium Pressure Extractor](projects/pressure%20tool/index.html)
+### [Low-Rank Approximation of Neural Network Weights](projects/419%20final/index.html)
 
-A client-side tool for turning vapor-liquid equilibrium pressure signals into marked regions, statistics, and exportable results.
+An SVD compression study of VGG-16 and ResNet-18, measuring how low-rank weight approximation affects accuracy and internal feature representations.
 
-[Open the tool](https://kylecapybara.github.io/pressure-tool/equilibrium_pressures.html) · [View source](https://github.com/kylecapybara/pressure-tool)
+[Read the report](projects/419%20final/index.html)
 :::
 
 ::: {.portfolio-card}
@@ -46,6 +46,6 @@ A Python and Quarto analysis of award fields, institutions, and pathways into gr
 
 :::
 
-# Get in touch
+### Get in touch
 
 I'm interested in polymer physics, scientific software, and graduate research. You can reach me at [kwode@udel.edu](mailto:kwode@udel.edu), or find me on [LinkedIn](https://www.linkedin.com/in/kylewodehouse/).
