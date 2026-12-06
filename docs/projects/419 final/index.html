@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Kyle Wodehouse">
+<meta name="dcterms.date" content="2026-05-14">
+
+<title>Low-Rank Approximation of Neural Network Weights – Kyle Wodehouse</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-E8T39RJ05T"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-E8T39RJ05T', { 'anonymize_ip': true});
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Kyle Wodehouse</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/proj.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../blog.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../assets/CV.pdf"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a>
+  <ul class="collapse">
+  <li><a href="#sec-svd" id="toc-sec-svd" class="nav-link" data-scroll-target="#sec-svd">Singular Value Decomposition</a></li>
+  <li><a href="#vgg-16" id="toc-vgg-16" class="nav-link" data-scroll-target="#vgg-16">VGG-16</a></li>
+  <li><a href="#resnet-18" id="toc-resnet-18" class="nav-link" data-scroll-target="#resnet-18">ResNet-18</a></li>
+  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research Questions</a></li>
+  <li><a href="#models-and-pretrained-weights" id="toc-models-and-pretrained-weights" class="nav-link" data-scroll-target="#models-and-pretrained-weights">Models and Pretrained Weights</a></li>
+  <li><a href="#svd-compression" id="toc-svd-compression" class="nav-link" data-scroll-target="#svd-compression">SVD Compression</a></li>
+  <li><a href="#layer-sensitivity-analysis" id="toc-layer-sensitivity-analysis" class="nav-link" data-scroll-target="#layer-sensitivity-analysis">Layer Sensitivity Analysis</a></li>
+  <li><a href="#feature-visualization" id="toc-feature-visualization" class="nav-link" data-scroll-target="#feature-visualization">Feature Visualization</a></li>
+  </ul></li>
+  <li><a href="#results-discussion" id="toc-results-discussion" class="nav-link" data-scroll-target="#results-discussion">Results &amp; Discussion</a>
+  <ul class="collapse">
+  <li><a href="#global-compression" id="toc-global-compression" class="nav-link" data-scroll-target="#global-compression">Global Compression</a></li>
+  <li><a href="#individual-layer-compression" id="toc-individual-layer-compression" class="nav-link" data-scroll-target="#individual-layer-compression">Individual Layer Compression</a></li>
+  <li><a href="#feature-visualization-1" id="toc-feature-visualization-1" class="nav-link" data-scroll-target="#feature-visualization-1">Feature Visualization</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
+  <li><a href="#sec-app-architecture" id="toc-sec-app-architecture" class="nav-link" data-scroll-target="#sec-app-architecture">Appendix I: Architecture Visualization</a></li>
+  <li><a href="#sec-app-validation" id="toc-sec-app-validation" class="nav-link" data-scroll-target="#sec-app-validation">Appendix II: Full Validation Set Results for Select Layers</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Low-Rank Approximation of Neural Network Weights</h1>
+<p class="subtitle lead">Compression and representation in VGG-16 and ResNet-18</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">machine learning</div>
+    <div class="quarto-category">python</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Kyle Wodehouse </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">May 14, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="project-meta">
+<p><strong>Type:</strong> Individual coursework (MATH 419 final project)<br> <strong>Tools:</strong> Python, PyTorch, matplotlib, LaTeX<br> <strong>Role:</strong> Sole author: experiments, figures, and write-up</p>
+</div>
+<blockquote class="blockquote">
+<p>This was my final project for MATH 419. It studies how truncated SVD compression of the weights in two pretrained ImageNet models affects classification accuracy and feature visualizations. The original write-up was typeset in LaTeX, and the full report is below.</p>
+</blockquote>
+<section id="abstract" class="level1">
+<h1>Abstract</h1>
+<p>I investigate SVD weight compression applied to VGG-16 and ResNet-18, examining how low-rank approximation affects classification accuracy and internal feature representations. Compressing all layers simultaneously at rank ratio r = 0.5, VGG-16 retains over 60% Top-1 accuracy while ResNet-18 collapses to roughly 13%, indicating substantially greater redundancy in VGG-16’s large fully-connected layers. Layer-wise sensitivity analysis reveals ResNet-18 is more uniformly sensitive to compression, with extra sensitivity in early convolutional layers. Feature visualizations show moderate compression (r = 0.9) preserves semantic patterns in both architectures, while aggressive compression (r = 0.2) disrupts ResNet-18’s representations far more severely than VGG. These results are consistent with the hypothesis that architectures with concentrated parameterization (e.g., large fully-connected layers) show greater tolerance to low-rank approximation than those with distributed representations.</p>
+</section>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>Deep neural networks have achieved human-level performance across a wide range of computer vision tasks <span class="citation" data-cites="krizhevsky_imagenet_2012 szegedy_going_2014 chollet_xception_2016 howard_mobilenets_2017 sandler_mobilenetv2_2018 zoph_learning_2017 tan_efficientnet_2019 al_husaini_thermalbased_2022"><a href="#ref-krizhevsky_imagenet_2012" role="doc-biblioref">[1]</a>, <a href="#ref-szegedy_going_2014" role="doc-biblioref">[2]</a>, <a href="#ref-chollet_xception_2016" role="doc-biblioref">[3]</a>, <a href="#ref-howard_mobilenets_2017" role="doc-biblioref">[4]</a>, <a href="#ref-sandler_mobilenetv2_2018" role="doc-biblioref">[5]</a>, <a href="#ref-zoph_learning_2017" role="doc-biblioref">[6]</a>, <a href="#ref-tan_efficientnet_2019" role="doc-biblioref">[7]</a>, <a href="#ref-al_husaini_thermalbased_2022" role="doc-biblioref">[8]</a></span>. This success has come at a cost: modern architectures contain millions or billions of parameters, making deployment on resource-constrained hardware challenging. Can one reduce the complexity of these models without substantially sacrificing their performance? One mathematically principled answer is <em>weight compression via Singular Value Decomposition (SVD)</em>, which exploits the idea that learned weight matrices are often approximately low-rank. In this work, I investigate how SVD-based compression affects both the predictive performance and feature visualization of two convolutional neural network architectures: VGG-16 and ResNet-18. Rather than proposing a new compression method, this work examines how architectural differences between VGG-16 and ResNet-18 manifest under SVD compression.</p>
+</section>
+<section id="methods" class="level1">
+<h1>Methods</h1>
+<section id="sec-svd" class="level2">
+<h2 class="anchored" data-anchor-id="sec-svd">Singular Value Decomposition</h2>
+<p>The Singular Value Decomposition is a fundamental tool in linear algebra <span class="citation" data-cites="zhang_singular_2015"><a href="#ref-zhang_singular_2015" role="doc-biblioref">[9]</a></span>. Given a matrix <span class="math inline">\(A \in \mathbb{R}^{m \times n}\)</span>, the SVD of <span class="math inline">\(A\)</span> is</p>
+<p><span class="math display">\[
+A = U \Sigma V^\top
+\]</span></p>
+<p>where <span class="math inline">\(U \in \mathbb{R}^{m \times m}\)</span> and <span class="math inline">\(V \in \mathbb{R}^{n \times n}\)</span> are orthogonal matrices, and <span class="math inline">\(\Sigma \in \mathbb{R}^{m \times n}\)</span> is a diagonal matrix with non-negative entries <span class="math inline">\(\sigma_1 \geq \sigma_2 \geq \cdots \geq \sigma_{\min(m,n)} \geq 0\)</span> called the <em>singular values</em>. The columns of <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> are the left and right singular vectors, respectively. Specifically, the <em>truncated SVD</em> of rank <span class="math inline">\(k\)</span> is defined as</p>
+<p><span class="math display">\[
+A_k = U_k \Sigma_k V_k^\top
+\]</span></p>
+<p>where <span class="math inline">\(U_k \in \mathbb{R}^{m \times k}\)</span>, <span class="math inline">\(\Sigma_k \in \mathbb{R}^{k \times k}\)</span>, and <span class="math inline">\(V_k \in \mathbb{R}^{n \times k}\)</span> retain only the <span class="math inline">\(k\)</span> largest singular values and their associated singular vectors. By the Eckart–Young theorem <span class="citation" data-cites="eckart_approximation_1936"><a href="#ref-eckart_approximation_1936" role="doc-biblioref">[10]</a></span>, <span class="math inline">\(A_k\)</span> is the rank-<span class="math inline">\(k\)</span> matrix minimizing <span class="math inline">\(\|A - A_k\|_F\)</span>. <a href="#fig-svd" class="quarto-xref">Figure&nbsp;1</a> shows how a truncated SVD affects an image of a capybara. It is clear a rank 5 matrix loses a significant amount of visual information, but a rank 100 or 1000 truncated SVD retains the vast majority of visual information despite having a much lower rank.</p>
+<div id="fig-svd" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-svd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/SVD.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-svd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Truncated SVD approximation of a grayscale image at increasing rank <span class="math inline">\(k\)</span>. The original image has dimensions 4000x3001 and rank 3001. At <span class="math inline">\(k = 1000\)</span>, the approximation is visually indistinguishable from the original despite requiring only 58.3% of the parameters.
+</figcaption>
+</figure>
+</div>
+<p>In the context of neural networks, replacing a weight matrix <span class="math inline">\(A\)</span> with its rank-<span class="math inline">\(k\)</span> approximation <span class="math inline">\(A_k = U_k \Sigma_k V_k^\top\)</span> can be interpreted as decomposing a single linear layer into two successive linear layers with weight matrices <span class="math inline">\(U_k \Sigma_k \in \mathbb{R}^{m \times k}\)</span> and <span class="math inline">\(V_k^\top \in \mathbb{R}^{k \times n}\)</span>. This reduces the parameter count from <span class="math inline">\(m \cdot n\)</span> to <span class="math inline">\(k\cdot(m + n)\)</span>, which is advantageous when <span class="math inline">\(k \ll \text{rank}(A)\)</span>. For convolutional layers, whose weights form a 4-dimensional tensor of shape <span class="math inline">\((C_\text{out}, C_\text{in}, k_H, k_W)\)</span>, following <span class="citation" data-cites="denton_exploiting_2014"><a href="#ref-denton_exploiting_2014" role="doc-biblioref">[11]</a></span>, I first reshape the tensor into a matrix of shape <span class="math inline">\((C_\text{out}, C_\text{in} \cdot k_H \cdot k_W)\)</span> before applying the truncated SVD, then decompose the original convolution into two successive convolutions with reduced rank.</p>
+</section>
+<section id="vgg-16" class="level2">
+<h2 class="anchored" data-anchor-id="vgg-16">VGG-16</h2>
+<p>VGG-16 <span class="citation" data-cites="simonyan_very_2014"><a href="#ref-simonyan_very_2014" role="doc-biblioref">[12]</a></span> is a deep convolutional neural network introduced as part of the VGGNet family, which demonstrated network depth using small (<span class="math inline">\(3 \times 3\)</span>) convolutional filters may show strong performance on large-scale image recognition. The architecture consists of 13 convolutional layers organized into five blocks of increasing channel depth (64, 128, 256, 512, 512), each followed by ReLU activations and max-pooling, and three fully-connected layers at the end. This architecture is shown in <a href="#fig-architectures" class="quarto-xref">Figure&nbsp;5</a>.</p>
+<p>VGG-16 contains 138.4 million parameters, the vast majority of which reside in the fully-connected (FC) layers: the two <span class="math inline">\(4096 \times 4096\)</span> matrices alone account for roughly 67 million parameters, nearly half the total. This concentration of parameters in a small number of large FC layers makes VGG-16 a natural candidate for truncated SVD compression. Just as a rank-<span class="math inline">\(k\)</span> approximation of a natural image retains perceptual fidelity at a fraction of the storage cost (<a href="#fig-svd" class="quarto-xref">Figure&nbsp;1</a>), one might hope a rank-<span class="math inline">\(k\)</span> approximation of a large FC weight matrix retains predictive fidelity at a fraction of the parameter cost.</p>
+</section>
+<section id="resnet-18" class="level2">
+<h2 class="anchored" data-anchor-id="resnet-18">ResNet-18</h2>
+<p>ResNet-18 <span class="citation" data-cites="he_deep_2015"><a href="#ref-he_deep_2015" role="doc-biblioref">[13]</a></span> belongs to the Residual Network family, which introduced <em>skip connections</em>. The core building block is the <em>residual block</em>, which computes</p>
+<p><span class="math display">\[
+\mathbf{y} = \mathcal{F}(\mathbf{x}, \{W_i\}) + \mathbf{x}
+\]</span></p>
+<p>where <span class="math inline">\(\mathcal{F}(\mathbf{x}, \{A_i\})\)</span> represents the residual mapping to be learned and <span class="math inline">\(\mathbf{x}\)</span> is passed through unchanged via the skip connection. This formulation reframes the learning objective. Rather than learning a direct mapping, each block learns a correction on top of the identity. The result is any block for which the residual correction is unnecessary can simply drive <span class="math inline">\(\mathcal{F}(\mathbf{x}, \{A_i\}) \to \mathbf{0}\)</span>, reducing to an identity mapping. The network can thus adaptively use only as much depth as (it deems) the task requires.</p>
+<p>ResNet-18’s architecture is shown in <a href="#fig-architectures" class="quarto-xref">Figure&nbsp;5</a> (b). ResNet-18 consists of an initial <span class="math inline">\(7 \times 7\)</span> convolutional stem followed by four stages of residual blocks, each stage operating at a fixed spatial resolution before downsampling. The convolution kernels are also <span class="math inline">\(3\times3\)</span> like VGG-16. The network contains no large FC layers except for a single linear classifier head, resulting in a total of 11.7 million parameters. This residual structure differs from VGG-16. Rather than relying on parameter-rich FC layers for representational capacity, ResNet-18 distributes its capacity across many smaller convolutional layers linked by identity shortcuts.</p>
+</section>
+<section id="research-questions" class="level2">
+<h2 class="anchored" data-anchor-id="research-questions">Research Questions</h2>
+<ol type="1">
+<li><strong>Layer sensitivity:</strong> Which layers, when compressed individually, cause the greatest degradation in classification accuracy? Does this sensitivity profile differ between the two architectures? Do ResNet-18’s skip connections make its conv layers more or less sensitive to SVD compression than VGG-16’s conv layers?</li>
+<li><strong>Global compression:</strong> When all layers are compressed simultaneously at a fixed rank ratio <span class="math inline">\(r = k / \text{rank}(A)\)</span>, how does the accuracy degrade?</li>
+<li><strong>Representational fidelity:</strong> Do the internal representations learned by compressed networks remain semantically coherent?</li>
+</ol>
+</section>
+<section id="models-and-pretrained-weights" class="level2">
+<h2 class="anchored" data-anchor-id="models-and-pretrained-weights">Models and Pretrained Weights</h2>
+<p>Both VGG-16 and ResNet-18 were loaded from the <code>torchvision.models</code> library with weights pretrained on ImageNet. All experiments were conducted on images from the ImageNet validation set <span class="citation" data-cites="deng2009imagenet russakovsky_imagenet_2014"><a href="#ref-deng2009imagenet" role="doc-biblioref">[14]</a>, <a href="#ref-russakovsky_imagenet_2014" role="doc-biblioref">[15]</a></span>. However, the labels used were from <span class="citation" data-cites="beyer_are_2020"><a href="#ref-beyer_are_2020" role="doc-biblioref">[16]</a></span>, as the original ImageNet labels are slightly imprecise as noted in <span class="citation" data-cites="beyer_are_2020"><a href="#ref-beyer_are_2020" role="doc-biblioref">[16]</a></span>. Top-1 and Top-5 classification accuracy were used as the primary performance metrics throughout, as these are typical benchmarking performance metrics used for image classification tasks.</p>
+</section>
+<section id="svd-compression" class="level2">
+<h2 class="anchored" data-anchor-id="svd-compression">SVD Compression</h2>
+<p>Truncated SVD compression was applied to all fully-connected and convolutional layers as described in <a href="#sec-svd" class="quarto-xref">Section&nbsp;3.1</a>. Bias vectors were left uncompressed in all cases. Compression was controlled by a single rank ratio <span class="math inline">\(r \in (0, 1]\)</span>, where <span class="math inline">\(r = 1\)</span> recovers the original weight matrix exactly. No fine-tuning (like additional training) was performed after compression; results reflect the immediate effect of low-rank approximation without recovery.</p>
+</section>
+<section id="layer-sensitivity-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="layer-sensitivity-analysis">Layer Sensitivity Analysis</h2>
+<p>To identify which layers are most sensitive to SVD compression (perhaps which layers are least approximately low rank), each compressible layer was compressed individually at <span class="math inline">\(r = 0.2\)</span> while all other layers were left intact. The drop in Top-1 accuracy relative to the uncompressed baseline was recorded as a sensitivity score for that layer. This was repeated for every compressible layer in both VGG-16 and ResNet-18.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</section>
+<section id="feature-visualization" class="level2">
+<h2 class="anchored" data-anchor-id="feature-visualization">Feature Visualization</h2>
+<p>To assess whether compressed networks preserve semantically meaningful internal representations, I applied activation maximization <span class="citation" data-cites="erhan_visualizing_2009 olah2017feature zhu_representation_2025"><a href="#ref-erhan_visualizing_2009" role="doc-biblioref">[17]</a>, <a href="#ref-olah2017feature" role="doc-biblioref">[18]</a>, <a href="#ref-zhu_representation_2025" role="doc-biblioref">[19]</a></span>. For a target neuron <span class="math inline">\(i\)</span> in a given layer, an input image was optimized via gradient ascent to maximally activate that neuron (<a href="#eq-optimize" class="quarto-xref">Equation&nbsp;1</a>).</p>
+<p><span id="eq-optimize"><span class="math display">\[
+\mathbf{x}^* = \arg\max_{\mathbf{x}} \, a_i(\mathbf{x}) - \lambda \|\mathbf{x}\|_2^2
+\tag{1}\]</span></span></p>
+<p><span class="math inline">\(a_i(\mathbf{x})\)</span> is the activation of neuron <span class="math inline">\(i\)</span> and <span class="math inline">\(\lambda\)</span> is a regularization coefficient penalizing high-frequency noise. Visualizations started as random noise and underwent 512 iterations of gradient ascent using <code>adam</code> as the optimizer inside <code>pytorch</code>. Visualizations were generated for selected neurons in both networks at rank ratios <span class="math inline">\(r \in \{1.0, 0.9, 0.5, 0.2\}\)</span>, allowing qualitative assessment of how learned representations degrade under compression.</p>
+</section>
+</section>
+<section id="results-discussion" class="level1">
+<h1>Results &amp; Discussion</h1>
+<section id="global-compression" class="level2">
+<h2 class="anchored" data-anchor-id="global-compression">Global Compression</h2>
+<p>To examine the overall sensitivity of each model to truncated SVD, all layers were simultaneously compressed to the same rank ratio <span class="math inline">\(r \in \{0.2, 0.5, 0.9\}\)</span>. Top-1 and Top-5 accuracy were evaluated on the full 50,000-image ImageNet validation set using the refined labels from <span class="citation" data-cites="beyer_are_2020"><a href="#ref-beyer_are_2020" role="doc-biblioref">[16]</a></span>. Results are presented in <a href="#tbl-global" class="quarto-xref">Table&nbsp;1</a>.</p>
+<div id="tbl-global" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-global-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Global compression performance for each model at different rank ratios, <span class="math inline">\(r\)</span>. Top-1 and Top-5 accuracy were computed across the entire 50,000-image validation set.
+</figcaption>
+<div aria-describedby="tbl-global-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;"><span class="math inline">\(r\)</span></th>
+<th style="text-align: right;">Top-1 accuracy (%)</th>
+<th style="text-align: right;">Top-5 accuracy (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ResNet-18</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.224</td>
+<td style="text-align: right;">0.952</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ResNet-18</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">12.872</td>
+<td style="text-align: right;">29.154</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ResNet-18</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">75.231</td>
+<td style="text-align: right;">91.826</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ResNet-18</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">77.291</td>
+<td style="text-align: right;">92.760</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VGG-16</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.781</td>
+<td style="text-align: right;">3.132</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VGG-16</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">60.849</td>
+<td style="text-align: right;">82.962</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VGG-16</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">78.589</td>
+<td style="text-align: right;">93.447</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VGG-16</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">79.029</td>
+<td style="text-align: right;">93.653</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>VGG-16 demonstrates significantly greater robustness to global low-rank compression than ResNet-18. At <span class="math inline">\(r=0.5\)</span>, VGG-16 retains over 60% Top-1 accuracy, whereas ResNet-18 collapses to approximately 13%. Even at the aggressive compression level of <span class="math inline">\(r=0.2\)</span>, VGG-16 maintains marginally higher performance. Both models remain relatively robust at mild compression (<span class="math inline">\(r=0.9\)</span>), with only modest degradation from their uncompressed baselines. These results suggest VGG-16 possesses substantially more representational redundancy across its parameters, particularly in its large fully-connected layers, compared to the more compact and optimized ResNet-18 architecture.</p>
+</section>
+<section id="individual-layer-compression" class="level2">
+<h2 class="anchored" data-anchor-id="individual-layer-compression">Individual Layer Compression</h2>
+<p>To identify layer-wise sensitivity to low-rank approximation, each compressible layer was independently compressed to <span class="math inline">\(r=0.2\)</span> while all other layers remained uncompressed. Performance was evaluated on a random sample of 1,000 images from the ImageNet validation set. Results are shown in <a href="#fig-vgg-sens" class="quarto-xref">Figure&nbsp;2</a> and <a href="#fig-resnet-sens" class="quarto-xref">Figure&nbsp;3</a> for VGG-16 and ResNet-18, respectively. Validation on the full 50,000-image set for the first several VGG-16 layers (<a href="#sec-app-validation" class="quarto-xref">Section&nbsp;7</a>) confirms the 1,000-image sample provides reliable sensitivity rankings.</p>
+<div id="fig-vgg-sens" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vgg-sens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/VGG-16.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vgg-sens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Layer sensitivity for VGG-16 <span class="citation" data-cites="simonyan_very_2014"><a href="#ref-simonyan_very_2014" role="doc-biblioref">[12]</a></span>. The drop in top 1 accuracy was measured after compressing each layer individually to <span class="math inline">\(r=0.2\)</span> and testing 1,000 images from the ImageNet validation set.
+</figcaption>
+</figure>
+</div>
+<div id="fig-resnet-sens" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-resnet-sens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/ResNet-18.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-resnet-sens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Layer sensitivity for ResNet-18 <span class="citation" data-cites="he_deep_2015"><a href="#ref-he_deep_2015" role="doc-biblioref">[13]</a></span>. The drop in top 1 accuracy was measured after compressing each layer individually to <span class="math inline">\(r=0.2\)</span> and testing 1,000 images from the ImageNet validation set.
+</figcaption>
+</figure>
+</div>
+<p>Comparing <a href="#fig-vgg-sens" class="quarto-xref">Figure&nbsp;2</a> and <a href="#fig-resnet-sens" class="quarto-xref">Figure&nbsp;3</a>, as they have the same y-axis limits, it is clear ResNet-18 is overall more sensitive to truncated SVD. The sensitivity for ResNet seems to be much higher before layer 8 and more tame afterwards. Interestingly, layer 8 is a down sampling layer. The most sensitive layer, the 4th layer, is a 2D convolution layer with a <span class="math inline">\(3 \times 3\)</span> kernel and stride of 1. It is the exact same layer type as the second layer, but nearly 4 times more sensitive to truncated SVD compression.</p>
+<p>In contrast, VGG-16 shows lower overall sensitivity across most layers, with fewer extreme drops in accuracy. This suggests VGG-16 contains more redundancy in its weights, making it more tolerant to low-rank approximations. While some layers in VGG-16 still exhibit notable sensitivity, like the 4th layer, the magnitude of the accuracy drops is generally smaller than those observed in ResNet-18.</p>
+</section>
+<section id="feature-visualization-1" class="level2">
+<h2 class="anchored" data-anchor-id="feature-visualization-1">Feature Visualization</h2>
+<div id="fig-features" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-features-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/featurevisualizationfigure.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-features-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Feature visualizations by neuron activation optimization for various neurons in both VGG-16 (left) and ResNet-18 (right).
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-features" class="quarto-xref">Figure&nbsp;4</a> shares the feature visualizations. The feature visualizations showed noticeable differences depending on both the model architecture and the layer being analyzed. For VGG-16, intermediate convolutional layers produced relatively clear patterns (<a href="#fig-features" class="quarto-xref">Figure&nbsp;4</a>). <code>features.8</code> has a wavy, almost worm-like texture, while <code>features.28</code> looks as if this neuron is activated by images of fish or of other scaled creatures. These results match the expected behavior of convolutional neural networks, where earlier layers detect simple features and later layers combine them into more complex patterns.</p>
+<p>In contrast, visualizations from ResNet-18 were less clear. Even in deeper layers (such as layer3), the generated images have some pattern, but it is more chaotic than for VGG-16. All three columns in <a href="#fig-features" class="quarto-xref">Figure&nbsp;4</a> don’t have an immediate interpretation. This suggests meaningful features in ResNet-18 are less localized to individual neurons, though this interpretation is limited by the qualitative nature of activation maximization.</p>
+<p>Both models showed resilience at <span class="math inline">\(r=0.9\)</span>. For VGG-16, the worm-like pattern in the left column appears to elongate slightly, and the fishy pattern also seems to broaden. The ResNet-18 images seem to change less between <span class="math inline">\(r=1.0\)</span> and <span class="math inline">\(r=0.9\)</span> for this optimization on the selected neurons. Both models show larger deviations from full-rank weights at <span class="math inline">\(r=0.5\)</span>, with changes largely in the hue and saturation of the image rather than changes in the pattern. However, at <span class="math inline">\(r=0.2\)</span> ResNet-18 deviates dramatically from full rank, looking almost like cathode ray tube (CRT) visuals, while VGG-16 retains patterns close to full rank but colored differently. The worm-like pattern of <code>features.8</code> takes on a silvery blue, and <code>features.16</code>’s pattern remains but at a lower saturation.</p>
+</section>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
+<p>This work investigated the effectiveness of truncated SVD for compressing VGG-16 and ResNet-18, studying both predictive performance and the preservation of internal representations. I found VGG-16 is more robust to both global and layer-wise low-rank compression than ResNet-18, likely due to the high redundancy present in its large fully-connected layers. ResNet-18, despite having far fewer parameters, proved more sensitive overall, highlighting important architectural differences in how redundancy is distributed.</p>
+<p>Feature visualizations via activation maximization further revealed that moderate compression (<span class="math inline">\(r=0.9\)</span>) largely preserves semantic patterns in both networks, while aggressive compression (<span class="math inline">\(r=0.2\)</span>) degrades representations more severely in ResNet-18 than in VGG-16. These results suggest ResNet-18 is less tolerant to low-rank approximation than VGG-16 under this compression setting.</p>
+<p>Future work could explore adaptive rank selection per layer or the application of these insights to more recent architectures. While not crucial to these research questions, it would be interesting to see what images from the validation set also activate the neurons explored during feature visualization.</p>
+</section>
+<section id="code" class="level1 unnumbered">
+<h1 class="unnumbered">Code</h1>
+<p>All code is available on <a href="https://github.com/kylecapybara/math419">GitHub</a>.</p>
+</section>
+<section id="sec-app-architecture" class="level1">
+<h1>Appendix I: Architecture Visualization</h1>
+<p>Visualizations for both models are shown in <a href="#fig-architectures" class="quarto-xref">Figure&nbsp;5</a>.</p>
+<div id="fig-architectures" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-architectures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-architectures" style="flex-basis: 100.0%;justify-content: flex-start;">
+<div id="fig-vgg16-arch" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-vgg16-arch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/vgg16.png" class="img-fluid figure-img" data-ref-parent="fig-architectures">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-vgg16-arch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) VGG-16: 13 convolutional layers organized into five blocks of increasing channel depth, followed by three fully-connected (FC) layers. The two large FC layers (fc6, fc7), each of dimension 4096, account for the majority of the network’s 138 million parameters and are the primary targets of SVD compression.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-architectures" style="flex-basis: 100.0%;justify-content: flex-start;">
+<div id="fig-resnet-arch" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-resnet-arch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/resnet.png" class="img-fluid figure-img" data-ref-parent="fig-architectures">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-resnet-arch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) ResNet-18: a convolutional stem followed by four stages of residual blocks with channel depths of 64, 128, 256, and 512, ending in a global average pool and a single FC classifier. Dashed red arcs indicate skip (shortcut) connections; within-stage shortcuts are identity mappings, while inter-stage shortcuts (where spatial resolution and channel depth change) use a learned <span class="math inline">\(1\times1\)</span> projection convolution.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-architectures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Architecture diagrams of the two models investigated in this work. (a) VGG-16; (b) ResNet-18.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-app-validation" class="level1">
+<h1>Appendix II: Full Validation Set Results for Select Layers</h1>
+<p>The first few layers of VGG-16 were individually compressed and the model’s performance evaluated on all 50,000 validation set images. The findings are shown in <a href="#tbl-1k50k" class="quarto-xref">Table&nbsp;2</a>. The results are roughly in agreement with a sample of 1,000 images.</p>
+<div id="tbl-1k50k" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-1k50k-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Comparison between 1k and 50k samples for top-1 accuracy drop. The trends are captured, and the largest difference is 1.6%.
+</figcaption>
+<div aria-describedby="tbl-1k50k-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Layer</th>
+<th style="text-align: right;">1,000 samples</th>
+<th style="text-align: right;">50,000 samples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">VGG-16</td>
+<td style="text-align: left;">features.0</td>
+<td style="text-align: right;">18.2</td>
+<td style="text-align: right;">17.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VGG-16</td>
+<td style="text-align: left;">features.2</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">4.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VGG-16</td>
+<td style="text-align: left;">features.5</td>
+<td style="text-align: right;">4.6</td>
+<td style="text-align: right;">4.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VGG-16</td>
+<td style="text-align: left;">features.7</td>
+<td style="text-align: right;">44.8</td>
+<td style="text-align: right;">45.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VGG-16</td>
+<td style="text-align: left;">features.10</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right;">5.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-krizhevsky_imagenet_2012" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Krizhevsky, I. Sutskever, and G. E. Hinton, <span>“<span>ImageNet</span> classification with deep convolutional neural networks,”</span> in <em>Advances in neural information processing systems</em>, F. Pereira, C. J. Burges, L. Bottou, and K. Weinberger, Eds., Curran Associates, Inc., 2012. Available: <a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf</a></div>
+</div>
+<div id="ref-szegedy_going_2014" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">C. Szegedy <em>et al.</em>, <span>“Going deeper with convolutions.”</span> <span>arXiv</span>, 2014. doi: <a href="https://doi.org/10.48550/ARXIV.1409.4842">10.48550/ARXIV.1409.4842</a>.</div>
+</div>
+<div id="ref-chollet_xception_2016" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">F. Chollet, <span>“Xception: Deep learning with depthwise separable convolutions.”</span> <span>arXiv</span>, 2016. doi: <a href="https://doi.org/10.48550/ARXIV.1610.02357">10.48550/ARXIV.1610.02357</a>.</div>
+</div>
+<div id="ref-howard_mobilenets_2017" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">A. G. Howard <em>et al.</em>, <span>“<span>MobileNets</span>: Efficient convolutional neural networks for mobile vision applications.”</span> <span>arXiv</span>, 2017. doi: <a href="https://doi.org/10.48550/ARXIV.1704.04861">10.48550/ARXIV.1704.04861</a>.</div>
+</div>
+<div id="ref-sandler_mobilenetv2_2018" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">M. Sandler, A. Howard, M. Zhu, A. Zhmoginov, and L.-C. Chen, <span>“<span>MobileNetV</span>2: Inverted residuals and linear bottlenecks,”</span> 2018, doi: <a href="https://doi.org/10.48550/ARXIV.1801.04381">10.48550/ARXIV.1801.04381</a>.</div>
+</div>
+<div id="ref-zoph_learning_2017" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">B. Zoph, V. Vasudevan, J. Shlens, and Q. V. Le, <span>“Learning transferable architectures for scalable image recognition.”</span> <span>arXiv</span>, 2017. doi: <a href="https://doi.org/10.48550/ARXIV.1707.07012">10.48550/ARXIV.1707.07012</a>.</div>
+</div>
+<div id="ref-tan_efficientnet_2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">M. Tan and Q. V. Le, <span>“<span>EfficientNet</span>: Rethinking model scaling for convolutional neural networks,”</span> 2019, doi: <a href="https://doi.org/10.48550/ARXIV.1905.11946">10.48550/ARXIV.1905.11946</a>.</div>
+</div>
+<div id="ref-al_husaini_thermalbased_2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">M. A. S. Al Husaini, M. H. Habaebi, T. S. Gunawan, M. R. Islam, E. A. A. Elsheikh, and F. M. Suliman, <span>“Thermal-based early breast cancer detection using inception V3, inception V4 and modified inception <span>MV</span>4,”</span> <em>Neural Comput &amp; Applic</em>, vol. 34, no. 1, pp. 333–348, Jan. 2022, doi: <a href="https://doi.org/10.1007/s00521-021-06372-1">10.1007/s00521-021-06372-1</a>.</div>
+</div>
+<div id="ref-zhang_singular_2015" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">Z. Zhang, <span>“The singular value decomposition, applications and beyond.”</span> <span>arXiv</span>, 2015. doi: <a href="https://doi.org/10.48550/ARXIV.1510.08532">10.48550/ARXIV.1510.08532</a>.</div>
+</div>
+<div id="ref-eckart_approximation_1936" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">C. Eckart and G. Young, <span>“The approximation of one matrix by another of lower rank,”</span> <em>Psychometrika</em>, vol. 1, no. 3, pp. 211–218, Sept. 1936, doi: <a href="https://doi.org/10.1007/BF02288367">10.1007/BF02288367</a>.</div>
+</div>
+<div id="ref-denton_exploiting_2014" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div><div class="csl-right-inline">R. Denton, W. Zaremba, J. Bruna, Y. LeCun, and R. Fergus, <span>“Exploiting linear structure within convolutional networks for efficient evaluation.”</span> <span>arXiv</span>, 2014. doi: <a href="https://doi.org/10.48550/ARXIV.1404.0736">10.48550/ARXIV.1404.0736</a>.</div>
+</div>
+<div id="ref-simonyan_very_2014" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div><div class="csl-right-inline">K. Simonyan and A. Zisserman, <span>“Very deep convolutional networks for large-scale image recognition.”</span> <span>arXiv</span>, 2014. doi: <a href="https://doi.org/10.48550/ARXIV.1409.1556">10.48550/ARXIV.1409.1556</a>.</div>
+</div>
+<div id="ref-he_deep_2015" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div><div class="csl-right-inline">K. He, X. Zhang, S. Ren, and J. Sun, <span>“Deep residual learning for image recognition.”</span> <span>arXiv</span>, 2015. doi: <a href="https://doi.org/10.48550/ARXIV.1512.03385">10.48550/ARXIV.1512.03385</a>.</div>
+</div>
+<div id="ref-deng2009imagenet" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div><div class="csl-right-inline">J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei-Fei, <span>“Imagenet: A large-scale hierarchical image database,”</span> in <em>2009 IEEE conference on computer vision and pattern recognition</em>, IEEE, 2009, pp. 248–255.</div>
+</div>
+<div id="ref-russakovsky_imagenet_2014" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div><div class="csl-right-inline">O. Russakovsky <em>et al.</em>, <span>“<span>ImageNet</span> large scale visual recognition challenge.”</span> <span>arXiv</span>, 2014. doi: <a href="https://doi.org/10.48550/ARXIV.1409.0575">10.48550/ARXIV.1409.0575</a>.</div>
+</div>
+<div id="ref-beyer_are_2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[16] </div><div class="csl-right-inline">L. Beyer, O. J. Hénaff, A. Kolesnikov, X. Zhai, and A. van den Oord, <span>“Are we done with <span>ImageNet</span>?”</span> arXiv, 2020. doi: <a href="https://doi.org/10.48550/ARXIV.2006.07159">10.48550/ARXIV.2006.07159</a>.</div>
+</div>
+<div id="ref-erhan_visualizing_2009" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[17] </div><div class="csl-right-inline">D. Erhan, Y. Bengio, A. Courville, and P. Vincent, <span>“Visualizing higher-layer features of a deep network,”</span> University of Montreal, 1341, 2009.</div>
+</div>
+<div id="ref-olah2017feature" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[18] </div><div class="csl-right-inline">C. Olah, A. Mordvintsev, and L. Schubert, <span>“Feature visualization,”</span> <em>Distill</em>, 2017, doi: <a href="https://doi.org/10.23915/distill.00007">10.23915/distill.00007</a>.</div>
+</div>
+<div id="ref-zhu_representation_2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[19] </div><div class="csl-right-inline">H. Zhu and A. Cangelosi, <span>“Representation understanding via activation maximization.”</span> <span>arXiv</span>, 2025. doi: <a href="https://doi.org/10.48550/ARXIV.2508.07281">10.48550/ARXIV.2508.07281</a>.</div>
+</div>
+</div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>The last layer was not compressed, though.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../about.html">
+<p>About</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/kylecapybara">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="mailto:kwode@udel.edu">
+<p>Contact</p>
+</a>
+  </li>  
+</ul>
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
