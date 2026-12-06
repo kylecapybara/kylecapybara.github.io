@@ -1,1 +1,26 @@
 /.quarto/
+
+**/*.quarto_ipynb
+
+# macOS
+.DS_Store
+
+# Jupyter / Python
+.jupyter_cache/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+
+# LaTeX build files (the pfd maker/latex folder)
+*.aux
+*.log
+*.out
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# Editors
+.vscode/
+.idea/
+*.swp

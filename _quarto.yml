@@ -17,7 +17,7 @@ website:
         href: projects/proj.qmd
       - blog.qmd
       - text: CV
-        href: CV.pdf
+        href: assets/CV.pdf
   page-footer:
     center:
       - text: "About"

@@ -28,4 +28,4 @@ At DuPont, I work on the synthesis and application of ion-exchange resins. In th
 
 I like work that connects physical intuition with computation. That might mean writing a browser tool for lab data, building a constrained optimization pipeline, or using simulation to ask a question about a material.
 
-For a fuller record of my experience, [download my CV](CV.pdf). You can also reach me at [kwode@udel.edu](mailto:kwode@udel.edu).
+For a fuller record of my experience, [download my CV](assets/CV.pdf). You can also reach me at [kwode@udel.edu](mailto:kwode@udel.edu).
