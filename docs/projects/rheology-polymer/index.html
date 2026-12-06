@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Snehal Choudhury">
+<meta name="author" content="Eric Dickson-Peppler">
+<meta name="author" content="Britney Sedano">
+<meta name="author" content="Kyle Wodehouse">
+<meta name="dcterms.date" content="2026-12-06">
+
+<title>Multilayer Fluoropolymer Wire Coating Design – Kyle Wodehouse</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-E8T39RJ05T"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-E8T39RJ05T', { 'anonymize_ip': true});
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Kyle Wodehouse</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/proj.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../blog.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../assets/CV.pdf"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#analyzing-trios-data" id="toc-analyzing-trios-data" class="nav-link" data-scroll-target="#analyzing-trios-data">Analyzing Trios Data</a></li>
+  <li><a href="#numerical-methods" id="toc-numerical-methods" class="nav-link" data-scroll-target="#numerical-methods">Numerical Methods</a></li>
+  <li><a href="#base-case-pure-fluoropolymer" id="toc-base-case-pure-fluoropolymer" class="nav-link" data-scroll-target="#base-case-pure-fluoropolymer">Base Case: Pure Fluoropolymer</a></li>
+  <li><a href="#results-discussion" id="toc-results-discussion" class="nav-link" data-scroll-target="#results-discussion">Results &amp; Discussion</a>
+  <ul class="collapse">
+  <li><a href="#optimization" id="toc-optimization" class="nav-link" data-scroll-target="#optimization">Optimization</a></li>
+  <li><a href="#sensitivity-to-cross-model-parameters" id="toc-sensitivity-to-cross-model-parameters" class="nav-link" data-scroll-target="#sensitivity-to-cross-model-parameters">Sensitivity to Cross Model Parameters</a></li>
+  <li><a href="#sensitivity-to-tts-shifting" id="toc-sensitivity-to-tts-shifting" class="nav-link" data-scroll-target="#sensitivity-to-tts-shifting">Sensitivity to TTS Shifting</a></li>
+  <li><a href="#supplemental-tooling-study-die-bore" id="toc-supplemental-tooling-study-die-bore" class="nav-link" data-scroll-target="#supplemental-tooling-study-die-bore">Supplemental Tooling Study: Die Bore</a></li>
+  </ul></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a></li>
+  <li><a href="#sec-app-shifting" id="toc-sec-app-shifting" class="nav-link" data-scroll-target="#sec-app-shifting">Appendix A: Shifting Data</a></li>
+  <li><a href="#appendix-b-cross-model-with-e_a" id="toc-appendix-b-cross-model-with-e_a" class="nav-link" data-scroll-target="#appendix-b-cross-model-with-e_a">Appendix B: Cross Model with <span class="math inline">\(E_a\)</span></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Multilayer Fluoropolymer Wire Coating Design</h1>
+<p class="subtitle lead">Using a shear-thinning process aid to raise the melt-fracture line speed limit</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">rheology</div>
+    <div class="quarto-category">python</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-contents">
+             <p>Snehal Choudhury </p>
+             <p>Eric Dickson-Peppler </p>
+             <p>Britney Sedano </p>
+             <p>Kyle Wodehouse </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 6, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="project-meta">
+<p><strong>Type:</strong> Team project (team name: “Viscous Cycle”)<br> <strong>Tools:</strong> Python (lmfit, scipy), TA Trios, Cross model fitting<br> <strong>Role:</strong> Co-author on rheology analysis, numerical optimization, and write-up</p>
+</div>
+<blockquote class="blockquote">
+<p>This project looks at co-extruding a fluoropolymer wire coating with a strongly shear-thinning outer layer. Polymer rheology was measured in TA Trios, fit to Cross models, and used to find the line speed limit and optimal layer thickness for a pressure-extrusion die.</p>
+</blockquote>
+<section id="abstract" class="level1">
+<h1>Abstract</h1>
+<p>Fluoropolymers FEP 9835 and PFA 440 provide the electrical properties required for wire coating, but their melts are only mildly shear-thinning, limiting line speed before melt fracture. This study examines whether coextrusion with HT 2181, a strongly shear-thinning process aid, can raise that limit. Frequency sweeps were converted to master curves by time–temperature superposition, fit with Cross models, and used to compute line speed in a pressure-extrusion die with a 0.20 mm FEP inner layer, a total coating thickness of at most 0.25 mm, and a 330 °C limit. The HT thickness was optimized with a bounded Brent search subject to the melt-fracture and draw-down constraints. The optimum is a 0.029 mm HT layer, which allows a line speed of 0.057 m/s (3.4 m/min), 3.45 times the 0.0165 m/s of a pure 0.20 mm FEP coating at the same temperature. The optimal HT thickness is insensitive to both the shifting method (0.027 to 0.029 mm) and the uncertainty in the Cross fits, with a Monte Carlo 95% interval of 0.028 to 0.029 mm. The predicted line speed is less certain, ranging from 0.054 to 0.090 m/s across shift bases and from 0.048 to 0.068 m/s when the fitted parameters and activation energies are sampled, mainly because the HT rheology is extrapolated 15 °C above its highest measurement. If the die bore can be changed, a 1.45 mm bore with a 50 μm outer HT layer is predicted to reach 9.9 m/min.</p>
+</section>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>Fluoropolymers such as FEP 9835 and PFA 440 are used to coat copper wire because they provide low dielectric constants (<span class="math inline">\(D_k\)</span>) and low dissipation factors (<span class="math inline">\(D_f\)</span>) that information cables require. Their melts are only mildly shear-thinning, so their viscosity stays high at the shear rates in the die. Wall stress scales with viscosity, so this limits the line speed before melt fracture sets in at a wall shear stress of <span class="math inline">\(2\times10^{5}\)</span> Pa. One route to faster coating is to add a second, strongly shear-thinning polymer that contributes no electrical properties, like HT 2181. It thins strongly at die-wall shear rates, so a thin outer layer of it can carry most of the velocity drop while the fluoropolymer flows at lower stress.</p>
+<p>This work considers co-extruded coatings of FEP/PFA and HT, with total thickness capped at 0.25 mm. Polymers are characterized from frequency sweeps using time–temperature superposition and Cross model fits. The maximum line speed is then computed for a pressure-extrusion die with a 1.25 mm land diameter, 0.10 mm land length, a 330 °C temperature limit, and a maximum draw-down ratio of two. The HT thickness is optimized subject to the melt-fracture and draw-down constraints, and the design space is dramatically reduced by pinning some parameters to their boundaries. The optimal design reaches 0.057 m/s, about 3.5 times the best single-layer fluoropolymer coating.</p>
+</section>
+<section id="analyzing-trios-data" class="level1">
+<h1>Analyzing Trios Data</h1>
+<p>Master curves were assembled from frequency sweeps for FEP, PFA, and HT inside Trios. For FEP and PFA the auto-shift-finding was done on <span class="math inline">\(\tan(\delta)\)</span>. For HT the auto-shift was done on storage modulus, loss modulus, and complex viscosity, since the <span class="math inline">\(\tan(\delta)\)</span> shift did not make the viscosity data overlap nicely (<a href="#sec-app-shifting" class="quarto-xref">Section&nbsp;8</a>). <span class="math inline">\(b_T\)</span> values were assumed unity. Additionally, a few low-frequency points for HT were excluded as they showed a positive slope. Shifted complex viscosity master curves were fit to a Cross model<span class="citation" data-cites="cross_rheology_1965"><sup><a href="#ref-cross_rheology_1965" role="doc-biblioref">1</a></sup></span> (<a href="#eq-cross" class="quarto-xref">Equation&nbsp;1</a>). The fit parameters are reported in <a href="#tbl-cross" class="quarto-xref">Table&nbsp;1</a>. Since the Cross model adequately fits the shifted viscosity data, a model with more parameters, namely the Carreau–Yasuda model, was not explored.</p>
+<p><span id="eq-cross"><span class="math display">\[
+\eta(\dot{\gamma}) = \eta_{\infty} + \frac{\eta_{0} - \eta_{\infty}}{1 + (\lambda \dot{\gamma})^{n}}
+\tag{1}\]</span></span></p>
+<p>The shift factors from Trios were fit to an Arrhenius form, <span class="math inline">\(\ln a_T = (E_a/R)(1/T - 1/T_\text{ref})\)</span>, which gives the activation energies in <a href="#tbl-cross" class="quarto-xref">Table&nbsp;1</a>. HT has roughly twice the activation energy of either fluoropolymer, so its viscosity drops faster as the die gets hotter. That difference matters later, because it is why the two-layer coating gains more from heating than the single FEP layer does. The Cross fits (with <span class="math inline">\(\eta_\infty = 0\)</span>) reproduce the measured complex viscosity to a median error of 2–4% at every temperature for FEP and PFA. For HT the error is 2% at the 300 °C reference and about 8% at 285 and 315 °C, which reflects the imperfect overlap of the HT master curve. A few low-frequency HT points at 300 and 315 °C were left out of the fit, as they showed viscosity increasing with frequency at low frequencies.</p>
+<div id="fig-mastercurves" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mastercurves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/master_curves_row.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mastercurves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Shifted data from Trios TTS.
+</figcaption>
+</figure>
+</div>
+<div id="fig-cross-viscosity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cross-viscosity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/cross_viscosity_row.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cross-viscosity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Shifted viscosity data for each polymer fit to a Cross model. During fitting, done with <code>lmfit</code><span class="citation" data-cites="newville_lmfit_2016"><sup><a href="#ref-newville_lmfit_2016" role="doc-biblioref">2</a></sup></span>, <span class="math inline">\(\eta_\infty\)</span> was set to 0, as there is no information for <span class="math inline">\(\eta_\infty\)</span> in the provided data for any of the polymers.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-cross" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cross-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Cross model parameters for each polymer, with <span class="math inline">\(a_T\)</span> defined relative to <span class="math inline">\(T_{\mathrm{ref}}\)</span>. Listed errors for <span class="math inline">\(E_a\)</span> are standard errors; all other errors are 95% confidence intervals reported from <code>lmfit</code>.
+</figcaption>
+<div aria-describedby="tbl-cross-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 24%">
+<col style="width: 15%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Polymer</th>
+<th style="text-align: right;"><span class="math inline">\(T_{\mathrm{ref}}\)</span> (°C)</th>
+<th style="text-align: right;"><span class="math inline">\(E_a\)</span> (kJ/mol)</th>
+<th style="text-align: right;"><span class="math inline">\(\eta_0\)</span> (Pa·s)</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda\)</span> (s)</th>
+<th style="text-align: right;"><span class="math inline">\(n\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">FEP</td>
+<td style="text-align: right;">330</td>
+<td style="text-align: right;">51.4 ± 2.8</td>
+<td style="text-align: right;">3040 ± 40</td>
+<td style="text-align: right;">0.0103 ± 0.0007</td>
+<td style="text-align: right;">0.686 ± 0.028</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PFA</td>
+<td style="text-align: right;">330</td>
+<td style="text-align: right;">44.1 ± 2.4</td>
+<td style="text-align: right;">4214 ± 47</td>
+<td style="text-align: right;">0.0132 ± 0.0007</td>
+<td style="text-align: right;">0.692 ± 0.022</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HT 2181</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">92.7 ± 9.7</td>
+<td style="text-align: right;">12780 ± 725</td>
+<td style="text-align: right;">1.0 ± 0.2</td>
+<td style="text-align: right;">0.529 ± 0.015</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="numerical-methods" class="level1">
+<h1>Numerical Methods</h1>
+<p>For each design, the line speed <span class="math inline">\(V^*\)</span> was defined as the speed at which the larger wall shear stress reached the melt-fracture limit (<span class="math inline">\(2\times10^{5}\)</span> Pa), found with Brent’s method<span class="citation" data-cites="brent_algorithms_2002"><sup><a href="#ref-brent_algorithms_2002" role="doc-biblioref">3</a></sup></span> on <span class="math inline">\(\ln (V)\)</span>.<a href="#fig-wall-stress" class="quarto-xref">Looking at&nbsp;3</a> The fluoropolymer thickness was fixed at its 0.20 mm minimum, and the HT thickness was optimized over the feasible range (<span class="math inline">\(0 &lt; t_\text{HT} \le 0.25 - t_\text{FEP}\)</span> mm) using Brent’s method<span class="citation" data-cites="brent_algorithms_2002"><sup><a href="#ref-brent_algorithms_2002" role="doc-biblioref">3</a></sup></span> for bounded scalar minimization, as implemented in <code>scipy</code><span class="citation" data-cites="2020SciPy-NMeth"><sup><a href="#ref-2020SciPy-NMeth" role="doc-biblioref">4</a></sup></span>. Since this is a bounded minimization, Brent’s method only requires the function be monotonic (<a href="#fig-wall-stress" class="quarto-xref">Figure&nbsp;3</a> (a)) to guarantee the minimum on the interval is found.</p>
+<p>The provided notebooks were ported to a Python class and modified to accept a Cross model (<a href="#eq-crossaT" class="quarto-xref">Equation&nbsp;2</a>).[Codebase available freely on GitHub at <a href="https://github.com/kylecapybara/667-polymer-project">https://github.com/kylecapybara/667-polymer-project</a>.] This was motivated by the shear rates in the solution spanning a range poorly described by a power-law fit (<a href="#fig-wall-stress" class="quarto-xref">Figure&nbsp;3</a> (b)), while a Cross model covers the whole range with one fit, so no shear-rate window has to be chosen.</p>
+<div id="fig-wall-stress" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wall-stress-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-wall-stress" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-wall-stress-a" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-wall-stress-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/wall_stress_vs_V.png" id="fig-wall-stress-a" class="img-fluid figure-img" data-ref-parent="fig-wall-stress">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-wall-stress-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a)
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-wall-stress" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-wall-stress-b" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-wall-stress-b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/cross_vs_powerlaw_fep_only.png" id="fig-wall-stress-b" class="img-fluid figure-img" data-ref-parent="fig-wall-stress">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-wall-stress-b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<ol type="a">
+<li>Wall shear stress as a function of line speed for both the die wall and the wire. (b) Shear rates felt by the fluid in the die for a purely FEP 9835 coating 0.20 mm thick. Clearly, no power-law fit could describe viscosity over this range of shear rates well.</li>
+</ol>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-wall-stress-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="base-case-pure-fluoropolymer" class="level1">
+<h1>Base Case: Pure Fluoropolymer</h1>
+<p>Since the wall stress is proportional to the viscosity (at the wall), and viscosity decreases with temperature, the temperature was set to the highest allowable temperature (330 °C). Maximum line speeds for the base case of a single pure fluoropolymer layer coating are shown in <a href="#tbl-basecase" class="quarto-xref">Table&nbsp;2</a>. The base cases point towards thin FEP layers allowing higher line speeds.</p>
+<div id="tbl-basecase" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-basecase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Single-layer base cases at 330 °C.
+</figcaption>
+<div aria-describedby="tbl-basecase-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Polymer</th>
+<th style="text-align: right;">Thickness (mm)</th>
+<th style="text-align: right;"><span class="math inline">\(V_{\max}\)</span> (m/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Pure FEP 9835</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.0165</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pure PFA 440</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.0114</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pure FEP 9835</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.0109</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pure PFA 440</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.0075</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="results-discussion" class="level1">
+<h1>Results &amp; Discussion</h1>
+<section id="optimization" class="level2">
+<h2 class="anchored" data-anchor-id="optimization">Optimization</h2>
+<p>With the temperature set to 330 °C, the fluoropolymer set to FEP, the number of layers set to two, the layer order set to FEP on the inside, and the thickness of the FEP layer set to the minimum of 0.20 mm, this becomes a 1-D optimization problem. The problem is formalized below: maximize the wire velocity over the set of possible HT thickness values, subject to four constraints.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\underset{t_{\mathrm{HT}}}{\arg\max}\quad &amp; V_w \\
+\text{s.t.}\quad &amp; t_{\mathrm{HT}} &gt; 0 \quad \text{(C1: HT layer present)} \\
+&amp; t_{\mathrm{F}}+t_{\mathrm{HT}} \le 0.25\ \mathrm{mm} \quad \text{(C2: total thickness)} \\
+&amp; \dfrac{\pi\,(R_d^2-R_w^2)\,V_w}{Q_1+Q_2} \le 2 \quad \text{(C3: draw-down ratio)} \\
+&amp; \max_{\xi_{k-1}\le r\le\xi_k}\,|\tau(r)| \le \tau_{\text{melt fracture}}, \quad k=1,2 \quad \text{(C4: melt fracture)}
+\end{aligned}
+\]</span></p>
+<p>For each feasible <span class="math inline">\(t_{\mathrm{HT}}\)</span>, the maximum wire speed <span class="math inline">\(V^*(t_{\mathrm{HT}})\)</span> at which the wall stress stays at the melt-fracture limit was found with root finding. The outer problem is then solved with a bounded Brent search<span class="citation" data-cites="brent_algorithms_2002"><sup><a href="#ref-brent_algorithms_2002" role="doc-biblioref">3</a></sup></span>.[<code>scipy.optimize.minimize_scalar</code> with <code>method="bounded"</code>] It finds the global maximum only if <span class="math inline">\(V^*(t_{\mathrm{HT}})\)</span> is unimodal on the interval. This assumption is verified in <a href="#fig-vstar" class="quarto-xref">Figure&nbsp;4</a> (a). Details of the optimal two-layer coating design are shown in <a href="#tbl-optimal" class="quarto-xref">Table&nbsp;3</a>.</p>
+<div id="tbl-optimal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-optimal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Optimal coating design at 330 °C, with an FEP inner layer and HT outer layer, using the Trios HT activation energy (92.7 kJ/mol).
+</figcaption>
+<div aria-describedby="tbl-optimal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 34%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Processing temperature</td>
+<td style="text-align: left;"><span class="math inline">\(T\)</span></td>
+<td style="text-align: left;">330 °C</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Layer order</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">FEP (inner), HT (outer)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FEP thickness</td>
+<td style="text-align: left;"><span class="math inline">\(t_{\mathrm{F}}\)</span></td>
+<td style="text-align: left;">0.20 mm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Optimal HT thickness</td>
+<td style="text-align: left;"><span class="math inline">\(t_{\mathrm{HT}}^*\)</span></td>
+<td style="text-align: left;">0.029 mm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Total thickness</td>
+<td style="text-align: left;"><span class="math inline">\(t_{\mathrm{F}}+t_{\mathrm{HT}}^*\)</span></td>
+<td style="text-align: left;">0.229 mm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maximum wire speed</td>
+<td style="text-align: left;"><span class="math inline">\(V^*\)</span></td>
+<td style="text-align: left;">0.0568 m/s (3.41 m/min)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>We checked the choice to hold FEP at 0.20 mm by re-optimizing the HT layer at thicker FEP layers (<a href="#tbl-fep-thickness" class="quarto-xref">Table&nbsp;4</a>). <span class="math inline">\(V^*\)</span> drops each time FEP gets thicker, so the 0.20 mm lower bound is a valid constraint, and fixing it there loses nothing.</p>
+<div id="tbl-fep-thickness" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fep-thickness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Optimal line speed at 330 °C as the FEP layer is made thicker, with the HT thickness re-optimized each time.
+</figcaption>
+<div aria-describedby="tbl-fep-thickness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">\(t_\text{FEP}\)</span> (mm)</th>
+<th style="text-align: right;">optimal <span class="math inline">\(t_\text{HT}\)</span> (mm)</th>
+<th style="text-align: right;"><span class="math inline">\(V^*\)</span> (m/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.029</td>
+<td style="text-align: right;">0.0570</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">0.032</td>
+<td style="text-align: right;">0.0506</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0.030</td>
+<td style="text-align: right;">0.0455</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.0391</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The choice to pin the temperature to 330 °C was also investigated. Across 285–330 °C, 330 °C is optimal (<a href="#fig-vstar-T" class="quarto-xref">Figure&nbsp;4 (b)</a>). Two effects compete when varying the HT layer thickness. The HT layer acts as a lubricating skin that carries most of the velocity drop to zero. But every bit of HT added is more melt that has to be pushed through a land that is already full, so the pressure gradient rises, and with it the stress at the die wall. Past about 0.03 mm, the second effect wins.</p>
+<p><span class="math inline">\(V^*\)</span> increased monotonically with die temperature over 285–330 °C, so the optimum lies at 330 °C, giving <span class="math inline">\(V^* = 0.057\)</span> m/s (3.4 m/min) at <span class="math inline">\(t_\text{HT} = 0.029\)</span> mm. That is 3.45 times the speed of a 0.20 mm FEP coat on its own at the same temperature (<a href="#fig-vstar-T" class="quarto-xref">Figure&nbsp;4 (b)</a>). The advantage grows with temperature, from a factor of 1.96 at 285 °C to 3.45 at 330 °C, following from the activation energies in <a href="#tbl-cross" class="quarto-xref">Table&nbsp;1</a>. The optimal HT thickness barely moves across the sweep (0.025 mm at 285 °C to 0.029 mm at 330 °C), so pinning the FEP layer thickness to 0.20 mm is a valid approach.</p>
+<div id="fig-vstar" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vstar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-vstar" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-vstar-tHT" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-vstar-tHT-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/vstar_vs_tHT.png" class="img-fluid figure-img" data-ref-parent="fig-vstar">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-vstar-tHT-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Varying the HT layer’s thickness.
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-vstar" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-vstar-T" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-vstar-T-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/vstar_vs_T.png" class="img-fluid figure-img" data-ref-parent="fig-vstar">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-vstar-T-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Varying the die temperature.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vstar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Wire coating speed limits. The very last point in (a) at 330 °C drops because the limiting wall becomes the wire and not the die.
+</figcaption>
+</figure>
+</div>
+<p>The radial profiles at the optimum (<a href="#fig-profiles" class="quarto-xref">Figure&nbsp;5</a>) show how the two layers split the work. The shear stress runs from <span class="math inline">\(+1.05\times10^5\)</span> Pa at the wire to <span class="math inline">\(-2.0\times10^5\)</span> Pa at the die wall, so the wire sits at only about half the melt-fracture limit. The velocity peaks at about 0.059 m/s near <span class="math inline">\(r = 0.38\)</span> mm, slightly faster than the wire itself. The FEP stays close to its zero-shear viscosity across most of its thickness, with shear rates up to about 100 s⁻¹. The HT layer, in contrast, sees 600–1000 s⁻¹, where it has thinned by more than an order of magnitude. In the land the FEP layer is 0.275 mm thick and the HT layer 0.062 mm, and the HT layer takes almost all of the drop from 0.05 m/s to zero at the die wall.</p>
+<div id="fig-profiles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-profiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/profiles_at_optimum.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-profiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Radial profiles of axial velocity, shear stress, and viscosity for the optimal coating.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sensitivity-to-cross-model-parameters" class="level2">
+<h2 class="anchored" data-anchor-id="sensitivity-to-cross-model-parameters">Sensitivity to Cross Model Parameters</h2>
+<p>The Cross parameters in <a href="#tbl-cross" class="quarto-xref">Table&nbsp;1</a> carry 95% confidence intervals from <code>lmfit</code>, but the optimization above treats them as exact. To see how much this matters, a one-at-a-time sensitivity analysis was completed by taking each Cross parameter to the low end and then the high end of its confidence interval, while holding all other parameters at their fitted values. For each case, the HT thickness was re-optimized at 330 °C using the same bounded Brent search. The results are shown in <a href="#fig-tornado" class="quarto-xref">Figure&nbsp;6</a>.</p>
+<div id="fig-tornado" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tornado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/sensitivity_tornado.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tornado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Change in (a) the optimal HT thickness <span class="math inline">\(t^*_{HT}\)</span> and (b) the speed limit <span class="math inline">\(V^*\)</span> at 330 °C when each Cross parameter is set to the low (blue) or high (orange) end of its 95% confidence interval.
+</figcaption>
+</figure>
+</div>
+<p>From <a href="#fig-tornado" class="quarto-xref">Figure&nbsp;6</a>, the optimal HT thickness barely changes for any of the parameters. Across all twelve cases, <span class="math inline">\(t^*_{HT}\)</span> stays between 0.0279 and 0.0286 mm, which is at most a 2% change from the base design. The speed limit, on the other hand, changes a lot. <span class="math inline">\(V^*\)</span> moves by −21% to +22% across the HT <span class="math inline">\(\lambda\)</span> interval, −13% to +17% across HT <span class="math inline">\(n\)</span>, and +11% to −9% across HT <span class="math inline">\(\eta_0\)</span>. None of the FEP parameters change <span class="math inline">\(V^*\)</span> by more than 0.4%.</p>
+<p>This is because melt fracture happens at the die wall, which only the HT layer touches. At the shear rates there (600–1000 s⁻¹), the Cross model simplifies to <span class="math inline">\(\eta \approx \eta_0 (\lambda\dot{\gamma})^{-n}\)</span>, so the HT parameters directly set the wall viscosity, and <span class="math inline">\(\lambda\)</span> has the largest uncertainty (±23%). The FEP layer stays near its zero-shear viscosity away from the wall, so its parameters barely matter.</p>
+<p>One limitation of the one-at-a-time analysis is that it treats each parameter as independent, when in reality the fitted parameters are correlated. For HT, <span class="math inline">\(\ln\eta_0\)</span> and <span class="math inline">\(\ln\lambda\)</span> have a correlation coefficient of 0.95, meaning that a higher <span class="math inline">\(\eta_0\)</span> almost always comes with a higher <span class="math inline">\(\lambda\)</span>. Since these two effects mostly cancel out at the die wall, changing them one at a time overestimates the uncertainty. To account for this, a Monte Carlo analysis was completed. A total of 300 sets of Cross parameters were randomly drawn using the covariance matrix from each <code>lmfit</code> fit, and the HT thickness was re-optimized for each set. This was then repeated with the activation energies also varied, using the standard errors from <a href="#tbl-cross" class="quarto-xref">Table&nbsp;1</a>.</p>
+<div id="tbl-mc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Monte Carlo 95% intervals (2.5th to 97.5th percentile, 300 samples each) on the optimal design at 330 °C.
+</figcaption>
+<div aria-describedby="tbl-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 18%">
+<col style="width: 23%">
+<col style="width: 15%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameters sampled</th>
+<th style="text-align: right;"><span class="math inline">\(t^*_{HT}\)</span> median (mm)</th>
+<th style="text-align: right;"><span class="math inline">\(t^*_{HT}\)</span> 95% interval (mm)</th>
+<th style="text-align: right;"><span class="math inline">\(V^*\)</span> median (m/s)</th>
+<th style="text-align: right;"><span class="math inline">\(V^*\)</span> 95% interval (m/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cross (<span class="math inline">\(\eta_0\)</span>, <span class="math inline">\(\lambda\)</span>, <span class="math inline">\(n\)</span>)</td>
+<td style="text-align: right;">0.0285</td>
+<td style="text-align: right;">0.0281 – 0.0288</td>
+<td style="text-align: right;">0.0569</td>
+<td style="text-align: right;">0.0543 – 0.0602</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cross and <span class="math inline">\(E_a\)</span></td>
+<td style="text-align: right;">0.0284</td>
+<td style="text-align: right;">0.0279 – 0.0288</td>
+<td style="text-align: right;">0.0568</td>
+<td style="text-align: right;">0.0477 – 0.0683</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The results of both Monte Carlo runs are shown in <a href="#tbl-mc" class="quarto-xref">Table&nbsp;5</a>. With the correlations included, the Cross fits alone give a <span class="math inline">\(V^*\)</span> interval of 0.054–0.060 m/s, a spread of about ±5%, instead of the ±21% from the one-at-a-time analysis. Adding the activation energy uncertainty widens this to 0.048–0.068 m/s, while <span class="math inline">\(t^*_{HT}\)</span> stays between 0.0279 and 0.0288 mm in every case. This means most of the uncertainty in the predicted line speed comes from the HT activation energy, since 330 °C is 15 °C above the highest HT measurement. The most useful next experiment would therefore be HT frequency sweeps at higher temperatures, up to 330 °C, which would tighten the activation energy and remove the extrapolation. Either way, the recommended HT thickness of about 0.029 mm does not change.</p>
+</section>
+<section id="sensitivity-to-tts-shifting" class="level2">
+<h2 class="anchored" data-anchor-id="sensitivity-to-tts-shifting">Sensitivity to TTS Shifting</h2>
+<p>Since the time–temperature superposition for HT was non-trivial compared to FEP and PFA, the sensitivity of the optimal coating design to the shifting method was explored. For this, the <code>mastercurves</code> Python package<span class="citation" data-cites="lennon_data-driven_2022"><sup><a href="#ref-lennon_data-driven_2022" role="doc-biblioref">5</a></sup></span> (from McKinley and Swan at MIT) on different horizontal shifting bases was compared to manually using Trios’s auto-shift TTS.<span class="citation" data-cites="lennon_data-driven_2022"><sup><a href="#ref-lennon_data-driven_2022" role="doc-biblioref">5</a></sup></span>, the basis of the <code>mastercurves</code> package, employs Gaussian process regression to describe the data, and then uses maximum <em>a posteriori</em> estimation to optimize the shift factors. The results are summarized in <a href="#tbl-ht-sensitivity" class="quarto-xref">Table&nbsp;6</a>. The activation energy is sensitive to the method of shifting, especially on a <span class="math inline">\(\tan(\delta)\)</span> basis, and the critical speed at the optimal HT layer thickness is, too. The optimal HT layer thickness, <span class="math inline">\(t_{HT}^*\)</span>, is not.</p>
+<div id="tbl-ht-sensitivity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ht-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Sensitivity of the critical HT thickness <span class="math inline">\(t_{HT}^*\)</span> and critical wire speed <span class="math inline">\(V^*\)</span> to the source of the HT activation energy <span class="math inline">\(E_a\)</span>, at 315 °C and 330 °C. Non-Trios shifts were done with <code>mastercurves</code><span class="citation" data-cites="lennon_data-driven_2022"><sup><a href="#ref-lennon_data-driven_2022" role="doc-biblioref">5</a></sup></span>.
+</figcaption>
+<div aria-describedby="tbl-ht-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 24%">
+<col style="width: 17%">
+<col style="width: 18%">
+<col style="width: 14%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">T (°C)</th>
+<th style="text-align: left;">Shift basis</th>
+<th style="text-align: right;"><span class="math inline">\(E_a\)</span> (kJ/mol)</th>
+<th style="text-align: right;"><span class="math inline">\(t_{HT}^*\)</span> (mm)</th>
+<th style="text-align: right;"><span class="math inline">\(V^*\)</span> (m/s)</th>
+<th style="text-align: right;"><span class="math inline">\(V^*\)</span> (m/min)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">315</td>
+<td style="text-align: left;"><span class="math inline">\(G'\)</span></td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">0.0283</td>
+<td style="text-align: right;">0.0389</td>
+<td style="text-align: right;">2.33</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">315</td>
+<td style="text-align: left;"><span class="math inline">\(G''\)</span></td>
+<td style="text-align: right;">87.6</td>
+<td style="text-align: right;">0.0279</td>
+<td style="text-align: right;">0.0356</td>
+<td style="text-align: right;">2.14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">315</td>
+<td style="text-align: left;"><span class="math inline">\(\tan\delta\)</span></td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">0.0285</td>
+<td style="text-align: right;">0.0456</td>
+<td style="text-align: right;">2.73</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">315</td>
+<td style="text-align: left;"><span class="math inline">\(\lvert\eta^*\rvert\)</span></td>
+<td style="text-align: right;">90.3</td>
+<td style="text-align: right;">0.028</td>
+<td style="text-align: right;">0.036</td>
+<td style="text-align: right;">2.16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">315</td>
+<td style="text-align: left;"><span class="math inline">\(\lvert\eta^*\rvert\)</span> (Trios)</td>
+<td style="text-align: right;">92.7</td>
+<td style="text-align: right;">0.028</td>
+<td style="text-align: right;">0.0364</td>
+<td style="text-align: right;">2.18</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">330</td>
+<td style="text-align: left;">GP <span class="math inline">\(G'\)</span></td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">0.0285</td>
+<td style="text-align: right;">0.0648</td>
+<td style="text-align: right;">3.89</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">330</td>
+<td style="text-align: left;"><span class="math inline">\(G''\)</span></td>
+<td style="text-align: right;">87.6</td>
+<td style="text-align: right;">0.0284</td>
+<td style="text-align: right;">0.0543</td>
+<td style="text-align: right;">3.26</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">330</td>
+<td style="text-align: left;"><span class="math inline">\(\tan\delta\)</span></td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">0.0274</td>
+<td style="text-align: right;">0.0895</td>
+<td style="text-align: right;">5.37</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">330</td>
+<td style="text-align: left;"><span class="math inline">\(\lvert\eta^*\rvert\)</span></td>
+<td style="text-align: right;">90.3</td>
+<td style="text-align: right;">0.0285</td>
+<td style="text-align: right;">0.0557</td>
+<td style="text-align: right;">3.34</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">330</td>
+<td style="text-align: left;"><span class="math inline">\(\lvert\eta^*\rvert\)</span> (Trios)</td>
+<td style="text-align: right;">92.7</td>
+<td style="text-align: right;">0.0285</td>
+<td style="text-align: right;">0.0568</td>
+<td style="text-align: right;">3.41</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="supplemental-tooling-study-die-bore" class="level2">
+<h2 class="anchored" data-anchor-id="supplemental-tooling-study-die-bore">Supplemental Tooling Study: Die Bore</h2>
+<p>The assigned die land bore was 1.250 mm, but relaxing this constraint allows for a more optimal design capable of another 3-fold increase in production speed. The copper diameter, land length, temperature, and finished FEP thickness remain 0.577 mm, 0.10 mm, 330 °C, and 200 μm, respectively.</p>
+<p>For finished annular layer area <span class="math inline">\(A_{s,k}\)</span> and solid and melt densities <span class="math inline">\(\rho_{s,k}\)</span> and <span class="math inline">\(\rho_{m,k}\)</span>, mass conservation gives</p>
+<p><span class="math display">\[
+Q_k=V_w A_{s,k}\frac{\rho_{s,k}}{\rho_{m,k}},\qquad
+\mathrm{DDR}=\frac{\pi(R_d^2-R_w^2)}{\sum_k A_{s,k}\rho_{s,k}/\rho_{m,k}}\leq2.
+\]</span></p>
+<p>Here <span class="math inline">\(R_d\)</span> and <span class="math inline">\(R_w\)</span> are die and wire radii. Bore therefore changes the land flow area without changing the required finished cable, and line speed cancels from draw-down. The annular stress field is</p>
+<p><span class="math display">\[
+\tau_{rz}(r)=-\frac{\mathcal{G}r}{2}+\frac{C}{r},\qquad
+\mathcal{G}=-\frac{dp}{dz},\qquad
+\max_k\max_{r\in k}|\tau_{rz}|=200\ \mathrm{kPa}.
+\]</span></p>
+<p>The pressure gradient and polymer interface positions are calculated to satisfy the required layer flow rates, no-slip boundary conditions, and continuity of velocity and shear stress at each interface.</p>
+<p>Increasing the die bore initially reduces die-wall shear stress at a fixed throughput, allowing higher production rates. Opening the bore from 1.250 to 1.392 mm increases melt-fracture onset speed from 3.42 to 7.61 m/min, a 122.7% increase (<a href="#fig-supp-bore" class="quarto-xref">Figure&nbsp;7</a>). At the assigned bore, the signed shear stresses at the wire and die are <span class="math inline">\(+105\)</span> and <span class="math inline">\(-200\)</span> kPa, respectively. At the 1.392 mm optimum, both reach approximately <span class="math inline">\(-200\)</span> kPa. The sign reversal at the wire means that the melt initially pulls the wire forward, whereas at the larger bore the moving wire drags the adjacent melt forward. Further widening makes wire-side shear the limiting condition.</p>
+<p>Optimizing the outer HT thickness and bore shows a 1.450 mm bore capable of fracture-less operation at 9.90 m/min. The 200 μm FEP and 50 μm outer HT layers use the full 250 μm finished-coating allowance. The larger melt flow permits a wider bore within the drawdown bound.</p>
+<p>The additional degree of freedom from releasing the bore constraint makes a 3-layer strategy more viable, since it can solve wire-side bottlenecking. With HT at the wire as well, the best split is approximately 26 μm inner HT, 200 μm FEP, and 24 μm outer HT, with a 1.588 mm bore. However, its 10.06 m/min production rate is only 0.15 m/min (1.52%) above the best two-layer design (<a href="#fig-supp-inner" class="quarto-xref">Figure&nbsp;8</a>).</p>
+<p>A bore near 1.45 mm with 200 μm FEP and 50 μm outer HT is therefore a promising candidate design: it combines the simplicity of two-layer tooling, yet predicts 2.90 times the production speed capacity. The relatively small speed increase when switching to a three-layer system offers limited justification for added feed and interface complexity.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-supp-bore" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-supp-bore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/line_speed_vs_die_bore.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-supp-bore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Bore sweep at 330 °C with 200 μm finished FEP and fixed outer HT thicknesses of 28.5 and 50 μm. Each curve ends at its own DDR = 2 bound. Solid and dashed portions indicate die- and wire-limited onset, respectively. The two marked blue points compare exactly the same finished cable.
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-supp-inner" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-supp-inner-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/line_speed_vs_wire_side_ht.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-supp-inner-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Wire-side HT sweep with total HT fixed at 50 μm, finished FEP fixed at 200 μm, and temperature fixed at 330 °C. The solid curve re-optimizes bore at each split; the dashed curve holds the bore at the assigned 1.250 mm. The zero-based speed axis puts the small three-layer benefit in perspective.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="conclusions" class="level1">
+<h1>Conclusions</h1>
+<p>A 0.20 mm FEP 9835 layer on the wire with a 0.029 mm HT 2181 layer outside it, run at a die temperature of 330 °C, allows a line speed of 0.057 m/s (3.4 m/min) before melt fracture. That is about 3.5 times faster than the best single-layer fluoropolymer coating. The gain comes from HT’s much stronger shear thinning: placed against the die wall, it takes up the high-shear region and lets the FEP flow at low stress. FEP was preferred over PFA because of its lower viscosity, and the FEP layer was kept at its minimum thickness because any extra FEP lowers the speed limit. The optimum sits at the top of the temperature window, which relies on extrapolating the HT rheology 15 °C past the measured data. If that extrapolation is not acceptable, running at 315 °C still gives 2.2 m/min.</p>
+<p>Propagating the fitting uncertainty through the optimization gives a 95% interval of 0.028–0.029 mm on the optimal HT thickness, so the design itself is robust, while the speed limit ranges from 0.048 to 0.068 m/s, mostly because of the uncertainty in the HT activation energy. If the die bore can be changed, opening it to about 1.45 mm with a 50 μm outer HT layer is predicted to reach 9.9 m/min, about 2.9 times the assigned-bore design, while adding a third HT layer at the wire gains only 1.5%. Measuring HT at 330 °C, which would narrow the line speed estimate the most, and checking interfacial stability between the two layers are the next steps before trying this design on a line.</p>
+</section>
+<section id="sec-app-shifting" class="level1">
+<h1>Appendix A: Shifting Data</h1>
+<p><a href="#tbl-aT-bases" class="quarto-xref">Table&nbsp;7</a> contains <span class="math inline">\(a_T\)</span> from TRIOS and from different shifting bases with Kyle Lennon’s <code>mastercurves</code> package. For FEP and PFA the <span class="math inline">\(\tan \delta\)</span> is reasonably similar to the others, but for HT it is fairly different.</p>
+<div id="tbl-aT-bases" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-aT-bases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: Shift factors <span class="math inline">\(a_T\)</span> relative to <span class="math inline">\(T_\text{ref}\)</span> (330 °C for FEP and PFA, 300 °C for HT 2181), from TRIOS and from the <code>mastercurves</code> GP fit on each basis.
+</figcaption>
+<div aria-describedby="tbl-aT-bases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 10%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 28%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Polymer</th>
+<th style="text-align: right;">T (°C)</th>
+<th style="text-align: right;">TRIOS</th>
+<th style="text-align: right;"><span class="math inline">\(G'\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(G''\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lvert\eta^*\rvert\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\tan\delta\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">FEP 9835</td>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">0.742</td>
+<td style="text-align: right;">0.779</td>
+<td style="text-align: right;">0.744</td>
+<td style="text-align: right;">0.739</td>
+<td style="text-align: right;">0.827</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FEP 9835</td>
+<td style="text-align: right;">370</td>
+<td style="text-align: right;">0.528</td>
+<td style="text-align: right;">0.579</td>
+<td style="text-align: right;">0.530</td>
+<td style="text-align: right;">0.530</td>
+<td style="text-align: right;">0.636</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PFA 440HPAX</td>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">0.735</td>
+<td style="text-align: right;">0.746</td>
+<td style="text-align: right;">0.736</td>
+<td style="text-align: right;">0.736</td>
+<td style="text-align: right;">0.761</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PFA 440HPAX</td>
+<td style="text-align: right;">370</td>
+<td style="text-align: right;">0.579</td>
+<td style="text-align: right;">0.601</td>
+<td style="text-align: right;">0.581</td>
+<td style="text-align: right;">0.581</td>
+<td style="text-align: right;">0.634</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HT 2181</td>
+<td style="text-align: right;">285</td>
+<td style="text-align: right;">1.54</td>
+<td style="text-align: right;">1.70</td>
+<td style="text-align: right;">1.53</td>
+<td style="text-align: right;">1.56</td>
+<td style="text-align: right;">2.03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HT 2181</td>
+<td style="text-align: right;">315</td>
+<td style="text-align: right;">0.555</td>
+<td style="text-align: right;">0.524</td>
+<td style="text-align: right;">0.583</td>
+<td style="text-align: right;">0.574</td>
+<td style="text-align: right;">0.436</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="appendix-b-cross-model-with-e_a" class="level1">
+<h1>Appendix B: Cross Model with <span class="math inline">\(E_a\)</span></h1>
+<p>The shared notebooks were adapted to take in a Cross model for a specific layer in the coating, and the Cross model equation used has the TTS shifting factors in it.</p>
+<p><span id="eq-crossaT"><span class="math display">\[
+\begin{aligned}
+|\eta^*(\omega, T)| &amp;= \frac{a_T}{b_T}\,\frac{\eta_0}{1 + \left(\lambda\, a_T\,\omega\right)^{m}} \\
+a_T &amp;= \exp\!\left[\frac{E_a}{R}\left(\frac{1}{T} - \frac{1}{T_\text{ref}}\right)\right] \\
+b_T &amp;= \frac{T_\text{ref}}{T}
+\end{aligned}
+\tag{2}\]</span></span></p>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-cross_rheology_1965" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(1) </div><div class="csl-right-inline">Cross, M. M. Rheology of Non-<span>Newtonian</span> Fluids: <span>A</span> New Flow Equation for Pseudoplastic Systems. <em>Journal of Colloid Science</em> <strong>1965</strong>, <em>20</em> (5), 417–437. <a href="https://doi.org/10.1016/0095-8522(65)90022-X">https://doi.org/10.1016/0095-8522(65)90022-X</a>.</div>
+</div>
+<div id="ref-newville_lmfit_2016" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(2) </div><div class="csl-right-inline">Newville, M.; Stensitzki, T.; Allen, D. B.; Rawlik, M.; Ingargiola, A.; Nelson, A. <a href="https://ui.adsabs.harvard.edu/abs/2016ascl.soft06014N">Lmfit: <span>Non</span>-<span>Linear</span> <span>Least</span>-<span>Square</span> <span>Minimization</span> and <span>Curve</span>-<span>Fitting</span> for <span>Python</span></a>. <em>Astrophysics Source Code Library</em> <strong>2016</strong>, ascl:1606.014.</div>
+</div>
+<div id="ref-brent_algorithms_2002" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(3) </div><div class="csl-right-inline">Brent, R. P. <em>Algorithms for Minimization Without Derivatives</em>; Dover Publications: Mineola, N.Y, 2002.</div>
+</div>
+<div id="ref-2020SciPy-NMeth" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(4) </div><div class="csl-right-inline"><span class="nocase">Virtanen, P.; Gommers, R.; Oliphant, T. E.; Haberland, M.; Reddy, T.; Cournapeau, D.; Burovski, E.; Peterson, P.; Weckesser, W.; Bright, J.; van der Walt, S. J.; Brett, M.; Wilson, J.; Millman, K. J.; Mayorov, N.; Nelson, A. R. J.; Jones, E.; Kern, R.; Larson, E.; Carey, C. J.; Polat, İ.; Feng, Y.; Moore, E. W.; VanderPlas, J.; Laxalde, D.; Perktold, J.; Cimrman, R.; Henriksen, I.; Quintero, E. A.; Harris, C. R.; Archibald, A. M.; Ribeiro, A. H.; Pedregosa, F.; van Mulbregt, P.; SciPy 1.0 Contributors</span>. <span class="nocase"><span>SciPy</span> 1.0: Fundamental Algorithms for Scientific Computing in Python</span>. <em>Nature Methods</em> <strong>2020</strong>, <em>17</em>, 261–272. <a href="https://doi.org/10.1038/s41592-019-0686-2">https://doi.org/10.1038/s41592-019-0686-2</a>.</div>
+</div>
+<div id="ref-lennon_data-driven_2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(5) </div><div class="csl-right-inline">Lennon, K. R.; McKinley, G. H.; Swan, J. W. A Data-Driven Method for Automated Data Superposition with Applications in Soft Matter Science, 2022. <a href="https://doi.org/10.48550/arXiv.2204.09521">https://doi.org/10.48550/arXiv.2204.09521</a>.</div>
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../about.html">
+<p>About</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/kylecapybara">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="mailto:kwode@udel.edu">
+<p>Contact</p>
+</a>
+  </li>  
+</ul>
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

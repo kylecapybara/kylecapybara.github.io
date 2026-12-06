@@ -1,0 +1,144 @@
+---
+toc: true
+categories:
+  - rheology
+date: '2026-05-01'
+title: "Rheology of Shampoo"
+subtitle: "A dog shampoo compared to baby shampoo, with a time–temperature superposition study"
+author:
+  - Snehal Choudhury
+  - Eric Dickson-Peppler
+  - Britney Sedano
+  - Kyle Wodehouse
+bibliography: references.bib
+csl: acs.csl
+---
+
+::: {.project-meta}
+**Type:** Team lab report (Group 6)<br>
+**Tools:** TA Instruments AR-G2 rheometer, TRIOS, Cross model and time–temperature superposition fitting<br>
+**Role:** Co-author on measurements, analysis, and write-up
+:::
+
+> This was a group rheology lab for CHE course work at the University of Delaware. We compared a commercial dog shampoo with a baby shampoo using oscillatory and steady shear on a cone-and-plate rheometer, and then built a time–temperature superposition master curve for an unknown shampoo sample.
+
+
+# Abstract
+
+Commercial shampoos require rheological formulation that balances dispensing, adherence, detangling, and rinsing. In this study, the rheology of a pet shampoo (Bugalugs™ Tangle Tame 3-in-1) was investigated and compared to a benchmark product (Johnson & Johnson's Baby Shampoo) using cone-and-plate rheometry at 25 °C. Amplitude sweeps identified a linear viscoelastic regime extending beyond 10% strain. Small-amplitude oscillatory shear (SAOS) frequency sweeps revealed both formulations exhibit classic single-mode Maxwell fluid behavior ($R^2 > 0.97$–$0.99$), confirming that both rely on entangled wormlike micelle networks in Cates' fast-breaking regime. However, Bugalugs exhibited a plateau modulus ($G = 300.1$ Pa) more than double that of J&J ($G = 143.4$ Pa) and a shorter relaxation time ($\tau = 0.022$ s vs. $0.038$ s), reflecting a denser micellar network built from an ionic SLES/CAPB/salt chassis compared to J&J's softer, sulfate-free blend safe for babies' eyes. Both products obeyed the Cox–Merz rule up to approximately $20$ s⁻¹, beyond which shear-induced micellar breakdown likely causes steady shear viscosity to drop below complex viscosity. At high shear rates ($200$ s⁻¹), Bugalugs retained higher viscosity ($1.17$ Pa·s vs. $0.43$ Pa·s), providing the lubricating film and structural cushion necessary to detangle dense, coarse animal fur. Finally, multi-temperature analysis (10–40 °C) on an unknown shampoo sample validated time–temperature superposition, where zero-shear viscosity fits from steady shear data yielded empirical shift factors ($a_T$) which collapsed the dynamic moduli at different temperatures onto a single master curve at $T_\text{ref} = 20$ °C.
+
+
+# Introduction
+
+If you have ever taken a walk down the shampoo aisle in Target, you would see a variety of different shampoos for all types of hair. So we decided to leave Target and go to Petco instead, where we found a whole range of animal shampoos. One product that caught our attention was Bugalugs™ Tangle Tame 3-in-1 Shampoo, Conditioner + Detangler. Dog fur is coarser and denser than human hair, and our shampoo even markets itself as a detangler, which led us to question how dog shampoo formulations differ rheologically from human shampoo. To investigate this question, we compared the rheology of the Bugalugs™ dog shampoo to Johnson & Johnson's Baby Shampoo, which we used as a reference because it is a well-known, widely available human hair product with a simple formulation.
+
+Most shampoos are complex, non-Newtonian fluids because their surfactants are engineered to assemble into entangled wormlike micelles, providing the shear-thinning behavior needed for easy dispensing while maintaining micellar structures for capturing built-up oils on hair (human or dog). To probe these microstructures, we performed three rheological tests: oscillation amplitude sweeps to define the linear viscoelastic region, small-amplitude oscillatory shear (SAOS) frequency sweeps to quantify dynamic moduli ($G'$, $G''$) and complex viscosity ($|\eta^*|$), and steady shear flow sweeps to assess shear-thinning and test the Cox–Merz rule. Together, these measurements reveal how the microstructural dynamics of wormlike micelles are tailored to meet the disparate functional needs of canine fur versus human hair.
+
+
+# Methods
+
+The shampoo under test was 'Bugalugs™ Tangle Tame 3-in-1 Shampoo, Conditioner + Detangler,' a commercial pet-grooming product purchased from Petco®. All measurements ran at 25 °C on a TA Instruments AR-G2 rheometer controlled through TRIOS software. The rheometer was fitted with a 40 mm, 2° stainless steel cone-and-plate geometry on a Peltier plate. A cone-and-plate geometry keeps the shear rate uniform across the sample, which a parallel-plate geometry cannot do. The truncation gap was 53 μm, the trim gap offset was 50 μm, and the loading gap was 45,000 μm. At these settings, the geometry needed a minimum sample volume of 0.585 mL, as reported in TRIOS.
+
+Before loading the sample, we ran an instrument inertia calibration with no geometry attached, then cleaned the geometry and Peltier plate with ethanol. With the geometry attached, we ran its inertia and friction calibrations, followed by the standard rotational and oscillatory mapping routines. We then zeroed the gap between the plate and the geometry and raised the geometry to the loading gap. With the Peltier plate at 25 °C, we loaded the required sample volume onto the plate, lowered the geometry to the trim gap to confirm enough sample was present, then lowered it to the measurement gap and wiped away the excess with a paper towel.
+
+To find the linear viscoelastic region, we ran oscillation amplitude sweeps from 0.1% to 1000% strain at 25 °C, at angular frequencies spanning the low, medium, and high end of the range we planned to probe with the frequency sweep (1, 20, 100 rad/s). Where all three sweeps stayed linear (@fig-amplitude), we picked a strain of 10% for the frequency sweep. We then ran a small-amplitude oscillatory shear (SAOS) frequency sweep at 25 °C and 10% strain, from 0.5 to 200 rad/s. Measurements were taken both while increasing the frequency between points and decreasing the frequency between points, to check for hysteresis. We ran a logarithmic flow sweep from 0.5 to 200 s⁻¹ at 25 °C, five points per decade, with steady-state sensing enabled and a maximum equilibration time of 60 s per point. We then reversed the sweep, running from 200 s⁻¹ back down to 0.5 s⁻¹ under the same conditions.
+
+After the last measurement, we raised the geometry to the loading gap, detached it, and cleaned the geometry and Peltier plate with paper towels. We returned the geometry to its storage box.
+
+
+# Results & Discussion
+
+## Amplitude Sweep
+
+The results from our amplitude sweep are shown in @fig-amplitude. The modulus is roughly flat for all frequencies until roughly 40% strain for the sweep at a frequency of 100 rad/s. The $G'$ curve for the lowest frequency shows noise, as the measured modulus is nearing the limit of detection for the rheometer (purple solid line with triangle markers). After seeing this result, a 10% oscillation strain was selected for the frequency sweep experiment to keep the sample within the linear viscoelastic region.
+
+![Storage modulus ($G'$) and loss modulus ($G''$) as a function of oscillation strain at different frequencies.](figures/our_fig4_LVE_amplitude_sweeps.png){#fig-amplitude}
+
+
+## Frequency Sweep
+
+We performed a frequency sweep on our sample to probe the viscoelastic response of our shampoo at different timescales. The results are shown in @fig-saos. It is clear that this sample behaves like a liquid at low frequencies (as $G'' > G'$), but then transitions to behaving more elastically at 45 rad/s for the dog shampoo and 26 rad/s for the J&J sample ($G' > G''$). For such a simple viscoelastic behavior that models a fluid, the Maxwell model, a spring and dashpot in series, is a natural choice. The fit is great for $G'$ at all frequencies tested and great for $G''$ below 100 rad/s. Model fit parameters are shown in @tbl-maxwell. Perhaps a model for a liquid with more than one relaxation time, like the Jeffreys model, would provide a better fit at high frequencies. This may be because the shampoo is formulated such that it forms wormlike micelles (*vide infra*), which are known to have both a reptation mode of relaxation ($\tau_\text{rep}$) and a micelle-breaking mode of relaxation ($\tau_\text{br}$).[There is an entire subsection of MEM dedicated to this in 2.9!]
+
+| Sample               | $G$ (Pa) | $\tau$ (s) | $\omega_c$ (rad/s) | $R^2$ ($G'$) | $R^2$ ($G''$) |
+|:---------------------|---------:|-----------:|-------------------:|-------------:|--------------:|
+| Bugalugs dog shampoo | 300.1    | 0.02211    | 45.22              | 0.9794       | 0.9749        |
+| J&J baby shampoo     | 143.4    | 0.03819    | 26.18              | 0.9993       | 0.9988        |
+
+: Fitted Maxwell model parameters to SAOS of different shampoo samples. {#tbl-maxwell}
+
+![Storage modulus ($G'$), loss modulus ($G''$), and complex viscosity ($\eta^*$) vs. angular frequency for Bugalugs dog shampoo and J&J baby shampoo. Lines are fits to a Maxwell model. Model parameters are shown in @tbl-maxwell.](figures/compare_fig2_frequency_sweep_maxwell.png){#fig-saos}
+
+
+## Steady Shear Flow Sweep
+
+Next, we performed a steady shear flow sweep on our sample to determine whether the steady shear viscosity matches the complex viscosity, testing whether our shampoos obey the Cox–Merz rule (@eq-cox). The results are shown in @fig-cox-merz. For both shampoos, the viscosity and complex viscosity agree up until a strain rate of around $20$ s⁻¹. After this point, the difference between steady shear viscosity and complex viscosity increases, indicating that beyond $20$ s⁻¹ these shampoos may have internal structure that is broken or disrupted during steady shear, perhaps wormlike micelle structures (*vide infra*).
+
+$$
+\eta(\dot{\gamma})|_{\dot{\gamma}=\omega}  = |\eta^*(\omega)|= \frac{\sqrt{G'^{2} + G''^{2}}}{\omega}
+$$ {#eq-cox}
+
+![Steady shear viscosity ($\eta$) and complex viscosity ($\eta^*$) vs. shear rate ($\dot\gamma$) or frequency ($\omega$) for Bugalugs dog shampoo and Johnson & Johnson baby shampoo.](figures/compare_fig3_cox_merz.png){#fig-cox-merz}
+
+
+# Formulations
+
+The oscillatory and constant shear measurements showed that the two shampoos differ rheologically. They have different zero-shear viscosities ($\eta_0 \approx 6.1$ Pa·s for Bugalugs vs. $5.5$ Pa·s for J&J) and distinct viscoelastic moduli: Bugalugs exhibits a plateau modulus ($G = 300.1$ Pa) more than twice that of J&J ($G = 143.4$ Pa), along with a shorter relaxation time ($\tau = 0.022$ s vs. $0.038$ s, @tbl-maxwell).
+
+These differences stem from their formulation strategies (full ingredient lists are shown in @sec-app-ingredients). Bugalugs relies on an anionic SLES/CAPB surfactant system thickened with salt and supplemented with conditioning polymers (Polyquaternium-7) and oils. This is nearly a textbook formulation for wormlike micelle formation [@cornwell2018], where electrolyte addition screens headgroup charge repulsion to promote the elongation and entanglement of cylindrical micelles. This provides the higher elasticity and lubrication needed to cling to coarse, dense dog fur and assist in detangling.
+
+In contrast, J&J's baby shampoo is formulated for ultra-mildness and tear-free rinsing, using CAPB (zwitterionic) and sodium cocoyl isethionate and sodium methyl cocoyl taurate (anionic), thickened with PEG-150 distearate, but it also forms wormlike micelles [@saadat_data-driven_2024]. There isn't salt present in the J&J formulation, which yields a softer network[Figure 2.9-14 (d) in the MEM textbook illustrates this nicely.] with shear thinning down to $0.43$ Pa·s at $200$ s⁻¹ (compared to $1.17$ Pa·s for Bugalugs). This formulation decision makes a lot of sense for a baby shampoo: it enables gentler lathering and quick rinsing from fine baby hair.
+
+The wormlike micelle formation predicted by the formulations is also consistent with the SAOS data fitting nicely to the Maxwell model, as dynamic breakage and reformation of the "living" micellar chains averages out polydispersity and produces a single dominant relaxation time [@cates_reptation_1987].
+
+
+## Time–Temperature Superposition
+
+In general, a time–temperature superposition master curve is extracted from SAOS or steady shear experiments across multiple temperatures. Data at 10, 20, 30, and 40 °C were provided on Canvas for an unknown shampoo sample. The steady shear viscosity data from these experiments were fit to the Cross model (@eq-cross-wlf) to extract the zero-shear viscosity ($\eta_0$). Visually, the Cross models fit the data well, as seen in @fig-wlf (a), and quantitatively $R^2 > 0.99$ for all fits.
+
+$$
+\eta(\dot{\gamma}) = \eta_\infty + \frac{\eta_0 - \eta_\infty}{1 + (K\dot{\gamma})^n}
+$$ {#eq-cross-wlf}
+
+$$
+a_T = \frac{\eta_0(T)}{\eta_0(T_\text{ref})}
+$$ {#eq-WLF}
+
+The fitted $\eta_0$ values were then used to calculate horizontal shift factors (@eq-WLF), taking 20 °C as the reference temperature (tabulated in @tbl-shifts), and the shift factors were used to construct a master curve from SAOS experiments at the different temperatures. Visually, the data fall onto one master curve when the reduced complex viscosity is plotted as a function of reduced frequency (@fig-wlf), confirming that time–temperature superposition holds for our sample. If we wanted to know how our sample would respond to timescales shorter than our rheometer can reach at 25 °C, we know that performing measurements at a lower temperature will allow the same rheometer to measure the material's response at a shorter timescale.
+
+![(a) Steady shear viscosity of unknown shampoo sample at different temperatures. Lines are viscosity fits to the Cross model (@eq-cross-wlf). (b) Master curve for reduced viscosity (from SAOS).](figures/WLF.png){#fig-wlf}
+
+
+# Conclusion
+
+Both shampoos showed viscoelastic behavior typical of surfactant-based formulations. The Bugalugs dog shampoo had a higher plateau modulus ($G = 300.1$ Pa) and faster relaxation time ($\tau = 0.022$ s) compared to the J&J baby shampoo ($G = 143.4$ Pa, $\tau = 0.038$ s), indicating that the dog shampoo is likely a denser micellar network.[Since $G_N^0 = \dfrac{k_B T}{\xi^3}$.] The samples transitioned at two different crossover frequencies, and the Maxwell model fit both samples well ($R^2 > 0.97$), though it is known that for wormlike micelle fluids the apparent $\tau$ we captured is the geometric mean of the reptation and breaking relaxation times.
+
+Both shampoos obeyed the Cox–Merz rule up to about $20$ s⁻¹, meaning their behavior in oscillatory tests matched their behavior under steady shear at low to moderate rates. Beyond $20$ s⁻¹, the steady-state viscosity dropped below the complex viscosity, suggesting that both shampoos' formulations break down under high shear, which makes sense for rinsing, where running water shears the shampoo.
+
+The time–temperature superposition master curve confirmed that the unknown shampoo sample provided on Canvas is rheologically simple: increasing temperature systematically accelerated micellar relaxation and reduced zero-shear viscosity by nearly two orders of magnitude across the 10–40 °C range. A similar procedure could be followed to construct a master curve for either of the shampoo samples explored in this work.
+
+Overall, the dog shampoo is rheologically different from human hair shampoo. The Bugalugs dog shampoo is formulated to be thicker and more elastic than baby shampoo, with a higher storage modulus and faster relaxation time. The data confirm that dog and baby shampoos are formulated with different priorities.
+
+
+# Appendix A: Ingredients {#sec-app-ingredients}
+
+## Johnson & Johnson
+
+Water, Cocamidopropyl Betaine, Decyl Glucoside, Sodium Cocoyl Isethionate, Aloe Barbadensis Leaf Extract, PEG-80 Sorbitan Laurate, Glycerin, Sodium Benzoate, Sodium Methyl Cocoyl Taurate, PEG-150 Distearate, Polyquaternium-10, Disodium EDTA, Panthenol, Fragrance, Citric Acid
+
+## Bugalugs 3-in-1 Dog Shampoo
+
+Aqua, Sodium Laureth Sulfate, Glycerin, Cocamidopropyl Betaine, Coco-Glucoside, Glyceryl Oleate, Parfum, Polyglyceryl-2 Caprate, Phenoxyethanol, Glycol Distearate, Sodium Chloride, Sodium Benzoate, Citric Acid, Benzophenone-4, Laureth-4, Cocos Nucifera (Coconut) Oil, Persea Gratissima (Avocado) Oil, Polyquaternium-7, Sodium Hydroxide, Lactic Acid, Tocopherol, Hydrogenated Palm Glycerides Citrate, Citrus Aurantium Dulcis (Orange) Peel Oil, Citrus Limon (Lemon) Peel Oil, Juniperus Virginiana (Cedarwood Virginian) Oil, Polysorbate 20, Linalool, Benzyl Salicylate, Hexyl Cinnamal, Alpha-Isomethyl Ionone, Coumarin, Limonene, CI 19140, CI 42090
+
+
+# Appendix B: Computed Shift Factors
+
+Shift factors were computed for steady shear data at different temperatures, based on the zero-shear viscosity according to @eq-WLF.
+
+| Temperature (°C) | Fitted $\eta_0$ (Pa·s) | Shift factor ($a_T$) |
+|-----------------:|-----------------------:|---------------------:|
+| 10               | 25.4                   | 4.13                 |
+| 20               | 6.15                   | 1                    |
+| 30               | 1.329                  | 0.216                |
+| 40               | 0.3363                 | 0.05468              |
+
+: Computed shift factors for steady shear data at different temperatures. {#tbl-shifts}

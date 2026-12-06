@@ -1,0 +1,266 @@
+---
+toc: true
+categories:
+  - rheology
+  - python
+date: '2026-12-06'
+title: "Multilayer Fluoropolymer Wire Coating Design"
+subtitle: "Using a shear-thinning process aid to raise the melt-fracture line speed limit"
+author:
+  - Snehal Choudhury
+  - Eric Dickson-Peppler
+  - Britney Sedano
+  - Kyle Wodehouse
+bibliography: references.bib
+csl: acs.csl
+---
+
+::: {.project-meta}
+**Type:** Team project, "Applied Rheology" <br>
+**Tools:** Python (lmfit, scipy), TA Trios, Cross model fitting<br>
+:::
+
+> This project looks at co-extruding a fluoropolymer wire coating with a strongly shear-thinning outer layer. Polymer rheology was measured in TA Trios, fit to Cross models, and used to find the line speed limit and optimal layer thickness for a pressure-extrusion die.
+
+
+# Abstract
+
+Fluoropolymers FEP 9835 and PFA 440 provide the electrical properties required for wire coating, but their melts are only mildly shear-thinning, limiting line speed before melt fracture. This study examines whether coextrusion with HT 2181, a strongly shear-thinning process aid, can raise that limit. Frequency sweeps were converted to master curves by time--temperature superposition, fit with Cross models, and used to compute line speed in a pressure-extrusion die with a 0.20 mm FEP inner layer, a total coating thickness of at most 0.25 mm, and a 330 °C limit. The HT thickness was optimized with a bounded Brent search subject to the melt-fracture and draw-down constraints. The optimum is a 0.029 mm HT layer, which allows a line speed of 0.057 m/s (3.4 m/min), 3.45 times the 0.0165 m/s of a pure 0.20 mm FEP coating at the same temperature. The optimal HT thickness is insensitive to both the shifting method (0.027 to 0.029 mm) and the uncertainty in the Cross fits, with a Monte Carlo 95% interval of 0.028 to 0.029 mm. The predicted line speed is less certain, ranging from 0.054 to 0.090 m/s across shift bases and from 0.048 to 0.068 m/s when the fitted parameters and activation energies are sampled, mainly because the HT rheology is extrapolated 15 °C above its highest measurement. If the die bore can be changed, a 1.45 mm bore with a 50 μm outer HT layer is predicted to reach 9.9 m/min.
+
+
+# Introduction
+
+Fluoropolymers such as FEP 9835 and PFA 440 are used to coat copper wire because they provide low dielectric constants ($D_k$) and low dissipation factors ($D_f$) that information cables require. Their melts are only mildly shear-thinning, so their viscosity stays high at the shear rates in the die. Wall stress scales with viscosity, so this limits the line speed before melt fracture sets in at a wall shear stress of $2\times10^{5}$ Pa. One route to faster coating is to add a second, strongly shear-thinning polymer that contributes no electrical properties, like HT 2181. It thins strongly at die-wall shear rates, so a thin outer layer of it can carry most of the velocity drop while the fluoropolymer flows at lower stress.
+
+This work considers co-extruded coatings of FEP/PFA and HT, with total thickness capped at 0.25 mm. Polymers are characterized from frequency sweeps using time–temperature superposition and Cross model fits. The maximum line speed is then computed for a pressure-extrusion die with a 1.25 mm land diameter, 0.10 mm land length, a 330 °C temperature limit, and a maximum draw-down ratio of two. The HT thickness is optimized subject to the melt-fracture and draw-down constraints, and the design space is dramatically reduced by pinning some parameters to their boundaries. The optimal design reaches 0.057 m/s, about 3.5 times the best single-layer fluoropolymer coating.
+
+
+# Analyzing Trios Data
+
+Master curves were assembled from frequency sweeps for FEP, PFA, and HT inside Trios. For FEP and PFA the auto-shift-finding was done on $\tan(\delta)$. For HT the auto-shift was done on storage modulus, loss modulus, and complex viscosity, since the $\tan(\delta)$ shift did not make the viscosity data overlap nicely (@sec-app-shifting). $b_T$ values were assumed unity. Additionally, a few low-frequency points for HT were excluded as they showed a positive slope. Shifted complex viscosity master curves were fit to a Cross model [@cross_rheology_1965] (@eq-cross). The fit parameters are reported in @tbl-cross. Since the Cross model adequately fits the shifted viscosity data, a model with more parameters, namely the Carreau–Yasuda model, was not explored.
+
+$$
+\eta(\dot{\gamma}) = \eta_{\infty} + \frac{\eta_{0} - \eta_{\infty}}{1 + (\lambda \dot{\gamma})^{n}}
+$$ {#eq-cross}
+
+The shift factors from Trios were fit to an Arrhenius form, $\ln a_T = (E_a/R)(1/T - 1/T_\text{ref})$, which gives the activation energies in @tbl-cross. HT has roughly twice the activation energy of either fluoropolymer, so its viscosity drops faster as the die gets hotter. That difference matters later, because it is why the two-layer coating gains more from heating than the single FEP layer does. The Cross fits (with $\eta_\infty = 0$) reproduce the measured complex viscosity to a median error of 2–4% at every temperature for FEP and PFA. For HT the error is 2% at the 300 °C reference and about 8% at 285 and 315 °C, which reflects the imperfect overlap of the HT master curve. A few low-frequency HT points at 300 and 315 °C were left out of the fit, as they showed viscosity increasing with frequency at low frequencies.
+
+![Shifted data from Trios TTS.](figures/master_curves_row.png){#fig-mastercurves}
+
+![Shifted viscosity data for each polymer fit to a Cross model. During fitting, done with `lmfit` [@newville_lmfit_2016], $\eta_\infty$ was set to 0, as there is no information for $\eta_\infty$ in the provided data for any of the polymers.](figures/cross_viscosity_row.png){#fig-cross-viscosity}
+
+| Polymer   | $T_{\mathrm{ref}}$ (°C) | $E_a$ (kJ/mol) | $\eta_0$ (Pa·s) | $\lambda$ (s)   | $n$             |
+|:----------|------------------------:|---------------:|----------------:|----------------:|----------------:|
+| FEP       |                     330 | 51.4 ± 2.8     | 3040 ± 40       | 0.0103 ± 0.0007 | 0.686 ± 0.028   |
+| PFA       |                     330 | 44.1 ± 2.4     | 4214 ± 47       | 0.0132 ± 0.0007 | 0.692 ± 0.022   |
+| HT 2181   |                     300 | 92.7 ± 9.7     | 12780 ± 725     | 1.0 ± 0.2       | 0.529 ± 0.015   |
+
+: Cross model parameters for each polymer, with $a_T$ defined relative to $T_{\mathrm{ref}}$. Listed errors for $E_a$ are standard errors; all other errors are 95% confidence intervals reported from `lmfit`. {#tbl-cross}
+
+
+# Numerical Methods
+
+For each design, the line speed $V^*$ was defined as the speed at which the larger wall shear stress reached the melt-fracture limit ($2\times10^{5}$ Pa), found with Brent's method [@brent_algorithms_2002] on $\ln (V)$.[Looking at @fig-wall-stress (a), the log-log plot looks very amenable to secant methods (like `brentq` in scipy), which is why the optimization and root finding were done on $\ln(V)$ and $\ln(\tau)$ instead of $V$.] The fluoropolymer thickness was fixed at its 0.20 mm minimum, and the HT thickness was optimized over the feasible range ($0 < t_\text{HT} \le 0.25 - t_\text{FEP}$ mm) using Brent's method [@brent_algorithms_2002] for bounded scalar minimization, as implemented in `scipy` [@2020SciPy-NMeth]. Since this is a bounded minimization, Brent's method only requires the function be monotonic (@fig-wall-stress (a)) to guarantee the minimum on the interval is found.
+
+The provided notebooks were ported to a Python class and modified to accept a Cross model (@eq-crossaT).[Codebase available freely on GitHub at [https://github.com/kylecapybara/667-polymer-project](https://github.com/kylecapybara/667-polymer-project).] This was motivated by the shear rates in the solution spanning a range poorly described by a power-law fit (@fig-wall-stress (b)), while a Cross model covers the whole range with one fit, so no shear-rate window has to be chosen.
+
+::: {#fig-wall-stress layout-ncol=2}
+
+![](figures/wall_stress_vs_V.png){#fig-wall-stress-a}
+
+![](figures/cross_vs_powerlaw_fep_only.png){#fig-wall-stress-b}
+
+(a) Wall shear stress as a function of line speed for both the die wall and the wire. (b) Shear rates felt by the fluid in the die for a purely FEP 9835 coating 0.20 mm thick. Clearly, no power-law fit could describe viscosity over this range of shear rates well.
+:::
+
+
+# Base Case: Pure Fluoropolymer
+
+Since the wall stress is proportional to the viscosity (at the wall), and viscosity decreases with temperature, the temperature was set to the highest allowable temperature (330 °C). Maximum line speeds for the base case of a single pure fluoropolymer layer coating are shown in @tbl-basecase. The base cases point towards thin FEP layers allowing higher line speeds.
+
+| Polymer        | Thickness (mm) | $V_{\max}$ (m/s) |
+|:---------------|---------------:|-----------------:|
+| Pure FEP 9835  | 0.20           | 0.0165           |
+| Pure PFA 440   | 0.20           | 0.0114           |
+| Pure FEP 9835  | 0.25           | 0.0109           |
+| Pure PFA 440   | 0.25           | 0.0075           |
+
+: Single-layer base cases at 330 °C. {#tbl-basecase}
+
+
+# Results & Discussion
+
+## Optimization
+
+With the temperature set to 330 °C, the fluoropolymer set to FEP, the number of layers set to two, the layer order set to FEP on the inside, and the thickness of the FEP layer set to the minimum of 0.20 mm, this becomes a 1-D optimization problem. The problem is formalized below: maximize the wire velocity over the set of possible HT thickness values, subject to four constraints.
+
+$$
+\begin{aligned}
+\underset{t_{\mathrm{HT}}}{\arg\max}\quad & V_w \\
+\text{s.t.}\quad & t_{\mathrm{HT}} > 0 \quad \text{(C1: HT layer present)} \\
+& t_{\mathrm{F}}+t_{\mathrm{HT}} \le 0.25\ \mathrm{mm} \quad \text{(C2: total thickness)} \\
+& \dfrac{\pi\,(R_d^2-R_w^2)\,V_w}{Q_1+Q_2} \le 2 \quad \text{(C3: draw-down ratio)} \\
+& \max_{\xi_{k-1}\le r\le\xi_k}\,|\tau(r)| \le \tau_{\text{melt fracture}}, \quad k=1,2 \quad \text{(C4: melt fracture)}
+\end{aligned}
+$$
+
+For each feasible $t_{\mathrm{HT}}$, the maximum wire speed $V^*(t_{\mathrm{HT}})$ at which the wall stress stays at the melt-fracture limit was found with root finding. The outer problem is then solved with a bounded Brent search [@brent_algorithms_2002].[`scipy.optimize.minimize_scalar` with `method="bounded"`] It finds the global maximum only if $V^*(t_{\mathrm{HT}})$ is unimodal on the interval. This assumption is verified in @fig-vstar (a). Details of the optimal two-layer coating design are shown in @tbl-optimal.
+
+| Parameter                 | Symbol                       | Value                         |
+|:--------------------------|:-----------------------------|:------------------------------|
+| Processing temperature    | $T$                          | 330 °C                        |
+| Layer order               |                              | FEP (inner), HT (outer)       |
+| FEP thickness             | $t_{\mathrm{F}}$             | 0.20 mm                       |
+| Optimal HT thickness      | $t_{\mathrm{HT}}^*$          | 0.029 mm                      |
+| Total thickness           | $t_{\mathrm{F}}+t_{\mathrm{HT}}^*$ | 0.229 mm                |
+| Maximum wire speed        | $V^*$                        | 0.0568 m/s (3.41 m/min)       |
+
+: Optimal coating design at 330 °C, with an FEP inner layer and HT outer layer, using the Trios HT activation energy (92.7 kJ/mol). {#tbl-optimal}
+
+We checked the choice to hold FEP at 0.20 mm by re-optimizing the HT layer at thicker FEP layers (@tbl-fep-thickness). $V^*$ drops each time FEP gets thicker, so the 0.20 mm lower bound is a valid constraint, and fixing it there loses nothing.
+
+| $t_\text{FEP}$ (mm) | optimal $t_\text{HT}$ (mm) | $V^*$ (m/s) |
+|--------------------:|---------------------------:|------------:|
+| 0.20                | 0.029                      | 0.0570      |
+| 0.21                | 0.032                      | 0.0506      |
+| 0.22                | 0.030                      | 0.0455      |
+| 0.23                | 0.020                      | 0.0391      |
+
+: Optimal line speed at 330 °C as the FEP layer is made thicker, with the HT thickness re-optimized each time. {#tbl-fep-thickness}
+
+The choice to pin the temperature to 330 °C was also investigated. Across 285–330 °C, 330 °C is optimal (@fig-vstar-T). Two effects compete when varying the HT layer thickness. The HT layer acts as a lubricating skin that carries most of the velocity drop to zero. But every bit of HT added is more melt that has to be pushed through a land that is already full, so the pressure gradient rises, and with it the stress at the die wall. Past about 0.03 mm, the second effect wins.
+
+$V^*$ increased monotonically with die temperature over 285–330 °C, so the optimum lies at 330 °C, giving $V^* = 0.057$ m/s (3.4 m/min) at $t_\text{HT} = 0.029$ mm. That is 3.45 times the speed of a 0.20 mm FEP coat on its own at the same temperature (@fig-vstar-T). The advantage grows with temperature, from a factor of 1.96 at 285 °C to 3.45 at 330 °C, following from the activation energies in @tbl-cross. The optimal HT thickness barely moves across the sweep (0.025 mm at 285 °C to 0.029 mm at 330 °C), so pinning the FEP layer thickness to 0.20 mm is a valid approach.
+
+::: {#fig-vstar layout-ncol=2}
+
+![Varying the HT layer's thickness.](figures/vstar_vs_tHT.png){#fig-vstar-tHT}
+
+![Varying the die temperature.](figures/vstar_vs_T.png){#fig-vstar-T}
+
+Wire coating speed limits. The very last point in (a) at 330 °C drops because the limiting wall becomes the wire and not the die.
+:::
+
+The radial profiles at the optimum (@fig-profiles) show how the two layers split the work. The shear stress runs from $+1.05\times10^5$ Pa at the wire to $-2.0\times10^5$ Pa at the die wall, so the wire sits at only about half the melt-fracture limit. The velocity peaks at about 0.059 m/s near $r = 0.38$ mm, slightly faster than the wire itself. The FEP stays close to its zero-shear viscosity across most of its thickness, with shear rates up to about 100 s⁻¹. The HT layer, in contrast, sees 600–1000 s⁻¹, where it has thinned by more than an order of magnitude. In the land the FEP layer is 0.275 mm thick and the HT layer 0.062 mm, and the HT layer takes almost all of the drop from 0.05 m/s to zero at the die wall.
+
+![Radial profiles of axial velocity, shear stress, and viscosity for the optimal coating.](figures/profiles_at_optimum.png){#fig-profiles}
+
+
+## Sensitivity to Cross Model Parameters
+
+The Cross parameters in @tbl-cross carry 95% confidence intervals from `lmfit`, but the optimization above treats them as exact. To see how much this matters, a one-at-a-time sensitivity analysis was completed by taking each Cross parameter to the low end and then the high end of its confidence interval, while holding all other parameters at their fitted values. For each case, the HT thickness was re-optimized at 330 °C using the same bounded Brent search. The results are shown in @fig-tornado.
+
+![Change in (a) the optimal HT thickness $t^*_{HT}$ and (b) the speed limit $V^*$ at 330 °C when each Cross parameter is set to the low (blue) or high (orange) end of its 95% confidence interval.](figures/sensitivity_tornado.png){#fig-tornado}
+
+From @fig-tornado, the optimal HT thickness barely changes for any of the parameters. Across all twelve cases, $t^*_{HT}$ stays between 0.0279 and 0.0286 mm, which is at most a 2% change from the base design. The speed limit, on the other hand, changes a lot. $V^*$ moves by −21% to +22% across the HT $\lambda$ interval, −13% to +17% across HT $n$, and +11% to −9% across HT $\eta_0$. None of the FEP parameters change $V^*$ by more than 0.4%.
+
+This is because melt fracture happens at the die wall, which only the HT layer touches. At the shear rates there (600–1000 s⁻¹), the Cross model simplifies to $\eta \approx \eta_0 (\lambda\dot{\gamma})^{-n}$, so the HT parameters directly set the wall viscosity, and $\lambda$ has the largest uncertainty (±23%). The FEP layer stays near its zero-shear viscosity away from the wall, so its parameters barely matter.
+
+One limitation of the one-at-a-time analysis is that it treats each parameter as independent, when in reality the fitted parameters are correlated. For HT, $\ln\eta_0$ and $\ln\lambda$ have a correlation coefficient of 0.95, meaning that a higher $\eta_0$ almost always comes with a higher $\lambda$. Since these two effects mostly cancel out at the die wall, changing them one at a time overestimates the uncertainty. To account for this, a Monte Carlo analysis was completed. A total of 300 sets of Cross parameters were randomly drawn using the covariance matrix from each `lmfit` fit, and the HT thickness was re-optimized for each set. This was then repeated with the activation energies also varied, using the standard errors from @tbl-cross.
+
+| Parameters sampled          | $t^*_{HT}$ median (mm) | $t^*_{HT}$ 95% interval (mm) | $V^*$ median (m/s) | $V^*$ 95% interval (m/s) |
+|:----------------------------|-----------------------:|-----------------------------:|-------------------:|-------------------------:|
+| Cross ($\eta_0$, $\lambda$, $n$) | 0.0285    | 0.0281 – 0.0288              | 0.0569             | 0.0543 – 0.0602          |
+| Cross and $E_a$            | 0.0284                 | 0.0279 – 0.0288              | 0.0568             | 0.0477 – 0.0683          |
+
+: Monte Carlo 95% intervals (2.5th to 97.5th percentile, 300 samples each) on the optimal design at 330 °C. {#tbl-mc}
+
+The results of both Monte Carlo runs are shown in @tbl-mc. With the correlations included, the Cross fits alone give a $V^*$ interval of 0.054–0.060 m/s, a spread of about ±5%, instead of the ±21% from the one-at-a-time analysis. Adding the activation energy uncertainty widens this to 0.048–0.068 m/s, while $t^*_{HT}$ stays between 0.0279 and 0.0288 mm in every case. This means most of the uncertainty in the predicted line speed comes from the HT activation energy, since 330 °C is 15 °C above the highest HT measurement. The most useful next experiment would therefore be HT frequency sweeps at higher temperatures, up to 330 °C, which would tighten the activation energy and remove the extrapolation. Either way, the recommended HT thickness of about 0.029 mm does not change.
+
+
+## Sensitivity to TTS Shifting
+
+Since the time–temperature superposition for HT was non-trivial compared to FEP and PFA, the sensitivity of the optimal coating design to the shifting method was explored. For this, the `mastercurves` Python package [@lennon_data-driven_2022] (from McKinley and Swan at MIT) on different horizontal shifting bases was compared to manually using Trios's auto-shift TTS. @lennon_data-driven_2022, the basis of the `mastercurves` package, employs Gaussian process regression to describe the data, and then uses maximum *a posteriori* estimation to optimize the shift factors. The results are summarized in @tbl-ht-sensitivity. The activation energy is sensitive to the method of shifting, especially on a $\tan(\delta)$ basis, and the critical speed at the optimal HT layer thickness is, too. The optimal HT layer thickness, $t_{HT}^*$, is not.
+
+| T (°C) | Shift basis          | $E_a$ (kJ/mol) | $t_{HT}^*$ (mm) | $V^*$ (m/s) | $V^*$ (m/min) |
+|-------:|:---------------------|---------------:|----------------:|------------:|--------------:|
+| 315    | $G'$                 | 106            | 0.0283          | 0.0389      | 2.33          |
+| 315    | $G''$                | 87.6           | 0.0279          | 0.0356      | 2.14          |
+| 315    | $\tan\delta$         | 140            | 0.0285          | 0.0456      | 2.73          |
+| 315    | $\lvert\eta^*\rvert$ | 90.3           | 0.028           | 0.036       | 2.16          |
+| 315    | $\lvert\eta^*\rvert$ (Trios) | 92.7   | 0.028           | 0.0364      | 2.18          |
+| 330    | GP $G'$              | 106            | 0.0285          | 0.0648      | 3.89          |
+| 330    | $G''$                | 87.6           | 0.0284          | 0.0543      | 3.26          |
+| 330    | $\tan\delta$         | 140            | 0.0274          | 0.0895      | 5.37          |
+| 330    | $\lvert\eta^*\rvert$ | 90.3           | 0.0285          | 0.0557      | 3.34          |
+| 330    | $\lvert\eta^*\rvert$ (Trios) | 92.7   | 0.0285          | 0.0568      | 3.41          |
+
+: Sensitivity of the critical HT thickness $t_{HT}^*$ and critical wire speed $V^*$ to the source of the HT activation energy $E_a$, at 315 °C and 330 °C. Non-Trios shifts were done with `mastercurves` [@lennon_data-driven_2022]. {#tbl-ht-sensitivity}
+
+
+## Supplemental Tooling Study: Die Bore
+
+The assigned die land bore was 1.250 mm, but relaxing this constraint allows for a more optimal design capable of another 3-fold increase in production speed. The copper diameter, land length, temperature, and finished FEP thickness remain 0.577 mm, 0.10 mm, 330 °C, and 200 μm, respectively.
+
+For finished annular layer area $A_{s,k}$ and solid and melt densities $\rho_{s,k}$ and $\rho_{m,k}$, mass conservation gives
+
+$$
+Q_k=V_w A_{s,k}\frac{\rho_{s,k}}{\rho_{m,k}},\qquad
+\mathrm{DDR}=\frac{\pi(R_d^2-R_w^2)}{\sum_k A_{s,k}\rho_{s,k}/\rho_{m,k}}\leq2.
+$$
+
+Here $R_d$ and $R_w$ are die and wire radii. Bore therefore changes the land flow area without changing the required finished cable, and line speed cancels from draw-down. The annular stress field is
+
+$$
+\tau_{rz}(r)=-\frac{\mathcal{G}r}{2}+\frac{C}{r},\qquad
+\mathcal{G}=-\frac{dp}{dz},\qquad
+\max_k\max_{r\in k}|\tau_{rz}|=200\ \mathrm{kPa}.
+$$
+
+The pressure gradient and polymer interface positions are calculated to satisfy the required layer flow rates, no-slip boundary conditions, and continuity of velocity and shear stress at each interface.
+
+Increasing the die bore initially reduces die-wall shear stress at a fixed throughput, allowing higher production rates. Opening the bore from 1.250 to 1.392 mm increases melt-fracture onset speed from 3.42 to 7.61 m/min, a 122.7% increase (@fig-supp-bore). At the assigned bore, the signed shear stresses at the wire and die are $+105$ and $-200$ kPa, respectively. At the 1.392 mm optimum, both reach approximately $-200$ kPa. The sign reversal at the wire means that the melt initially pulls the wire forward, whereas at the larger bore the moving wire drags the adjacent melt forward. Further widening makes wire-side shear the limiting condition.
+
+Optimizing the outer HT thickness and bore shows a 1.450 mm bore capable of fracture-less operation at 9.90 m/min. The 200 μm FEP and 50 μm outer HT layers use the full 250 μm finished-coating allowance. The larger melt flow permits a wider bore within the drawdown bound.
+
+The additional degree of freedom from releasing the bore constraint makes a 3-layer strategy more viable, since it can solve wire-side bottlenecking. With HT at the wire as well, the best split is approximately 26 μm inner HT, 200 μm FEP, and 24 μm outer HT, with a 1.588 mm bore. However, its 10.06 m/min production rate is only 0.15 m/min (1.52%) above the best two-layer design (@fig-supp-inner).
+
+A bore near 1.45 mm with 200 μm FEP and 50 μm outer HT is therefore a promising candidate design: it combines the simplicity of two-layer tooling, yet predicts 2.90 times the production speed capacity. The relatively small speed increase when switching to a three-layer system offers limited justification for added feed and interface complexity.
+
+::: {layout-ncol=2}
+
+![Bore sweep at 330 °C with 200 μm finished FEP and fixed outer HT thicknesses of 28.5 and 50 μm. Each curve ends at its own DDR = 2 bound. Solid and dashed portions indicate die- and wire-limited onset, respectively. The two marked blue points compare exactly the same finished cable.](figures/line_speed_vs_die_bore.png){#fig-supp-bore}
+
+![Wire-side HT sweep with total HT fixed at 50 μm, finished FEP fixed at 200 μm, and temperature fixed at 330 °C. The solid curve re-optimizes bore at each split; the dashed curve holds the bore at the assigned 1.250 mm. The zero-based speed axis puts the small three-layer benefit in perspective.](figures/line_speed_vs_wire_side_ht.png){#fig-supp-inner}
+
+:::
+
+
+# Conclusions
+
+A 0.20 mm FEP 9835 layer on the wire with a 0.029 mm HT 2181 layer outside it, run at a die temperature of 330 °C, allows a line speed of 0.057 m/s (3.4 m/min) before melt fracture. That is about 3.5 times faster than the best single-layer fluoropolymer coating. The gain comes from HT's much stronger shear thinning: placed against the die wall, it takes up the high-shear region and lets the FEP flow at low stress. FEP was preferred over PFA because of its lower viscosity, and the FEP layer was kept at its minimum thickness because any extra FEP lowers the speed limit. The optimum sits at the top of the temperature window, which relies on extrapolating the HT rheology 15 °C past the measured data. If that extrapolation is not acceptable, running at 315 °C still gives 2.2 m/min.
+
+Propagating the fitting uncertainty through the optimization gives a 95% interval of 0.028–0.029 mm on the optimal HT thickness, so the design itself is robust, while the speed limit ranges from 0.048 to 0.068 m/s, mostly because of the uncertainty in the HT activation energy. If the die bore can be changed, opening it to about 1.45 mm with a 50 μm outer HT layer is predicted to reach 9.9 m/min, about 2.9 times the assigned-bore design, while adding a third HT layer at the wire gains only 1.5%. Measuring HT at 330 °C, which would narrow the line speed estimate the most, and checking interfacial stability between the two layers are the next steps before trying this design on a line.
+
+# Code availability
+
+All data and code for this project are freely available on [GitHub](https://github.com/kylecapybara/667-polymer-project).
+
+
+# Appendix A: Shifting Data {#sec-app-shifting}
+
+@tbl-aT-bases contains $a_T$ from TRIOS and from different shifting bases with Kyle Lennon's `mastercurves` package. For FEP and PFA the $\tan \delta$ is reasonably similar to the others, but for HT it is fairly different.
+
+| Polymer     | T (°C) | TRIOS | $G'$  | $G''$ | $\lvert\eta^*\rvert$ | $\tan\delta$ |
+|:------------|-------:|------:|------:|------:|---------------------:|-------------:|
+| FEP 9835    | 350    | 0.742 | 0.779 | 0.744 | 0.739                | 0.827        |
+| FEP 9835    | 370    | 0.528 | 0.579 | 0.530 | 0.530                | 0.636        |
+| PFA 440HPAX | 350    | 0.735 | 0.746 | 0.736 | 0.736                | 0.761        |
+| PFA 440HPAX | 370    | 0.579 | 0.601 | 0.581 | 0.581                | 0.634        |
+| HT 2181     | 285    | 1.54  | 1.70  | 1.53  | 1.56                 | 2.03         |
+| HT 2181     | 315    | 0.555 | 0.524 | 0.583 | 0.574                | 0.436        |
+
+: Shift factors $a_T$ relative to $T_\text{ref}$ (330 °C for FEP and PFA, 300 °C for HT 2181), from TRIOS and from the `mastercurves` GP fit on each basis. {#tbl-aT-bases}
+
+
+# Appendix B: Cross Model with $E_a$
+
+The shared notebooks were adapted to take in a Cross model for a specific layer in the coating, and the Cross model equation used has the TTS shifting factors in it.
+
+$$
+\begin{aligned}
+|\eta^*(\omega, T)| &= \frac{a_T}{b_T}\,\frac{\eta_0}{1 + \left(\lambda\, a_T\,\omega\right)^{m}} \\
+a_T &= \exp\!\left[\frac{E_a}{R}\left(\frac{1}{T} - \frac{1}{T_\text{ref}}\right)\right] \\
+b_T &= \frac{T_\text{ref}}{T}
+\end{aligned}
+$$ {#eq-crossaT}
