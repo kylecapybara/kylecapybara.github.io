@@ -1,0 +1,107 @@
+---
+title: "Learnings from the first AIChE trivia night"
+author: "Kyle Wodehouse"
+date: "2026-12-06"
+date-format: "YYYY"
+image: "img.jpg"
+---
+
+I've always enjoyed trivia, and I figured a fun event for AIChE mentorship this semester (Fall, 2026) would be trivia. The original plan was to have mentorship groups come together as teams, but sadly too many groups had only one or two members show up. All in all, 34 people showed up, which I'm happy with. (picture below)
+
+![image from the event](img.jpeg){fig-alt="image of 34 people in a room"}
+
+### Questions
+
+From the onset I wanted questions to be majority non-STEM, with a few science history questions sprinkled in. I've included all the questions below. I don't think there were any questions that stumped everyone, but the question about *The Brutalist* got only one correct response.
+
+***Round 1: HISTORY & GEOGRAPHY***
+
+1.  P. G. T. Beauregard \[BOH-reh-gard\] ordered the attack in what battle that began the Civil War?
+
+2.  In 1800, the capital of the United States was officially moved to Washington, DC from this city, which held the title for 10 years.
+
+3.  In 1908, Austria-Hungary declared that it would annex this country despite this country still being under the control of the Ottoman Empire. Today, this country’s capital is Sarajevo.
+
+4.  In Taiwan, this man’s birthday is named Teachers’ Day, honoring this man's legacy as a teacher and educating the population. Name this Eastern philosopher who was referred to as Master Kong.
+
+5.  Plessy v. Ferguson’s doctrine of “Separate But Equal” was overturned by what landmark school segregation case?
+
+6.  One of the most important chokepoints in the world, this strait connects the Persian Gulf with the Gulf of Oman and the rest of the world.
+
+7.  Which 1969 uprising at a Greenwich Village bar in New York City, sparked by a police raid, is widely considered a turning point in the LGBTQ+ rights movement?
+
+8.  This fittingly named trail is the longest hiking trail in the world, spanning 14 states from Georgia to Maine.
+
+9.  While not the largest exporter of pubis or potassium, like Borat would have you believe, this nation is the largest producer of Uranium, yielding 43% of the world’s production. name the largest landlocked country in the world.
+
+10. There are 5 (or 6) countries in the world that begin with the letter “D”. Name them all (1 pts. each).
+
+***Round 2: POP CULTURE***
+
+1.  What former shooting guard now coaches the Los Angeles Lakers and co-hosted the podcast Mind the Game with LeBron James?
+
+2.  An upside-down Statue of Liberty is shown after this 2024 Brady Corbet film’s opening sequence, during which the protagonist disembarks from a ship of Jewish refugees. This film also oddly features a 15–minute intermission.
+
+3.  Name this British-American band with members John McVie \[Mick-vee\], Stevie Nicks, and one more.
+
+4.  Name this animated movie, often considered the worst of all time, that follows Gene, Hi-5, and Jailbreak, who travel through an iPhone.
+
+5.  This artist raps about rocking “Margielas with no laces” on his song “Goldie.” Doechii and this artist rapped over Thelonious Monk’s recording of “Caravan” on his 2025 album DON’T BE DUMB.
+
+6.  Mia and Sebastian are played by Emma Stone and Ryan Gosling in this 2016 Damien Chazelle film. Justin Hurwitz composed the music to this film’s number “City of Stars.”
+
+7.  At the 2026 Grammys, whose album became the first all-Spanish-language album to win Album of the Year?
+
+8.  Which rapper was the target of Kendrick Lamar’s 2024 diss track “Not Like Us”?
+
+9.  Which pop star’s 2023-2024 tour became the highest-grossing concert tour of all time?
+
+10. Which 2025 Apple TV series, created by Breaking Bad’s Vince Gilligan and starring Rhea Seehorn, follows one of the few people immune to a virus that turns the world into a blissful hive mind?
+
+***Round 4: PEOPLE (every answer is a person)***
+
+1.  Name this Austrian neurologist who is seen as the father of psychoanalysis.
+
+2.  Name this FOUNDER OF the denomination of Christianity that meets in temples and is formally known as the Church of Jesus Christ of Latter-day Saints.
+
+3.  Her work on directed evolution was awarded the 2018 Nobel Prize in chemistry. She also appeared in season 12 of The Big Bang Theory.
+
+4.  This serial killer, also known as the Whitechapel killer, murdered five prostitutes living in the East End and wrote the infamous “Dear Boss” letter, which was forwarded to Scotland Yard.
+
+5.  After earning his bachelor's from McMaster University and his PhD from MIT in 2012, this researcher served as an assistant professor at Purdue University before moving his lab to the University of Delaware. Which chemical and biomolecular engineer won a 2025 Presidential Early Career Award (PECASE) for his work using mealworm gut microbes to upcycle plastic waste?
+
+6.  This author’s wife Zelda allegedly doubted his heterosexuality and alleged that he was in a gay affair with Ernest Hemingway. He also wrote The Great Gatsby.
+
+7.  This scientist’s X-ray image known as “Photo 51” was key to discovering the double-helix structure of DNA?
+
+8.  Which “Iron Lady” was the first female Prime Minister of the United Kingdom?
+
+9.  Who became the first woman on the U.S. Supreme Court when Ronald Reagan appointed her in 1981?
+
+10. Which woman refused to give up her bus seat in Montgomery, Alabama, in 1955, sparking a citywide boycott?
+
+### Gambling
+
+I knew I wanted to infuse some way to gamble into this event (in 2026, everything must have a way to gamble). The way I did this was through my third round. Teams were handed essentially a worksheet with different categories where they had to fill in a table with superlatives and 2nd places (table below).
+
+|  |  |  |  |
+|----|----|----|----|
+| **\#** | **Question** | **1st Place** | **2nd Place** |
+| 1 | Longest bone in the human body | *Femur* | *Tibia* |
+| 2 | Most expensive spice by weight | *Saffron* | *Vanilla* |
+| 3 | Smallest country | *Vatican City* | *Monaco* |
+| 4 | Largest continent by area | *Asia* | *Africa* |
+| 5 | Highest-grossing film of all time | *Avengers: Endgame* | *Avatar* |
+| 6 | Language with the most native speakers | *Mandarin Chinese* | *Spanish* |
+| 7 | Most abundant element in Earth’s crust | *Oxygen* | *Silicon* |
+| 8 | Largest island | *Greenland* | *New Guinea* |
+| 9 | Largest rodent | *Capybara* | *Beaver* |
+| 10 | Longest river | *Nile* | *Amazon* |
+
+I put a check box next to each row titled "gamble?". If they chose to gamble, each question went from either +0/+1 (wrong/right) to -1/+2. Most groups gambled in some way; only one group did not gamble at all; the winning group gambled on every single question.
+
+Another interesting note is that not one of these boxes stumped every team. The biggest killer was the highest-grossing film question, actually. Just a few days before the trivia event Avengers: Endgame surpassed Avatar because of the re-release ("Encore"). Otherwise, some people were angry about Australia not counting as an island, but I was just working off the defi
+
+### Learnings
+
+I think the biggest change I'd make is putting questions on slides. Before the event happened I was debating doing this but thought it might be a little tacky. A few people have given feedback along the lines of it being hard to hear the question because other groups would start discussing before the question ended. I think the questions went well, and did not hear any complaints/feedback about them being too easy or too hard. I'll be excited to do another trivia in the Spring.
