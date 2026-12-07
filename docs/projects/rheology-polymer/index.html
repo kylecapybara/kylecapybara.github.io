@@ -67,10 +67,13 @@ div.csl-indent {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-04cfbbf7fef92d65ec6c57bdc84a8fd4.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-31c24eac109b68e7ba9c070e113523b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -211,7 +214,7 @@ window.Quarto = {
   <li><a href="#sec-app-shifting" id="toc-sec-app-shifting" class="nav-link" data-scroll-target="#sec-app-shifting">Appendix A: Shifting Data</a></li>
   <li><a href="#appendix-b-cross-model-with-e_a" id="toc-appendix-b-cross-model-with-e_a" class="nav-link" data-scroll-target="#appendix-b-cross-model-with-e_a">Appendix B: Cross Model with <span class="math inline">\(E_a\)</span></a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/kylecapybara/kylecapybara.github.io/blob/main/projects/rheology-polymer/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -255,12 +258,10 @@ window.Quarto = {
 </header>
 
 
-<div class="project-meta">
-<p><strong>Type:</strong> Team project, “Applied Rheology” <br> <strong>Tools:</strong> Python (lmfit, scipy), TA Trios, Cross model fitting<br></p>
-</div>
 <blockquote class="blockquote">
 <p>This project looks at co-extruding a fluoropolymer wire coating with a strongly shear-thinning outer layer. Polymer rheology was measured in TA Trios, fit to Cross models, and used to find the line speed limit and optimal layer thickness for a pressure-extrusion die.</p>
 </blockquote>
+<p><a href="https://github.com/kylecapybara/667-polymer-project" class="view-source"><i class="bi bi-github"></i> View source</a></p>
 <section id="abstract" class="level1">
 <h1>Abstract</h1>
 <p>Fluoropolymers FEP 9835 and PFA 440 provide the electrical properties required for wire coating, but their melts are only mildly shear-thinning, limiting line speed before melt fracture. This study examines whether coextrusion with HT 2181, a strongly shear-thinning process aid, can raise that limit. Frequency sweeps were converted to master curves by time–temperature superposition, fit with Cross models, and used to compute line speed in a pressure-extrusion die with a 0.20 mm FEP inner layer, a total coating thickness of at most 0.25 mm, and a 330 °C limit. The HT thickness was optimized with a bounded Brent search subject to the melt-fracture and draw-down constraints. The optimum is a 0.029 mm HT layer, which allows a line speed of 0.057 m/s (3.4 m/min), 3.45 times the 0.0165 m/s of a pure 0.20 mm FEP coating at the same temperature. The optimal HT thickness is insensitive to both the shifting method (0.027 to 0.029 mm) and the uncertainty in the Cross fits, with a Monte Carlo 95% interval of 0.028 to 0.029 mm. The predicted line speed is less certain, ranging from 0.054 to 0.090 m/s across shift bases and from 0.048 to 0.068 m/s when the fitted parameters and activation energies are sampled, mainly because the HT rheology is extrapolated 15 °C above its highest measurement. If the die bore can be changed, a 1.45 mm bore with a 50 μm outer HT layer is predicted to reach 9.9 m/min.</p>
@@ -280,7 +281,7 @@ window.Quarto = {
 <div id="fig-mastercurves" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mastercurves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/master_curves_row.png" class="img-fluid figure-img">
+<a href="figures/master_curves_row.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Shifted data from Trios TTS."><img src="figures/master_curves_row.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mastercurves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Shifted data from Trios TTS.
@@ -290,7 +291,7 @@ Figure&nbsp;1: Shifted data from Trios TTS.
 <div id="fig-cross-viscosity" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cross-viscosity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/cross_viscosity_row.png" class="img-fluid figure-img">
+<a href="figures/cross_viscosity_row.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Shifted viscosity data for each polymer fit to a Cross model. During fitting, done with lmfit [@newville_lmfit_2016], \eta_\infty was set to 0, as there is no information for \eta_\infty in the provided data for any of the polymers."><img src="figures/cross_viscosity_row.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cross-viscosity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Shifted viscosity data for each polymer fit to a Cross model. During fitting, done with <code>lmfit</code><span class="citation" data-cites="newville_lmfit_2016"><sup><a href="#ref-newville_lmfit_2016" role="doc-biblioref">2</a></sup></span>, <span class="math inline">\(\eta_\infty\)</span> was set to 0, as there is no information for <span class="math inline">\(\eta_\infty\)</span> in the provided data for any of the polymers.
@@ -365,7 +366,7 @@ Table&nbsp;1: Cross model parameters for each polymer, with <span class="math in
 <div id="fig-wall-stress-a" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-wall-stress-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/wall_stress_vs_V.png" id="fig-wall-stress-a" class="img-fluid figure-img" data-ref-parent="fig-wall-stress">
+<a href="figures/wall_stress_vs_V.png" class="lightbox" data-gallery="fig-wall-stress" title="Figure&nbsp;3&nbsp;(a): "><img src="figures/wall_stress_vs_V.png" id="fig-wall-stress-a" class="img-fluid figure-img" data-ref-parent="fig-wall-stress"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-wall-stress-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a)
@@ -377,7 +378,7 @@ Table&nbsp;1: Cross model parameters for each polymer, with <span class="math in
 <div id="fig-wall-stress-b" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-wall-stress-b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/cross_vs_powerlaw_fep_only.png" id="fig-wall-stress-b" class="img-fluid figure-img" data-ref-parent="fig-wall-stress">
+<a href="figures/cross_vs_powerlaw_fep_only.png" class="lightbox" data-gallery="fig-wall-stress" title="Figure&nbsp;3&nbsp;(b): "><img src="figures/cross_vs_powerlaw_fep_only.png" id="fig-wall-stress-b" class="img-fluid figure-img" data-ref-parent="fig-wall-stress"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-wall-stress-b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b)
@@ -565,7 +566,7 @@ Table&nbsp;4: Optimal line speed at 330 °C as the FEP layer is made thicker, wi
 <div id="fig-vstar-tHT" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-vstar-tHT-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/vstar_vs_tHT.png" class="img-fluid figure-img" data-ref-parent="fig-vstar">
+<a href="figures/vstar_vs_tHT.png" class="lightbox" data-gallery="fig-vstar" title="Figure&nbsp;4&nbsp;(a): Varying the HT layer’s thickness."><img src="figures/vstar_vs_tHT.png" class="img-fluid figure-img" data-ref-parent="fig-vstar"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-vstar-tHT-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) Varying the HT layer’s thickness.
@@ -577,7 +578,7 @@ Table&nbsp;4: Optimal line speed at 330 °C as the FEP layer is made thicker, wi
 <div id="fig-vstar-T" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-vstar-T-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/vstar_vs_T.png" class="img-fluid figure-img" data-ref-parent="fig-vstar">
+<a href="figures/vstar_vs_T.png" class="lightbox" data-gallery="fig-vstar" title="Figure&nbsp;4&nbsp;(b): Varying the die temperature."><img src="figures/vstar_vs_T.png" class="img-fluid figure-img" data-ref-parent="fig-vstar"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-vstar-T-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) Varying the die temperature.
@@ -596,7 +597,7 @@ Figure&nbsp;4: Wire coating speed limits. The very last point in (a) at 330 °C 
 <div id="fig-profiles" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-profiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/profiles_at_optimum.png" class="img-fluid figure-img">
+<a href="figures/profiles_at_optimum.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;5: Radial profiles of axial velocity, shear stress, and viscosity for the optimal coating."><img src="figures/profiles_at_optimum.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-profiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: Radial profiles of axial velocity, shear stress, and viscosity for the optimal coating.
@@ -610,7 +611,7 @@ Figure&nbsp;5: Radial profiles of axial velocity, shear stress, and viscosity fo
 <div id="fig-tornado" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tornado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/sensitivity_tornado.png" class="img-fluid figure-img">
+<a href="figures/sensitivity_tornado.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;6: Change in (a) the optimal HT thickness t^*_{HT} and (b) the speed limit V^* at 330 °C when each Cross parameter is set to the low (blue) or high (orange) end of its 95% confidence interval."><img src="figures/sensitivity_tornado.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tornado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: Change in (a) the optimal HT thickness <span class="math inline">\(t^*_{HT}\)</span> and (b) the speed limit <span class="math inline">\(V^*\)</span> at 330 °C when each Cross parameter is set to the low (blue) or high (orange) end of its 95% confidence interval.
@@ -805,7 +806,7 @@ Q_k=V_w A_{s,k}\frac{\rho_{s,k}}{\rho_{m,k}},\qquad
 <div id="fig-supp-bore" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-supp-bore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/line_speed_vs_die_bore.png" class="img-fluid figure-img">
+<a href="figures/line_speed_vs_die_bore.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;7: Bore sweep at 330 °C with 200 μm finished FEP and fixed outer HT thicknesses of 28.5 and 50 μm. Each curve ends at its own DDR = 2 bound. Solid and dashed portions indicate die- and wire-limited onset, respectively. The two marked blue points compare exactly the same finished cable."><img src="figures/line_speed_vs_die_bore.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-supp-bore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: Bore sweep at 330 °C with 200 μm finished FEP and fixed outer HT thicknesses of 28.5 and 50 μm. Each curve ends at its own DDR = 2 bound. Solid and dashed portions indicate die- and wire-limited onset, respectively. The two marked blue points compare exactly the same finished cable.
@@ -817,7 +818,7 @@ Figure&nbsp;7: Bore sweep at 330 °C with 200 μm finished FEP and fixed outer H
 <div id="fig-supp-inner" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-supp-inner-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/line_speed_vs_wire_side_ht.png" class="img-fluid figure-img">
+<a href="figures/line_speed_vs_wire_side_ht.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;8: Wire-side HT sweep with total HT fixed at 50 μm, finished FEP fixed at 200 μm, and temperature fixed at 330 °C. The solid curve re-optimizes bore at each split; the dashed curve holds the bore at the assigned 1.250 mm. The zero-based speed axis puts the small three-layer benefit in perspective."><img src="figures/line_speed_vs_wire_side_ht.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-supp-inner-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;8: Wire-side HT sweep with total HT fixed at 50 μm, finished FEP fixed at 200 μm, and temperature fixed at 330 °C. The solid curve re-optimizes bore at each split; the dashed curve holds the bore at the assigned 1.250 mm. The zero-based speed axis puts the small three-layer benefit in perspective.
@@ -1385,12 +1386,44 @@ b_T &amp;= \frac{T_\text{ref}}{T}
 </a>
   </li>  
 </ul>
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kylecapybara/kylecapybara.github.io/blob/main/projects/rheology-polymer/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

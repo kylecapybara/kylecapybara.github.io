@@ -6,14 +6,9 @@ date: "2026-09-05"
 categories: [optimization, python, automation]
 ---
 
-::: {.project-meta}
-**Type:** Constrained optimization<br>
-**Tools:** Python, local search<br>
-**Output:** A repeatable workbook for forming balanced mentorship groups
-:::
 
 ::: {.project-links}
-[View the source on GitHub](https://github.com/kylecapybara/mentorship-clusters/)
+[<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/mentorship-clusters/){.view-source}
 :::
 
 When I was first elected as the academic chair of UD's AIChE chapter I had the idea of making mentorship groupings based on career intents / interests. So, when I made the sign up form I added check boxes with all sorts of interests in ChemE (materials, process controls, process saftey, etc) and check boxes with career intents (consulting, grad school, R&D, etc). However, once I got 99 responses I realised forming groups by hand was going to be quite difficult. Each person can fit with several others, but the groups still have to respect role counts, locked pairings, and the requirement that every person appears exactly once. The number of possible assignments was too large to inspect manually.

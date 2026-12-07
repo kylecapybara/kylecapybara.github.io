@@ -3,7 +3,7 @@ title: "Learnings from the first AIChE trivia night"
 author: "Kyle Wodehouse"
 date: "2026-12-06"
 date-format: "YYYY"
-image: "img.jpg"
+image: "img.jpeg"
 ---
 
 I've always enjoyed trivia, and I figured a fun event for AIChE mentorship this semester (Fall, 2026) would be trivia. The original plan was to have mentorship groups come together as teams, but sadly too many groups had only one or two members show up. All in all, 34 people showed up, which I'm happy with. (picture below)

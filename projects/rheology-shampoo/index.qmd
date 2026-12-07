@@ -14,11 +14,6 @@ bibliography: references.bib
 csl: acs.csl
 ---
 
-::: {.project-meta}
-**Type:** Team lab report (Group 6)<br>
-**Tools:** TA Instruments AR-G2 rheometer, TRIOS, Cross model and time–temperature superposition fitting<br>
-**Role:** Co-author on measurements, analysis, and write-up
-:::
 
 > This was a group rheology lab for CHE course work at the University of Delaware. We compared a commercial dog shampoo with a baby shampoo using oscillatory and steady shear on a cone-and-plate rheometer, and then built a time–temperature superposition master curve for an unknown shampoo sample.
 

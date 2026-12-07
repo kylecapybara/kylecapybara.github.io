@@ -44,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-04cfbbf7fef92d65ec6c57bdc84a8fd4.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-31c24eac109b68e7ba9c070e113523b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -147,7 +147,7 @@ gtag('config', 'G-E8T39RJ05T', { 'anonymize_ip': true});
   <li><a href="#managing-the-search-space" id="toc-managing-the-search-space" class="nav-link" data-scroll-target="#managing-the-search-space">Managing the search space</a></li>
   <li><a href="#result" id="toc-result" class="nav-link" data-scroll-target="#result">Result</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/kylecapybara/kylecapybara.github.io/blob/main/projects/aiche/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -189,11 +189,8 @@ gtag('config', 'G-E8T39RJ05T', { 'anonymize_ip': true});
 </header>
 
 
-<div class="project-meta">
-<p><strong>Type:</strong> Constrained optimization<br> <strong>Tools:</strong> Python, local search<br> <strong>Output:</strong> A repeatable workbook for forming balanced mentorship groups</p>
-</div>
 <div class="project-links">
-<p><a href="https://github.com/kylecapybara/mentorship-clusters/">View the source on GitHub</a></p>
+<p><a href="https://github.com/kylecapybara/mentorship-clusters/" class="view-source"><i class="bi bi-github"></i> View source</a></p>
 </div>
 <p>When I was first elected as the academic chair of UD’s AIChE chapter I had the idea of making mentorship groupings based on career intents / interests. So, when I made the sign up form I added check boxes with all sorts of interests in ChemE (materials, process controls, process saftey, etc) and check boxes with career intents (consulting, grad school, R&amp;D, etc). However, once I got 99 responses I realised forming groups by hand was going to be quite difficult. Each person can fit with several others, but the groups still have to respect role counts, locked pairings, and the requirement that every person appears exactly once. The number of possible assignments was too large to inspect manually.</p>
 <p>So, I built a Python pipeline that turn the response workbook into an interest-based grouping. It cleans the responses, scores possible groups, searches across several feasible group shapes, and writes the result back to a Excel workbook with tabs for parsed people, groups, group details, locked pairings, and exceptions. The search is greatly inspired by Lloyd’s algorithm (from k-means, for the data scientists reading this). Really, the challenge arises because all of the check boxes are on or off. Maybe future forms can have sliders where students can quantify how much they identify with a label.</p>
@@ -663,7 +660,7 @@ gtag('config', 'G-E8T39RJ05T', { 'anonymize_ip': true});
 </a>
   </li>  
 </ul>
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kylecapybara/kylecapybara.github.io/blob/main/projects/aiche/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

@@ -33,7 +33,7 @@ I'm a chemical engineering student at the University of Delaware who studies the
 
 An SVD compression study of VGG-16 and ResNet-18, measuring how low-rank weight approximation affects accuracy and internal feature representations.
 
-[Read the report](projects/419%20final/index.html)
+[Read the report](projects/419%20final/index.html) · [<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/math419){.view-source}
 :::
 
 ::: {.portfolio-card}
@@ -41,7 +41,7 @@ An SVD compression study of VGG-16 and ResNet-18, measuring how low-rank weight 
 
 A Python and Quarto analysis of award fields, institutions, and pathways into graduate study.
 
-[Read the report](https://kylecapybara.github.io/2026-grfp-winners/) · [View source](https://github.com/kylecapybara/2026-grfp-winners)
+[Read the report](https://kylecapybara.github.io/2026-grfp-winners/) · [<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/2026-grfp-winners){.view-source}
 :::
 
 :::

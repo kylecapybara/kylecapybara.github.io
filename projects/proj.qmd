@@ -1,6 +1,5 @@
 ---
 title: "Projects"
-description: "Selected projects by Kyle Wodehouse in chemical engineering, scientific computing, data analysis, and technical writing."
 listing:
   - id: projects
     contents: "*/index.qmd"

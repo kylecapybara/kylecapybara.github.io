@@ -15,13 +15,11 @@ bibliography: references.bib
 csl: acs.csl
 ---
 
-::: {.project-meta}
-**Type:** Team project, "Applied Rheology" <br>
-**Tools:** Python (lmfit, scipy), TA Trios, Cross model fitting<br>
-:::
 
 > This project looks at co-extruding a fluoropolymer wire coating with a strongly shear-thinning outer layer. Polymer rheology was measured in TA Trios, fit to Cross models, and used to find the line speed limit and optimal layer thickness for a pressure-extrusion die.
 
+
+[<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/667-polymer-project){.view-source}
 
 # Abstract
 

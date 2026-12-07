@@ -12,11 +12,6 @@ date: "2024-03-21"
 jupyter: python3
 ---
 
-::: {.project-meta}
-**Type:** Coursework analysis<br>
-**Tools:** Python, pandas, scikit-learn, seaborn<br>
-**Output:** Classification and regression experiments using Philadelphia bail and weather data
-:::
 
 # Introduction
 

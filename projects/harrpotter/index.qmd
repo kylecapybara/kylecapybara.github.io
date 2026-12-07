@@ -11,11 +11,6 @@ date: "2024-05-19"
 jupyter: python3
 ---
 
-::: {.project-meta}
-**Type:** Natural-language analysis<br>
-**Tools:** Python, NLTK, scikit-learn<br>
-**Question:** Whether Rowling's sentence-level writing changed across two genres
-:::
 
 ::: {.project-links}
 [View the source dataset](https://github.com/gastonstat/harry-potter-data)

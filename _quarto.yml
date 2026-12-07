@@ -8,7 +8,10 @@ website:
   title: "Kyle Wodehouse"
   description: "Portfolio of Kyle Wodehouse, a chemical engineering student working across polymer science, data analysis, and scientific software."
   google-analytics: "G-E8T39RJ05T"
+  repo-url: "https://github.com/kylecapybara/kylecapybara.github.io"
+  repo-actions: [source]
   navbar:
+    background: light
     left:
       - href: index.qmd
         text: Home
@@ -30,8 +33,9 @@ website:
 
 format:
   html:
-    theme: cosmo
+    theme: [cosmo, theme.scss]
     css: styles.css
     toc: true
+    lightbox: true
 execute: 
   freeze: true

@@ -10,14 +10,9 @@ subtitle: "A small Tkinter program to draw process-flow diagrams and generate Ti
 image: 1-1.png
 ---
 
-::: {.project-meta}
-**Type:** Desktop engineering tool<br>
-**Tools:** Python, Tkinter, LaTeX, TikZ<br>
-**Output:** A GUI for drawing process-flow diagrams and generating TikZ code
-:::
 
 ::: {.project-links}
-[View the write-up](https://github.com/kylecapybara/pfdmaker/) · [View an example PDF](https://github.com/kylecapybara/pfdmaker/blob/main/hw7latex/hw7.pdf)
+[<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/pfdmaker/){.view-source} · [View an example PDF](https://github.com/kylecapybara/pfdmaker/blob/main/hw7latex/hw7.pdf)
 :::
 
 Process Flow Diagrams (PFDs) are useful for visualizing chemical engineering processes, but making them with TikZ pictures is slow and awkward. Because TikZ and LaTeX render the diagram as a vector graphic, you can zoom in without losing image quality. This project aims to make PFDs as easy to edit as a slide.

@@ -44,10 +44,13 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-04cfbbf7fef92d65ec6c57bdc84a8fd4.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-31c24eac109b68e7ba9c070e113523b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -182,7 +185,7 @@ gtag('config', 'G-E8T39RJ05T', { 'anonymize_ip': true});
 <p>Union Transfer was a fantastic place to hear my favorite tracks like ‘Hope,’ a song about Alex’s formative young adult experiences in Philadelphia, and ‘Snot,’ my personal favorite. Filled to the brim with concertgoers, the venue got toasty, but I only broke a sweat on the walk to get some pizza afterwards. The jet black roads, cracked cement sidewalks, and weathered brick buildings soaked up heat all day, and the heat lingered long after the sunset. This unusual warmness of the city, formally known as the ‘heat island’ effect, is an issue for all cities, but especially for cities with too few trees.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="image.png" class="img-fluid figure-img"></p>
+<p><a href="image.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="A street in Callowhill"><img src="image.png" class="img-fluid figure-img" alt="A street in Callowhill"></a></p>
 <figcaption>A street in Callowhill</figcaption>
 </figure>
 </div>
@@ -190,13 +193,13 @@ gtag('config', 'G-E8T39RJ05T', { 'anonymize_ip': true});
 <p>The issue is poor neighborhoods have less trees than wealthy neighborhoods. Formerly redlined areas–areas that received severely limited real estate investment because the government allowed banks to consider lending to Black people ‘risky’—have fewer environmental amenities to help clean and cool the air, like trees. The city of Philadelphia’s own interactive report on over 100,000 trees visually highlights the disparity. Trees evenly dot Fairmount and other uber wealthy neighborhoods, but run thin just north in Strawberry Mansion where the average household income is over $80,000 lower. And while the distribution is inequitable when considering economic class, trees in Philadelphia also stratify along lines of race—Strawberry Mansion is 98% Black.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="2.jpg" class="img-fluid figure-img"></p>
+<p><a href="2.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Distribution of asthma cases in North Philly (darker means higher)"><img src="2.jpg" class="img-fluid figure-img" alt="Distribution of asthma cases in North Philly (darker means higher)"></a></p>
 <figcaption>Distribution of asthma cases in North Philly (darker means higher)</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="3.jpg" class="img-fluid figure-img"></p>
+<p><a href="3.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Percent of population living in poverty (darker means higher)"><img src="3.jpg" class="img-fluid figure-img" alt="Percent of population living in poverty (darker means higher)"></a></p>
 <figcaption>Percent of population living in poverty (darker means higher)</figcaption>
 </figure>
 </div>
@@ -633,12 +636,44 @@ gtag('config', 'G-E8T39RJ05T', { 'anonymize_ip': true});
 </a>
   </li>  
 </ul>
-    </div>
+    <div class="toc-actions"><ul><li><a href="https://github.com/kylecapybara/kylecapybara.github.io/blob/main/writing/heat/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

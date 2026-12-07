@@ -32,14 +32,14 @@
     "href": "index.html",
     "title": "Kyle Wodehouse",
     "section": "",
-    "text": "What I work on\nI’m a chemical engineering student at the University of Delaware who studies the intersection of polymer science, data analysis, and scientific computing. I’m also an R&D co-op at DuPont Water Solutions, where I work on ion-exchange resin synthesis and applications, and a member of the Jayaraman Lab at UD, where I study the relationship between polymer structure and thermal properties through molecular dynamics (MD) simulations in LAMMPS.\n\n\nSelected work\n\n\n\nLow-Rank Approximation of Neural Network Weights\nAn SVD compression study of VGG-16 and ResNet-18, measuring how low-rank weight approximation affects accuracy and internal feature representations.\nRead the report\n\n\n2026 NSF GRFP winners\nA Python and Quarto analysis of award fields, institutions, and pathways into graduate study.\nRead the report · View source\n\n\n\nGet in touch\nI’m interested in polymer physics, scientific software, and graduate research. You can reach me at kwode@udel.edu, or find me on LinkedIn."
+    "text": "What I work on\nI’m a chemical engineering student at the University of Delaware who studies the intersection of polymer science, data analysis, and scientific computing. I’m also an R&D co-op at DuPont Water Solutions, where I work on ion-exchange resin synthesis and applications, and a member of the Jayaraman Lab at UD, where I study the relationship between polymer structure and thermal properties through molecular dynamics (MD) simulations in LAMMPS.\n\n\nSelected work\n\n\n\nLow-Rank Approximation of Neural Network Weights\nAn SVD compression study of VGG-16 and ResNet-18, measuring how low-rank weight approximation affects accuracy and internal feature representations.\nRead the report ·  View source\n\n\n2026 NSF GRFP winners\nA Python and Quarto analysis of award fields, institutions, and pathways into graduate study.\nRead the report ·  View source\n\n\n\nGet in touch\nI’m interested in polymer physics, scientific software, and graduate research. You can reach me at kwode@udel.edu, or find me on LinkedIn."
   },
   {
     "objectID": "projects/rheology-shampoo/index.html",
     "href": "projects/rheology-shampoo/index.html",
     "title": "Rheology of Shampoo",
     "section": "",
-    "text": "Type: Team lab report (Group 6) Tools: TA Instruments AR-G2 rheometer, TRIOS, Cross model and time–temperature superposition fitting Role: Co-author on measurements, analysis, and write-up"
+    "text": "This was a group rheology lab for CHE course work at the University of Delaware. We compared a commercial dog shampoo with a baby shampoo using oscillatory and steady shear on a cone-and-plate rheometer, and then built a time–temperature superposition master curve for an unknown shampoo sample."
   },
   {
     "objectID": "projects/rheology-shampoo/index.html#amplitude-sweep",
@@ -95,7 +95,7 @@
     "href": "projects/aiche/index.html",
     "title": "AIChE mentorship group formation",
     "section": "",
-    "text": "Type: Constrained optimization Tools: Python, local search Output: A repeatable workbook for forming balanced mentorship groups\nWhen I was first elected as the academic chair of UD’s AIChE chapter I had the idea of making mentorship groupings based on career intents / interests. So, when I made the sign up form I added check boxes with all sorts of interests in ChemE (materials, process controls, process saftey, etc) and check boxes with career intents (consulting, grad school, R&D, etc). However, once I got 99 responses I realised forming groups by hand was going to be quite difficult. Each person can fit with several others, but the groups still have to respect role counts, locked pairings, and the requirement that every person appears exactly once. The number of possible assignments was too large to inspect manually.\nSo, I built a Python pipeline that turn the response workbook into an interest-based grouping. It cleans the responses, scores possible groups, searches across several feasible group shapes, and writes the result back to a Excel workbook with tabs for parsed people, groups, group details, locked pairings, and exceptions. The search is greatly inspired by Lloyd’s algorithm (from k-means, for the data scientists reading this). Really, the challenge arises because all of the check boxes are on or off. Maybe future forms can have sliders where students can quantify how much they identify with a label."
+    "text": "View source\nWhen I was first elected as the academic chair of UD’s AIChE chapter I had the idea of making mentorship groupings based on career intents / interests. So, when I made the sign up form I added check boxes with all sorts of interests in ChemE (materials, process controls, process saftey, etc) and check boxes with career intents (consulting, grad school, R&D, etc). However, once I got 99 responses I realised forming groups by hand was going to be quite difficult. Each person can fit with several others, but the groups still have to respect role counts, locked pairings, and the requirement that every person appears exactly once. The number of possible assignments was too large to inspect manually.\nSo, I built a Python pipeline that turn the response workbook into an interest-based grouping. It cleans the responses, scores possible groups, searches across several feasible group shapes, and writes the result back to a Excel workbook with tabs for parsed people, groups, group details, locked pairings, and exceptions. The search is greatly inspired by Lloyd’s algorithm (from k-means, for the data scientists reading this). Really, the challenge arises because all of the check boxes are on or off. Maybe future forms can have sliders where students can quantify how much they identify with a label."
   },
   {
     "objectID": "projects/aiche/index.html#the-lloyd-style-part",
@@ -130,14 +130,14 @@
     "href": "projects/304/index.html",
     "title": "CHEG304 Python",
     "section": "",
-    "text": "Type: Coursework resource Tools: Python, NumPy, pandas, Matplotlib Output: A practical guide to doing CHEG304 coursework in Python\n\n\nOpen the guide\n\nEvery UD chemical engineering student takes CHEG304, “Random Variability in Chemical Processes.” The course materials use MATLAB, so I put together this guide to the equivalent Python functions, with examples, warnings, and notes.\nOne of these days I will have enough free time to fill this in more, though I doubt a single soul will ever use it."
+    "text": "Open the guide\n\nEvery UD chemical engineering student takes CHEG304, “Random Variability in Chemical Processes.” The course materials use MATLAB, so I put together this guide to the equivalent Python functions, with examples, warnings, and notes.\nOne of these days I will have enough free time to fill this in more, though I doubt a single soul will ever use it."
   },
   {
     "objectID": "projects/pfd maker/index.html",
     "href": "projects/pfd maker/index.html",
     "title": "Process Flow Diagram Maker",
     "section": "",
-    "text": "Type: Desktop engineering tool Tools: Python, Tkinter, LaTeX, TikZ Output: A GUI for drawing process-flow diagrams and generating TikZ code\n\n\nView the write-up · View an example PDF\n\nProcess Flow Diagrams (PFDs) are useful for visualizing chemical engineering processes, but making them with TikZ pictures is slow and awkward. Because TikZ and LaTeX render the diagram as a vector graphic, you can zoom in without losing image quality. This project aims to make PFDs as easy to edit as a slide.\nHere are some examples of PDFs I made with the GUI. The full document is available here.\n   \nThe repository linked above contains the controls write-up and the Python implementation."
+    "text": "View source · View an example PDF\n\nProcess Flow Diagrams (PFDs) are useful for visualizing chemical engineering processes, but making them with TikZ pictures is slow and awkward. Because TikZ and LaTeX render the diagram as a vector graphic, you can zoom in without losing image quality. This project aims to make PFDs as easy to edit as a slide.\nHere are some examples of PDFs I made with the GUI. The full document is available here.\n   \nThe repository linked above contains the controls write-up and the Python implementation."
   },
   {
     "objectID": "projects/proj.html",
@@ -151,14 +151,14 @@
     "href": "projects/pfd maker v2/index.html",
     "title": "PFD TikZ Studio",
     "section": "",
-    "text": "Type: Scientific web tool Tools: JavaScript, SVG, TikZ, LaTeX Output: A browser editor that exports editable process-flow diagrams\n\n\nOpen the app · View the source on GitHub\n\nProcess flow diagrams are easy to sketch and surprisingly annoying to typeset. The first version of this project used Tkinter. PFD TikZ Studio is the web-app version: a static, client-side editor that exports diagrams as TikZ code.\nThe editor uses an SVG canvas with grid snapping, pan and zoom controls, undo and redo, and an inspector for geometry and styling. It includes common process equipment such as pumps, heat exchangers, columns, tanks, reactors, separators, valves, and compressors. Streams can be drawn as lines, orthogonal pipes, arrows, or bidirectional connections.\nThe custom-block editor lets users build equipment symbols from lines, rectangles, and circles. Diagrams can be saved as JSON and loaded again later. The exporter writes semantic TikZ commands for shapes, connections, labels, and Bezier curves, so the result remains editable and scales cleanly in LaTeX. exporting figures as matplotlib code is a work in progress and much more annoying than I originally thought it would be.\nThe app has no backend or build step. It can be opened directly as a static site, which also makes it a natural fit for GitHub Pages."
+    "text": "Open the app ·  View source\n\nProcess flow diagrams are easy to sketch and surprisingly annoying to typeset. The first version of this project used Tkinter. PFD TikZ Studio is the web-app version: a static, client-side editor that exports diagrams as TikZ code.\nThe editor uses an SVG canvas with grid snapping, pan and zoom controls, undo and redo, and an inspector for geometry and styling. It includes common process equipment such as pumps, heat exchangers, columns, tanks, reactors, separators, valves, and compressors. Streams can be drawn as lines, orthogonal pipes, arrows, or bidirectional connections.\nThe custom-block editor lets users build equipment symbols from lines, rectangles, and circles. Diagrams can be saved as JSON and loaded again later. The exporter writes semantic TikZ commands for shapes, connections, labels, and Bezier curves, so the result remains editable and scales cleanly in LaTeX. exporting figures as matplotlib code is a work in progress and much more annoying than I originally thought it would be.\nThe app has no backend or build step. It can be opened directly as a static site, which also makes it a natural fit for GitHub Pages."
   },
   {
     "objectID": "projects/rheology-polymer/index.html",
     "href": "projects/rheology-polymer/index.html",
     "title": "Multilayer Fluoropolymer Wire Coating Design",
     "section": "",
-    "text": "Type: Team project, “Applied Rheology”  Tools: Python (lmfit, scipy), TA Trios, Cross model fitting"
+    "text": "This project looks at co-extruding a fluoropolymer wire coating with a strongly shear-thinning outer layer. Polymer rheology was measured in TA Trios, fit to Cross models, and used to find the line speed limit and optimal layer thickness for a pressure-extrusion die.\nView source"
   },
   {
     "objectID": "projects/rheology-polymer/index.html#optimization",
@@ -193,14 +193,14 @@
     "href": "projects/2026 grfp winners/index.html",
     "title": "2026 NSF GRFP winners",
     "section": "",
-    "text": "Type: Data analysis Tools: Python, Jupyter, Quarto Output: Reproducible report with aggregate tables and figures\n\n\nRead the report · View the source on GitHub\n\nThis project explores the 2026 National Science Foundation Graduate Research Fellowship awards. I was especially interested in how award fields connect to institutions, career stages, and the path into Chemical Engineering graduate programs.\nThe report includes yearly award counts, inferred career stages, graduate-school destinations, institutional concentration, baccalaureate sources, broad fields, and engineering topics. The figures and tables come from a Python notebook and are presented in a Quarto report so the analysis can be rerun and read as one document."
+    "text": "Read the report ·  View source\n\nThis project explores the 2026 National Science Foundation Graduate Research Fellowship awards. I was especially interested in how award fields connect to institutions, career stages, and the path into Chemical Engineering graduate programs.\nThe report includes yearly award counts, inferred career stages, graduate-school destinations, institutional concentration, baccalaureate sources, broad fields, and engineering topics. The figures and tables come from a Python notebook and are presented in a Quarto report so the analysis can be rerun and read as one document."
   },
   {
     "objectID": "projects/pressure tool/index.html",
     "href": "projects/pressure tool/index.html",
     "title": "Equilibrium Pressure Extractor",
     "section": "",
-    "text": "Type: Scientific web tool Tools: JavaScript, Chart.js, Papa Parse Output: Client-side CSV analysis with region statistics and export\n\n\nOpen the tool · View the source on GitHub\n\nVapor-liquid equilibrium experiments produce pressure signals that still need to be turned into a useful set of equilibrium values. I built this tool for CHEG345 at the University of Delaware to make that analysis faster without hiding the decisions behind a script.\nThe tool accepts CSV files with arbitrary columns, plots the selected variables in the browser, and lets the user mark analysis regions directly on the chart. Each region produces a mean, standard deviation, and point count. Regions can be moved or resized after they are created, so the analysis can be corrected without starting over.\nThe tool also includes a linear drift correction for signals that slowly move during an experiment:\n\\[y_\\text{corrected}(x) = y(x) - m(x - x_\\text{start})\\]\nThe correction leaves the signal unchanged at the selected starting point, which avoids introducing a jump into the data. Results can be exported as a CSV file or copied directly into a spreadsheet, with control over the number of significant figures.\nEverything runs client-side with Chart.js and Papa Parse. There is no backend and no data upload, which makes the tool easy to use with lab data that should stay on the user’s computer."
+    "text": "Open the tool ·  View source\n\nVapor-liquid equilibrium experiments produce pressure signals that still need to be turned into a useful set of equilibrium values. I built this tool for CHEG345 at the University of Delaware to make that analysis faster without hiding the decisions behind a script.\nThe tool accepts CSV files with arbitrary columns, plots the selected variables in the browser, and lets the user mark analysis regions directly on the chart. Each region produces a mean, standard deviation, and point count. Regions can be moved or resized after they are created, so the analysis can be corrected without starting over.\nThe tool also includes a linear drift correction for signals that slowly move during an experiment:\n\\[y_\\text{corrected}(x) = y(x) - m(x - x_\\text{start})\\]\nThe correction leaves the signal unchanged at the selected starting point, which avoids introducing a jump into the data. Results can be exported as a CSV file or copied directly into a spreadsheet, with control over the number of significant figures.\nEverything runs client-side with Chart.js and Papa Parse. There is no backend and no data upload, which makes the tool easy to use with lab data that should stay on the user’s computer."
   },
   {
     "objectID": "projects/harrpotter/index.html",
@@ -214,7 +214,7 @@
     "href": "projects/304 honors/index.html",
     "title": "The Best Seat at UD",
     "section": "",
-    "text": "Type: Collaborative coursework Tools: Python, statistics, data visualization Role: Literature review, visualization, discussion, and document formatting"
+    "text": "This was a project for the honors section of UD’s CHE304 “Random Variability in Chemical Processes.” My main contributions to the report were the literature review, writing the introduction and discussion, and all visualization and formatting. The full report on this study is available below."
   },
   {
     "objectID": "projects/304 honors/index.html#descriptive-statistics",
@@ -249,7 +249,7 @@
     "href": "projects/419 final/index.html",
     "title": "Low-Rank Approximation of Neural Network Weights",
     "section": "",
-    "text": "Type: Individual coursework (MATH 419 final project) Tools: Python, PyTorch, matplotlib, LaTeX Role: Sole author: experiments, figures, and write-up"
+    "text": "This was my final project for MATH 419. It studies how truncated SVD compression of the weights in two pretrained ImageNet models affects classification accuracy and feature visualizations. The original write-up was typeset in LaTeX, and the full report is below.\nView source"
   },
   {
     "objectID": "projects/419 final/index.html#sec-svd",

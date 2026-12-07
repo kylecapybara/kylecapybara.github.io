@@ -9,11 +9,6 @@ subtitle: "A resource for doing CHEG304 coursework with Python instead of MATLAB
 image: python.png
 ---
 
-::: {.project-meta}
-**Type:** Coursework resource<br>
-**Tools:** Python, NumPy, pandas, Matplotlib<br>
-**Output:** A practical guide to doing CHEG304 coursework in Python
-:::
 
 ::: {.project-links}
 [Open the guide](https://kylecapybara.github.io/pycheg304/)

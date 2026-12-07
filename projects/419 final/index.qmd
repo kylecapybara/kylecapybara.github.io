@@ -11,14 +11,11 @@ bibliography: references.bib
 csl: ieee.csl
 ---
 
-::: {.project-meta}
-**Type:** Individual coursework (MATH 419 final project)<br>
-**Tools:** Python, PyTorch, matplotlib, LaTeX<br>
-**Role:** Sole author: experiments, figures, and write-up
-:::
 
 > This was my final project for MATH 419. It studies how truncated SVD compression of the weights in two pretrained ImageNet models affects classification accuracy and feature visualizations. The original write-up was typeset in LaTeX, and the full report is below.
 
+
+[<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/math419){.view-source}
 
 # Abstract
 

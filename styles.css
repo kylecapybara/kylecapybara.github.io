@@ -8,67 +8,85 @@ p, li, a, td, th, label, button, input, textarea,
 .description, .listing-title, .listing-description, .listing-categories,
 .page-footer, .footer, .toc-title, .about-links, .about-contents,
 .portfolio-card, .home-intro, .project-meta, .project-links {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, Calibri, Arial, sans-serif !important;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, Arial, sans-serif !important;
 }
 
 /* Font: Arial everywhere (code blocks keep monospace) */
 :root {
-  --bs-font-sans-serif: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, Calibri, Arial, sans-serif;
-  --bs-body-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, Calibri, Arial, sans-serif;
-  --bs-heading-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, Calibri, Arial, sans-serif;
+  --bs-font-sans-serif: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, Arial, sans-serif;
+  --bs-body-font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, Arial, sans-serif;
+  --bs-heading-font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, Arial, sans-serif;
   --site-ink: #17212b;
   --site-muted: #5c6873;
-  --site-accent: #0f766e;
-  --site-accent-dark: #115e59;
+  --site-accent: #4051b5;
+  --site-accent-dark: #303fa1;
   --site-border: #d8e1e5;
   --site-panel: #f4f8f7;
 }
 
 body {
   color: var(--site-ink);
-  font-size: 1.05rem;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
+h1, .quarto-title h1.title { font-size: 2rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.25rem; }
+
+.navbar .nav-link {
+  font-size: 1rem;
+}
+
+.navbar-title {
+  font-size: 1.4rem !important;
+}
+
+/* Header matches CAREamics: white bar, dark text, amber site title.
+   Quarto marks the navbar data-bs-theme="dark", so override its colour variables. */
 .navbar {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #ffffff !important;
+  --bs-navbar-color: #17212b;
+  --bs-navbar-hover-color: #17212b;
+  --bs-navbar-active-color: #17212b;
+  --bs-navbar-brand-color: #b47b32;
+  --bs-navbar-brand-hover-color: #b47b32;
+  border-bottom: 1px solid var(--site-border);
+}
+
+.navbar .nav-link {
+  color: #17212b !important;
 }
 
 .navbar-title {
   letter-spacing: 0.01em;
+  color: #b47b32 !important;
+  font-weight: 600;
 }
 
 .quarto-about-trestles .about-contents {
   max-width: none;
 }
 
-/* About page (jolla template): the template's own rules are div.quarto-about-jolla,
-   so these selectors use the same prefix to win on specificity. */
+/* About page (jolla template) is centred by default; left-align it like normal text.
+   Template rules are div.quarto-about-jolla, so use the same prefix to win on specificity. */
 body div.quarto-about-jolla {
-  align-items: flex-end;
-}
-
-body div.quarto-about-jolla .about-contents {
-  max-width: none;
-}
-
-body div.quarto-about-jolla .about-image {
-  margin-left: auto;
-  margin-right: 0;
+  align-items: flex-start;
 }
 
 body div.quarto-about-jolla .quarto-title h1.title,
+body div.quarto-about-jolla .quarto-title .title.h1,
 body div.quarto-about-jolla .quarto-title .description,
 body div.quarto-about-jolla main {
-  text-align: right;
-}
-
-body div.quarto-about-jolla .about-sep {
-  margin-left: auto;
-  margin-right: 0;
+  text-align: left;
 }
 
 body div.quarto-about-jolla .about-links {
-  align-self: flex-end;
+  align-self: flex-start;
+}
+
+body div.quarto-about-jolla main {
+  font-size: 0.95rem;
 }
 
 @media (min-width: 992px) {
@@ -139,13 +157,18 @@ body div.quarto-about-jolla .about-links {
 
 .portfolio-card h3 {
   margin-top: 0;
-  font-size: 1.2rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.portfolio-card p {
+  font-size: 0.9rem;
 }
 
 .portfolio-card p:last-child {
   margin-top: auto;
   padding-top: 1rem;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
 }
 
 .portfolio-card a,
@@ -155,6 +178,21 @@ body div.quarto-about-jolla .about-links {
 
 .portfolio-card a {
   color: #2b2f33;
+}
+
+/* "View source" button with GitHub icon, styled like the GRFP site */
+.view-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 500;
+  color: var(--site-accent);
+  text-decoration: none;
+}
+
+.view-source:hover {
+  color: var(--site-accent-dark);
+  text-decoration: underline;
 }
 
 .quarto-listing .quarto-post {
@@ -194,7 +232,7 @@ body div.quarto-about-jolla .about-links {
 
 .quarto-dark .home-intro a,
 .quarto-dark .project-links a {
-  color: #72d1c8;
+  color: #9fa8da;
 }
 
 @media (max-width: 900px) {
