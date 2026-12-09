@@ -20,7 +20,9 @@ website:
         href: projects/proj.qmd
       - blog.qmd
       - text: CV
-        href: assets/CV.pdf
+        href: cv.qmd
+      - text: Lab Automation
+        href: lab-automation.qmd
   page-footer:
     center:
       - text: "About"

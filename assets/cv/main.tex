@@ -1,0 +1,194 @@
+% Enable auxiliary files, which the res class disables by default.
+\let\nofiles\relax
+\documentclass[12pt]{res}
+\usepackage[includehead]{geometry}
+\geometry{hmargin={0.2 in, 1.1 in},vmargin={0.6 in, 1in}}
+
+\usepackage{tabularx}
+\usepackage[skip=3pt, indent=0pt]{parskip}
+
+\usepackage{lastpage}
+\usepackage{fancyhdr} 
+\fancyhf{}
+\rfoot{Kyle Wodehouse $\;$ \textit{curriculum vitae}$\;$ \thepage $\,$of \pageref{LastPage}}
+\pagestyle{fancy}   
+\renewcommand{\headrulewidth}{0 pt}
+
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    linkcolor={black!50!black},
+    urlcolor={blue!75!black} }
+\newcommand{\linkDOI}[1]{\href{https://doi.org/#1}{DOI: #1}}
+
+\usepackage[T1]{fontenc}
+\newcommand\doublerulefill{\leavevmode\leaders\vbox to 4 pt{\hrule width 4 pt \kern 2 pt\hrule}\hfill\kern0pt}
+\newcommand{\sectionheader}[1]{%
+  \par\addvspace{0.35em}%
+  \noindent\pdfbookmark{#1}{#1}%
+  {\large\bfseries\textsc{#1}}\nobreakspace\doublerulefill\par\nobreak
+}
+\newcommand{\subsectionHeader}[1]{\vspace*{-\baselineskip}{\bf{\textsc{#1}} \newline}}
+
+\newcommand*{\partialrulefill}{\hrule width 70 pt height 1pt }
+\newcommand\priorToUD{ {\leavevmode \vbox to 2pt{\hrule width 50 pt}} {{\bf{Prior to University of Delaware}}} {\leavevmode \vbox to 2pt{\hrule width 50 pt}} }
+
+
+\newcommand\posterpresentations{ {\leavevmode \vbox to 2pt{\hrule width 50 pt}} {{\bf{Poster Presentations}}} {\leavevmode \vbox to 2pt{\hrule width 50 pt}} }
+
+\newcommand\oralpresentations{ {\leavevmode \vbox to 2pt{\hrule width 50 pt}} {{\bf{Oral Presentations}}} {\leavevmode \vbox to 2pt{\hrule width 50 pt}} }
+
+\newcommand{\detailLine}[1]{{\itshape #1}\newline}
+
+\newenvironment{listBullet}{
+   \begin{list}{$\bullet$}{
+      \setlength{\itemsep}{0in}
+      \setlength{\parsep}{0in} \setlength{\parskip}{0in}
+      \setlength{\topsep}{0in} \setlength{\partopsep}{0in} 
+       \setlength{\labelsep}{5 pt}
+      \setlength{\leftmargin}{21.5 pt} }}
+      {\end{list}}
+
+\newcommand{\listDate}[2]{#1 \leaders\hbox{}\hfill #2\newline}
+\newcommand{\skillEntry}[2]{%
+  \noindent\begin{tabularx}{\dimexpr\linewidth-5.8pt\relax}{@{}p{4.4cm}X@{}}%
+    #1 & #2%
+  \end{tabularx}\par
+}
+
+\usepackage[leftmargin=18pt,topsep=0pt,itemsep=0pt,partopsep=0pt,parsep=0pt]{etaremune}
+
+\newcommand{\listEntryResearcherAward}[1]{{\it{\leavevmode{\parindent=3.446cm \indent Distinction: #1}}}}
+\newcommand{\listEntryResearcher}[4]{\makebox[3.446cm]{#1\hfill} \makebox[2.7cm]{#2\hfill}  \makebox[6.9cm]{#3\hfill}  \makebox[3cm]{#4\hfill}}
+
+\newcommand{\listEntryResearcherDocument}[1]{{\it{\leavevmode{\parindent=3.446cm \indent MS Thesis: #1}}}}
+
+
+\newcommand{\listEntryAlumni}[5]{\makebox[3.446 cm]{#1\hfill} \makebox[2.7cm]{#2\hfill}  \makebox[3cm]{#3\hfill}  \makebox[3.8cm]{#4\hfill} \makebox[3cm]{#5\hfill}}
+\newcommand{\listEntryAlumniAward}[1]{{\it{\leavevmode{\parindent=3.446cm \indent #1}}}}
+
+\newcommand{\listEntryThesisCommittee}[5]{\makebox[3.446 cm]{#1\hfill} \makebox[2.7cm]{#2\hfill}  \makebox[3cm]{#3\hfill}  \makebox[3.8cm]{#4\hfill} \makebox[3cm]{#5\hfill}}
+
+\newcommand{\listEntryCourse}[5]{\makebox[7.146 cm]{#1\hfill} \makebox[2.0 cm]{#2\hfill}  \makebox[1.6cm]{#3\hfill}  \makebox[3.1cm]{#4\hfill} \makebox[2cm]{#5\hfill}}
+
+\begin{document}
+
+\small
+\thispagestyle{empty}
+\addcontentsline{toc}{chapter}{Contact}
+\doublerulefill{\Large{\bfseries{\textsc{Kyle Wodehouse}}}}\doublerulefill \par
+\makebox[\textwidth]{kwode@udel.edu | (610) 823-0105 | linkedin: \href{https://www.linkedin.com/in/kylewodehouse}{kylewodehouse} | github: \href{https://github.com/kylecapybara}{kylecapybara}} \par
+\sectionheader{Education} 
+\begingroup\leftskip=5.8pt
+{\bf{B.ChE. in Chemical Engineering}}, University of Delaware, Newark, DE\leaders\hbox{ }\hfill 09/2023 - 05/2027 \newline
+Minor: Mathematics and Data Science | GPA: 4.00/4.00 
+% \newline Thesis Advisor: Srikanth Pilla | Honors thesis focus: Thermal transport in semicrystalline polymers \par
+\endgroup
+\sectionheader{Research and Industry Experience} 
+
+
+\begingroup\leftskip=5.8pt
+{\bf{R\&D Intern/Co-op}}\leaders\hbox{ }\hfill 06/2024 - present  \newline
+DuPont Water Solutions | Wilmington, DE
+\begin{listBullet}
+\item Characterized ion exchange resin properties and evaluated resin performance in application-specific tests.
+\item Built  automated experimental setups controlled  over serial communications and packaged them with minimal, intuitive graphical user interfaces (GUIs) for colleagues to use.
+\item Conducted free radical polymerization reactions and sampled in situ to evaluate conversion and gel points for raw material replacement and additive selection.
+\item Analyzed sugar hydrogenation reaction samples with high-performance liquid chromatography and built a custom automated signal processing pipeline in Python.
+\item Wrote Python/OpenCV image-analysis software to measure resin bead diameters from microscope images based on radial symmetry transforms 
+\item Trained a fast, memory efficient U-Net model to segment images of resin beads by using pseudo-labels generated by a larger model, allowing colleagues without a GPU to segment microscope images
+\item Developed early prototypes of a customer facing tool for recommending chromatography products for a specific feed, now a launched DuPont web app
+\item Designed and executed experiments evaluating novel PFAS sorbents for ultra-short-chain molecules.
+\item Developed enzyme immobilization and assay procedures for evaluating polymer supports for commercially relevant enzymes and packaged results for public-facing webinars.
+\end{listBullet}
+
+{\bf{Undergraduate Researcher},} Arthi Jayaraman Lab\leaders\hbox{ }\hfill 02/2025 - present  \newline
+Department of Chemical and Biomolecular Engineering | University of Delaware, Newark, DE\par
+\begin{listBullet}
+\item Investigated thermal transport in polymers using coarse-grained molecular dynamics (MD) simulations
+% that separate crystalline fraction from crystallite size, shape, and orientation.
+\item Measured directional thermal conductivity with nonequilibrium molecular dynamics simulations in LAMMPS.
+\item Developed high-throughput Python workflows to generate morphology-controlled simulation stating configurations, submit jobs to high-performance computing resources, and analyze LAMMPS outputs.
+\item Built custom software to analyze semicrystalline structure throughout NEMD simulations
+\item Communicated research progress and technical findings through biweekly update slideshows.
+\end{listBullet}
+
+
+% {\bf{Undergraduate Researcher},} Hernandez-Pagan Lab\leaders\hbox{ }\hfill 08/2023 - 05/2024  \newline
+% Department of Chemistry | University of Delaware, Newark, DE
+% \begin{listBullet}
+% \item Expanded a procedure for doping In$_2$O$_3$ nanoparticles with transition metals, including Mg, Mn, and Y.
+% \item Synthesized indium oxide nanoparticles using a Schlenk line under vacuum and nitrogen atmosphere and characterized them with UV-vis spectroscopy and X-ray diffraction.
+% \item Developed a procedure for growing noble metal crystals on indium oxide nanoparticles.
+% \end{listBullet}
+% \par\endgroup
+
+\sectionheader{Selected Honors and Awards} 
+\begingroup\leftskip=5.8pt
+\listDate{Future Leaders in Chemical Engineering (FLICE) Symposium, North Carolina State University}{2026}
+\listDate{\textbf{First place oral presentation}, FLICE,  North Carolina State University}{2026}
+\listDate{Sandra \& J Michael Bowman Scholarship}{2026}
+\listDate{Slocomb Engineering Scholarship}{2026}
+\listDate{Tau Beta Pi Scholarship}{2026}
+\listDate{American Chemical Society Award in Chemical Engineering (UD Chapter)}{2026}
+\listDate{{\bfseries{Barry M. Goldwater Scholarship}}}{2026}
+\listDate{James F. Kearns Scholarship in Chemical Engineering}{2025 \& 2026}
+\listDate{John R. Eagle Scholarship}{2025 \& 2026}
+\listDate{Tau Beta Pi Engineering Honor Society}{2024}
+\listDate{Industrial Sponsors First Year Scholarship}{2024}
+\listDate{Chick-fil-a Remarkable Futures Scholarship}{2024}\par
+\endgroup
+\vspace{-1.1em}
+
+\sectionheader{Patents and Patent Applications} 
+\begin{etaremune}
+\item Lorzing, G.; Sengupta, S.; Trejo, J.; Martin, C.; \textbf{Wodehouse, K.} ``Catalyst and Process for the Preparation of Sugar Alcohols.'' \hyperlink{{https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2026096843&_cid=P11-MROEC5-41238-1}}{\textit{International Patent Application} WO 2026/096843, published May 7, 2026} 
+% (available online on {\hyperlink{Patenscope}}).
+\end{etaremune}
+
+\sectionheader{Publications} 
+
+\begin{etaremune}
+    \item Shah, J.$^\#$; \textbf{Wodehouse, K.}$^\#$; Jayaraman, A.; Pilla, S. “Understanding role of crystal shape, size and orientation for thermal conductivity.” \textit{Manuscript in preparation.}
+
+    \item \textbf{Wodehouse, K.}; Lorzing, G.; Martin, C; Trejo, J; Sengupta, S. “Sustainable catalysts for the synthesis of sugar alcohols: Ru-impregnated ion-exchange resins with strong acid and weak base functionalities” \textit{Submitted to Green Chemistry. (preprint forthcoming on chemRxiv)}
+
+    \item Myers, T.; Ahmed, S.; \textbf{Wodehouse, K.};   Schiller, U.; Jayaraman, A.; McGaughey, A. “Effects of chain- and melt-scale structure on directional thermal transport in semiflexible diblock blends” \textit{Submitted to Macromolecules.}
+\end{etaremune}
+
+
+
+\sectionheader{Presentations} 
+\posterpresentations
+\begin{etaremune}
+    \item \textbf{Wodehouse, K.}; Shah, J.; Pilla, S. “Effects of Crystalline Fraction and Domain Morphology on Thermal Conductivity.” AIChE National Meeting, November 2026.
+    \item \textbf{Wodehouse, K.}; Shah, J.; Pilla, S. “Morphology-Dependent Thermal Conductivity in Semicrystalline Polymers.” Future Leaders in Chemical Engineering, NC State University, October 2026.
+    \item \textbf{Wodehouse, K.}; Lorzing, G.;  Sengupta, S. “Ruthenium Supported Ion Exchange Resin as a Glucose Hydrogenation Catalyst.” Stanford Research Conference, Stanford University, April 2026.
+    \item \textbf{Wodehouse, K.}; Lorzing, G.; Sengupta, S. “Ruthenium Supported Ion Exchange Resin as a Glucose Hydrogenation Catalyst.” Winter Research Symposium, University of Delaware, February 2026.
+\end{etaremune}
+\oralpresentations
+\begin{etaremune}
+    \item  \textbf{Wodehouse, K.}; Shah, J. “Morphology-Dependent Thermal Conductivity in Semicrystalline Polymers.” Future Leaders in Chemical Engineering, NC State University, October 2026.
+
+    \item  \textbf{Wodehouse, K.}; Shah, J. “Morphology-Dependent Thermal Conductivity in Semicrystalline Polymers.” Gulf Coast Undergraduate Research Symposium,  Rice University, October 2026.
+    \item  \textbf{Wodehouse, K.}; Lorzing, G.; Sengupta, S. “Ruthenium Supported Ion Exchange Resin as a Glucose Hydrogenation Catalyst.” Gulf Coast Undergraduate Research Symposium,  Rice University, October 2025.
+    \item  \textbf{Wodehouse, K.} “Measuring Ion Exchange Resin Beads via Optical Microscopy with Radial Symmetry Transforms.” DuPont Water Solutions, Wilmington, DE, May 2025.
+    \item  \textbf{Wodehouse, K.}; Lorzing, G.; Sengupta, S. “Analyzing Sugar Samples From Ruthenium Catalyst.” DuPont Water Solutions, Wilmington, DE, August 2024.
+\end{etaremune}
+
+
+\sectionheader{Leadership and Activities}
+\begingroup\leftskip=5.8pt
+\listDate{Academic Committee Chair, American Institute of Chemical Engineers (AIChE)}{05/2026 - present} 
+\listDate{President \& Founding Member, Chem-E Jeopardy}{08/2025 - present}
+\listDate{Undergraduate Teaching Assistant, CHEM444: Physical Chemistry II}{Spring 2026}
+\listDate{Grader: CHEG332, CHEG325, CHEG112}{Fall 2026, Spring 2026, Spring 2025}
+\listDate{UD Cello Studio | UD Chamber Ensembles | UD Chamber Orchestra}{2023 - present}
+\listDate{Berks Sinfonietta (local professional orchestra)}{2023 - present}
+\endgroup
+\vspace{-0.55em}
+
+
+
+\end{document}

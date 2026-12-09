@@ -47,7 +47,7 @@ The shift factors from Trios were fit to an Arrhenius form, $\ln a_T = (E_a/R)(1
 
 ![Shifted viscosity data for each polymer fit to a Cross model. During fitting, done with `lmfit` [@newville_lmfit_2016], $\eta_\infty$ was set to 0, as there is no information for $\eta_\infty$ in the provided data for any of the polymers.](figures/cross_viscosity_row.png){#fig-cross-viscosity}
 
-| Polymer   | $T_{\mathrm{ref}}$ (°C) | $E_a$ (kJ/mol) | $\eta_0$ (Pa·s) | $\lambda$ (s)   | $n$             |
+| Polymer   | $T_{\mathrm{ref}}$ (°C) | $E_a$ (kJ/mol) | $\eta_0$ (Pa s) | $\lambda$ (s)   | $n$             |
 |:----------|------------------------:|---------------:|----------------:|----------------:|----------------:|
 | FEP       |                     330 | 51.4 ± 2.8     | 3040 ± 40       | 0.0103 ± 0.0007 | 0.686 ± 0.028   |
 | PFA       |                     330 | 44.1 ± 2.4     | 4214 ± 47       | 0.0132 ± 0.0007 | 0.692 ± 0.022   |

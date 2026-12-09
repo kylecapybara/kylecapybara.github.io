@@ -13,7 +13,7 @@ image-alt: "Example process flow diagram produced with TikZ"
 
 
 ::: {.project-links}
-[Open the app](https://kylecapybara.github.io/pfd-tikz-studio/) · [<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/pfd-tikz-studio){.view-source}
+[Open the app](https://kylecapybara.github.io/pfd-tikz-studio/) [<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/pfd-tikz-studio){.view-source}
 :::
 
 Process flow diagrams are easy to sketch and surprisingly annoying to typeset. The first version of this project used Tkinter. PFD TikZ Studio is the web-app version: a static, client-side editor that exports diagrams as TikZ code.

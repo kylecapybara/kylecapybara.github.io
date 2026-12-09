@@ -13,7 +13,7 @@ image-alt: "Screenshot of the Equilibrium Pressure Extractor interface"
 
 
 ::: {.project-links}
-[Open the tool](https://kylecapybara.github.io/pressure-tool/equilibrium_pressures.html) · [<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/pressure-tool){.view-source}
+[Open the tool](https://kylecapybara.github.io/pressure-tool/equilibrium_pressures.html) [<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/pressure-tool){.view-source}
 :::
 
 Vapor-liquid equilibrium experiments produce pressure signals that still need to be turned into a useful set of equilibrium values. I built this tool for CHEG345 at the University of Delaware to make that analysis faster without hiding the decisions behind a script.

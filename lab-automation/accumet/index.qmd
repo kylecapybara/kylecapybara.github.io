@@ -1,0 +1,131 @@
+---
+title: "Accumet conductivity meter"
+subtitle: "Reading conductivity and temperature as CSV over serial"
+date: "2026-12-08"
+categories:
+  - serial
+  - meter
+  - python
+---
+
+Benchtop meter that reports conductivity and temperature. The driver switches it to CSV output and parses each line.
+
+::: {.project-links}
+[Manual](accument.pdf)
+:::
+
+**Connection:** 9600 baud.
+
+```python
+from accumet import AccumetMeter
+
+meter = AccumetMeter.open("COM6")
+meter.set_csv_output()
+print(meter.read_measurement())   # dict, or None if the line did not parse
+meter.close()
+```
+
+## Driver code
+
+Save this as `accumet.py` next to your script. It uses `open_serial_port` from the [shared helper](../../lab-automation.qmd#shared-serial-helper) on the Lab Automation page
+
+::: {.callout-note collapse="true" title="accumet.py"}
+````python
+import time
+import serial
+from lab_helpers import open_serial_port
+
+
+class AccumetMeter:
+    BAUDRATE = 9600
+    TIMEOUT_SECONDS = 30
+    DETECTION_TIMEOUT_SECONDS = 2
+
+    SERIAL_ENCODING = "cp437"
+    COMMAND_ENCODING = "ascii"
+    EXPECTED_FIELDS = 24
+    DATE_FIELD = 5
+    TIME_FIELD = 6
+    CONDUCTIVITY_FIELD = 8
+    TEMPERATURE_FIELD = 12
+
+    PROMPT = "> "
+    SYSTEM_COMMAND = "SYSTEM\r"
+    SET_CSV_COMMAND = "SETCSV\r"
+
+    def __init__(self, connection):
+        self.connection = connection
+        self.port = connection.port
+
+    @classmethod
+    def open(cls, port, timeout=None):
+        if timeout is None:
+            timeout = cls.TIMEOUT_SECONDS
+
+        connection = open_serial_port(
+            port,
+            baudrate=cls.BAUDRATE,
+            timeout=timeout,
+        )
+        return cls(connection)
+
+    @classmethod
+    def probe(cls, port):
+        meter = None
+        try:
+            meter = cls.open(port, timeout=cls.DETECTION_TIMEOUT_SECONDS)
+            response = meter.command(cls.SYSTEM_COMMAND)
+            if "accumet" in response.lower() or "ab330" in response.lower():
+                return meter
+            meter.close()
+        except (OSError, RuntimeError, serial.SerialException, UnicodeDecodeError):
+            if meter is not None:
+                meter.close()
+
+        return None
+
+    def command(self, command):
+        self.connection.reset_input_buffer()
+        self.connection.write(command.encode(self.COMMAND_ENCODING))
+        return self.read_until_prompt()
+
+    def read_until_prompt(self):
+        chunks = []
+        deadline = time.monotonic() + self.connection.timeout
+
+        while time.monotonic() < deadline:
+            chunk = self.connection.read(1)
+            if not chunk:
+                continue
+
+            chunks.append(chunk)
+            if b"".join(chunks).endswith(self.PROMPT.encode(self.COMMAND_ENCODING)):
+                break
+
+        return b"".join(chunks).decode(self.SERIAL_ENCODING, errors="replace")
+
+    def set_csv_output(self):
+        self.command(self.SET_CSV_COMMAND)
+
+    def reset_input_buffer(self):
+        self.connection.reset_input_buffer()
+
+    def read_measurement(self):
+        fields = self.connection.readline().decode(self.SERIAL_ENCODING).split(",")
+        if len(fields) != self.EXPECTED_FIELDS:
+            return None
+
+        try:
+            return {
+                "date": fields[self.DATE_FIELD],
+                "time": fields[self.TIME_FIELD],
+                "conductivity": float(fields[self.CONDUCTIVITY_FIELD]),
+                "temperature": float(fields[self.TEMPERATURE_FIELD]),
+            }
+        except ValueError:
+            return None
+
+    def close(self):
+        self.connection.close()
+````
+:::

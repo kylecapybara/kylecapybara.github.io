@@ -24,5 +24,17 @@
       "/projects/harrpotter/index.html",
       "/projects/weatherbails/index.html"
     ]
+  },
+  {
+    "listing": "/lab-automation.html",
+    "items": [
+      "/lab-automation/accumet/index.html",
+      "/lab-automation/fischer isotemp 6200 bath/index.html",
+      "/lab-automation/knauer RID & UV-vis/index.html",
+      "/lab-automation/masterflex regalo icc 4 channel pump/index.html",
+      "/lab-automation/masterflex touchscreen pump/index.html",
+      "/lab-automation/mettler-toledo lab balance/index.html",
+      "/lab-automation/valco selector valve/index.html"
+    ]
   }
 ]

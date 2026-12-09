@@ -13,7 +13,7 @@ image-alt: "Chart showing institutional pathways among leading NSF graduate fell
 
 
 ::: {.project-links}
-[Read the report](https://kylecapybara.github.io/2026-grfp-winners/) · [<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/2026-grfp-winners){.view-source}
+[Read the report](https://kylecapybara.github.io/2026-grfp-winners/) [<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/2026-grfp-winners){.view-source}
 :::
 
 This project explores the 2026 National Science Foundation Graduate Research Fellowship awards. I was especially interested in how award fields connect to institutions, career stages, and the path into Chemical Engineering graduate programs.

@@ -1,0 +1,72 @@
+---
+title: "Lab Automation"
+listing:
+  - id: lab-automation
+    contents: "lab-automation/*/index.qmd"
+    type: default
+    fields: [image, title, subtitle, categories]
+    sort: "date desc"
+    categories: cloud
+    sort-ui: false
+    filter-ui: false
+---
+
+Each entry below is a piece of lab equipment I have talked to over serial or wired into a custom harness. Open one to see what the device measures, how I connected to it, and the code used to control it. The code here is mostly written for a Linux machine.
+
+::: {#lab-automation}
+:::
+
+## Shared serial helper
+
+Some drivers use these two functions. Save them as `lab_helpers.py` next to the driver. They refuse to open a port another process already has open.
+
+::: {.callout-note collapse="true" title="lab_helpers.py"}
+````python
+import os
+
+import serial
+
+
+def port_is_open(port):
+    """Return True if another Linux process already has this device open."""
+    if os.name == "nt":
+        return False
+
+    target_device = os.path.realpath(port)
+    proc_dir = "/proc"
+
+    if not os.path.exists(target_device):
+        raise FileNotFoundError(f"Serial port does not exist: {port}")
+
+    if not os.path.isdir(proc_dir):
+        return False
+
+    for pid in os.listdir(proc_dir):
+        if not pid.isdigit():
+            continue
+
+        fd_dir = os.path.join(proc_dir, pid, "fd")
+        try:
+            for fd in os.listdir(fd_dir):
+                fd_path = os.path.join(fd_dir, fd)
+                try:
+                    if os.path.realpath(fd_path) == target_device:
+                        return True
+                except OSError:
+                    continue
+        except (FileNotFoundError, PermissionError, ProcessLookupError):
+            continue
+
+    return False
+
+
+def open_serial_port(port, **serial_kwargs):
+    if port_is_open(port):
+        raise RuntimeError(f"Serial port is already open: {port}")
+
+    if os.name != "nt":
+        serial_kwargs["exclusive"] = True
+
+    return serial.Serial(port=port, **serial_kwargs)
+````
+:::

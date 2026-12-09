@@ -1,0 +1,76 @@
+---
+title: "VICI Valco selector valve"
+subtitle: "Multi-position valve controlled over serial"
+date: "2026-12-08"
+categories:
+  - serial
+  - valve
+  - python
+---
+
+Multi-position selector valve. The driver homes the valve when it connects, then sends the shortest move to a position.
+
+::: {.project-links}
+[Valco serial interface](Valco%20serial%20interface.pdf) [Universal actuator](Valco%20universal%20actuator.pdf) [VICI manual](vici%20valco%20selector%20valve.pdf)
+:::
+
+**Connection:** 9600 baud, 8 data bits, no parity, 1 stop bit. Commands end in CR.
+
+```python
+from valco import Valco
+
+valve = Valco("COM4")   # homes to position 1
+valve.set_position(3)   # shortest path
+valve.home()
+```
+
+## Driver code
+
+Save this as `valco.py` next to your script.
+
+::: {.callout-note collapse="true" title="valco.py"}
+````python
+import serial
+
+
+class Valco():
+
+    CR  = '\x0D'.encode()
+
+    def __init__(self,COM_port):
+        # Initialization function for Vici object
+
+        self.COM_port = COM_port
+        # Open the serial port connection
+        self.port = serial.Serial(port=COM_port,
+                                  baudrate=9600,
+                                  parity=serial.PARITY_NONE,
+                                  bytesize=serial.EIGHTBITS,
+                                  stopbits=serial.STOPBITS_ONE,
+                                  timeout=1
+                                  )
+        
+        # Ensure that the valve is starting at 1
+        self.home()
+        self.current_position = 1
+
+    def set_position(self,position,direction=None):
+        # Set valve to given position. If direction is not specified, will default to shortest path
+
+        if direction is None:
+            if position%4 == (self.current_position-1)%4:
+                # Move down to position
+                command = f"CC{position:d}"
+            else:
+                # Move up to positin
+                command = f"CW{position:d}"
+        
+        self.current_position = position
+        self.port.write(command.encode("ascii") + self.CR)
+        return
+    
+    def home(self):
+        # Set valve to home (position 1)
+        self.port.write("HM".encode("ascii") + self.CR)
+````
+:::

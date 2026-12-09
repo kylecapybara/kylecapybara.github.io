@@ -12,7 +12,7 @@ image: 1-1.png
 
 
 ::: {.project-links}
-[<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/pfdmaker/){.view-source} · [View an example PDF](https://github.com/kylecapybara/pfdmaker/blob/main/hw7latex/hw7.pdf)
+[<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/pfdmaker/){.view-source} [View an example PDF](https://github.com/kylecapybara/pfdmaker/blob/main/hw7latex/hw7.pdf)
 :::
 
 Process Flow Diagrams (PFDs) are useful for visualizing chemical engineering processes, but making them with TikZ pictures is slow and awkward. Because TikZ and LaTeX render the diagram as a vector graphic, you can zoom in without losing image quality. This project aims to make PFDs as easy to edit as a slide.

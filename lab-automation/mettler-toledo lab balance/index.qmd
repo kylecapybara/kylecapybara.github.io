@@ -1,0 +1,60 @@
+---
+title: "Mettler-Toledo lab balance"
+subtitle: "Reading mass from the balance's serial output"
+date: "2026-12-08"
+categories:
+  - serial
+  - balance
+  - python
+---
+
+Lab balance read over serial. `get_measurement()` reads the lines the balance sends and returns the mass in grams.
+
+::: {.project-links}
+[Manual](Mettler-Toledo%20MR%20Balance%20Serial%20Interface.pdf)
+:::
+
+**Connection:** 9600 baud, 8 data bits, no parity, 1 stop bit.
+
+```python
+from MT_balance import MT_balance
+
+bal = MT_balance("COM5")
+print(bal.get_measurement(), "g")
+```
+
+The balance has to be sending data (its continuous-output setting) for `get_measurement()` to return.
+
+## Driver code
+
+Save this as `MT_balance.py` next to your script.
+
+::: {.callout-note collapse="true" title="MT_balance.py"}
+````python
+import serial
+
+
+class MT_balance():
+    def __init__(self,COM_port):
+        
+        self.port = serial.Serial(
+            port=COM_port,
+            baudrate=9600,
+            parity=serial.PARITY_NONE,
+            bytesize=serial.EIGHTBITS,
+            stopbits=serial.STOPBITS_ONE,
+            timeout=1
+            )
+
+    def get_measurement(self):
+        line = ""
+        while len(line)<26:
+            line = bal.port.readline().decode()
+        line = line.replace(" ","")
+        line = line.replace("\n","")
+        line = line.replace("\r","")
+        line = line.replace("g","")
+        line = line.replace("D","")
+        return float(line)
+````
+:::
