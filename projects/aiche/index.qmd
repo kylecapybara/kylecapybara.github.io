@@ -59,3 +59,10 @@ This was overall a successful proof of concept that you can treat group formatio
 When I originally just told an LLM (Mistral Vibe inside opencode) something along the lines of 'make a python pipeline to make the best groups' it tried to make a manual search through all possibilities... So for now, my toy idea of treating it like k-means beats out a really cheap LLM.
 
 
+## Result (pt. 2)
+
+I sent a form out to all of the mentors and mentees for feedback and a temperature check of "have you meet up with your mentors". When reviewing feedback I came across this comment:
+
+> My mentorship group has been great! I found this a lot more beneficial than the Hengineer mentorship. Communication was a lot easier and I’m really happy I have similar career goals as one of my mentors because she’s been giving me a lot of great advice. 
+> 
+> (Freshman)
