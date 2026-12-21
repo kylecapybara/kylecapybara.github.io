@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Kyle Wodehouse">
+<meta name="dcterms.date" content="2026-12-20">
+
+<title>Simulating Extensional Rheology of Branched Polyethylene Melts – Kyle Wodehouse</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-04cfbbf7fef92d65ec6c57bdc84a8fd4.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-dfe4ea6ccffd3358c3419a81568aa18e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-E8T39RJ05T"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-E8T39RJ05T', { 'anonymize_ip': true});
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Kyle Wodehouse</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/proj.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../blog.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../lab-automation.html"> 
+<span class="menu-text">Lab Automation</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a>
+  <ul class="collapse">
+  <li><a href="#polyethylene-model-and-chain-architecture" id="toc-polyethylene-model-and-chain-architecture" class="nav-link" data-scroll-target="#polyethylene-model-and-chain-architecture">Polyethylene model and chain architecture</a></li>
+  <li><a href="#melt-preparation-and-uniaxial-extension" id="toc-melt-preparation-and-uniaxial-extension" class="nav-link" data-scroll-target="#melt-preparation-and-uniaxial-extension">Melt preparation and uniaxial extension</a></li>
+  <li><a href="#stress-and-viscosity-analysis" id="toc-stress-and-viscosity-analysis" class="nav-link" data-scroll-target="#stress-and-viscosity-analysis">Stress and viscosity analysis</a></li>
+  </ul></li>
+  <li><a href="#results-discussion" id="toc-results-discussion" class="nav-link" data-scroll-target="#results-discussion">Results &amp; Discussion</a>
+  <ul class="collapse">
+  <li><a href="#aim-1-fixed-molecular-weight" id="toc-aim-1-fixed-molecular-weight" class="nav-link" data-scroll-target="#aim-1-fixed-molecular-weight">Aim 1: Fixed molecular weight</a></li>
+  <li><a href="#aim-2-fixed-backbone-length" id="toc-aim-2-fixed-backbone-length" class="nav-link" data-scroll-target="#aim-2-fixed-backbone-length">Aim 2: Fixed backbone length</a></li>
+  <li><a href="#structural-analysis-and-mechanistic-insights" id="toc-structural-analysis-and-mechanistic-insights" class="nav-link" data-scroll-target="#structural-analysis-and-mechanistic-insights">Structural analysis and mechanistic insights</a></li>
+  </ul></li>
+  <li><a href="#connection-to-class" id="toc-connection-to-class" class="nav-link" data-scroll-target="#connection-to-class">Connection to Class</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a></li>
+  <li><a href="#code-and-data-availability" id="toc-code-and-data-availability" class="nav-link" data-scroll-target="#code-and-data-availability">Code and data availability</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#appendix-a-structural-equilibration" id="toc-appendix-a-structural-equilibration" class="nav-link" data-scroll-target="#appendix-a-structural-equilibration">Appendix A: Structural equilibration</a></li>
+  <li><a href="#appendix-b-weissenberg-number-calculation" id="toc-appendix-b-weissenberg-number-calculation" class="nav-link" data-scroll-target="#appendix-b-weissenberg-number-calculation">Appendix B: Weissenberg number calculation</a></li>
+  <li><a href="#appendix-c-cpu-hours" id="toc-appendix-c-cpu-hours" class="nav-link" data-scroll-target="#appendix-c-cpu-hours">Appendix C: CPU hours</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/kylecapybara/kylecapybara.github.io/blob/main/projects/rheology-final/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Simulating Extensional Rheology of Branched Polyethylene Melts</h1>
+<p class="subtitle lead">Uniform extensional flow in LAMMPS for coarse-grained comb polyethylene melts</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">rheology</div>
+    <div class="quarto-category">simulation</div>
+    <div class="quarto-category">python</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Kyle Wodehouse </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 20, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>This project simulates uniaxial extension of coarse-grained comb polyethylene melts in LAMMPS with the uniform extensional flow method. It asks how branch number and arm length change the extensional viscosity, and finds that backbone length, more than added entanglement, appears to set the response.</p>
+</blockquote>
+<p><a href="https://github.com/kylecapybara/667-final-proj" class="view-source"><i class="bi bi-github"></i> View source</a></p>
+<section id="abstract" class="level1">
+<h1>Abstract</h1>
+<p>Uniaxial extension of coarse-grained comb polyethylene melts was simulated with the uniform extensional flow method in LAMMPS. The melts had one to four branches with arms of 8 or 24 beads, and each condition used three independent replicas. At a fixed total chain size of 192 beads, four 24-bead arms lower the extensional viscosity by 52% relative to the linear control. At a fixed backbone length of 192 beads, adding branches raises it by up to 31%, and arm length makes little difference. In the fixed-molecular weight melts, the viscosity strongly follows <span class="math inline">\(R_g\)</span> (<span class="math inline">\(r = 0.95\)</span>) and falls as interchain linking rises (<span class="math inline">\(r = -0.87\)</span>). This pattern suggests backbone length, more than added entanglement, sets the extensional response, in agreement with prior studies on shear responses.</p>
+</section>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>Extensional flows are essential for all sorts of polymer processing like blowing films, calendaring, blowing non-wovens, and fiber spinning, among others. Polyethylene (PE), and especially its branched variant low-density polyethylene, is of great interest as it is widely used in garbage bags Ziploc bags, and other flexible applications.</p>
+<p>Tube-based constitutive models provide the standard framework for branched melts. Doi and Edwards<span class="citation" data-cites="doi1986"><sup><a href="#ref-doi1986" role="doc-biblioref">1</a></sup></span> developed the reptation picture for entangled linear chains, in which each chain is confined to a tube and relaxes by curvilinear diffusion. McLeish and Larson<span class="citation" data-cites="mcleish1998"><sup><a href="#ref-mcleish1998" role="doc-biblioref">2</a></sup></span> extended this to branched chains with the pom-pom model, where stress in extension is carried by the backbone segments between branch points while the arms relax quickly. Prior simulation studies have used coarse-grained (CG) molecular dynamics (MD) to calculate the stress relaxation and zero-shear viscosity of entangled comb-shaped polyethylene melts while varying side-arm length and branch density<span class="citation" data-cites="wijesinghe_polymer_2018"><sup><a href="#ref-wijesinghe_polymer_2018" role="doc-biblioref">3</a></sup></span>. Wijesinghe et al.<span class="citation" data-cites="wijesinghe_polymer_2018"><sup><a href="#ref-wijesinghe_polymer_2018" role="doc-biblioref">3</a></sup></span> found branch length impacts the stress relaxation and zero shear viscosity much more than branch number, and that zero-shear viscosity rises exponentially with branch length.</p>
+<p>Until contributions from Murashima et al.<span class="citation" data-cites="murashima_elongational_2018"><sup><a href="#ref-murashima_elongational_2018" role="doc-biblioref">4</a></sup></span>, achieving a steady state <em>extensional</em> viscosity would require an unreasonably large system size to reach a Hencky strain (<span class="math inline">\(\dot\varepsilon\)</span>) of 5-6 where polymer melts typically reach steady state<span class="citation" data-cites="oconnor_relating_2018"><sup><a href="#ref-oconnor_relating_2018" role="doc-biblioref">5</a></sup></span>. Smaller systems would diverge as the width of the simulation cell approached the cutoff radius of the force field used. However, with Murashima et al.’s<span class="citation" data-cites="murashima_elongational_2018"><sup><a href="#ref-murashima_elongational_2018" role="doc-biblioref">4</a></sup></span> uniform extensional flow method this information (<span class="math inline">\(\eta_E^+(t)\)</span>) is accessible.</p>
+<p>The current study extends prior work by generating a library of PE structures with different branching topologies and measuring the time dependent extensional viscosity, <span class="math inline">\(\eta^+_E(t)\)</span>, and the steady state extensional viscosity, <span class="math inline">\(\eta_E\)</span>. This study broadly is separated into two aims: <strong>aim 1</strong> is interested in the effects of branching at a fixed molecular weight, while <strong>aim 2</strong> studies the effects of branching at a fixed backbone length. Keeping the molecular weight constant, increasing branch length decreases the extensional viscosity much more than increasing the number of branches. However, at a fixed backbone length the extensional viscosity does not vary much between 32-monomer long branches and 96-monomer long branches. These findings may be of rheological interest for low molecular weight polyethylene melts.</p>
+</section>
+<section id="methods" class="level1">
+<h1>Methods</h1>
+<div id="fig-methods" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/methods-figure.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Snapshots and transient extensional viscosity. (A) Single highlighted chain at zero flow. (B) Melt before extension. (C) Cell at \varepsilon_H = 5. (D) \eta_E^+ versus Hencky strain for the linear control (black), aim 1 (blue), and aim 2 (red) four-branch, 24-bead-arm melts. Lines are means over three replicas; bands are \pm1 SD. Grey region: steady-state averaging window (\varepsilon_H = 4.5–5)."><img src="figures/methods-figure.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Snapshots and transient extensional viscosity. (A) Single highlighted chain at zero flow. (B) Melt before extension. (C) Cell at <span class="math inline">\(\varepsilon_H = 5\)</span>. (D) <span class="math inline">\(\eta_E^+\)</span> versus Hencky strain for the linear control (black), aim 1 (blue), and aim 2 (red) four-branch, 24-bead-arm melts. Lines are means over three replicas; bands are <span class="math inline">\(\pm1\)</span> SD. Grey region: steady-state averaging window (<span class="math inline">\(\varepsilon_H = 4.5\)</span>–<span class="math inline">\(5\)</span>).
+</figcaption>
+</figure>
+</div>
+<section id="polyethylene-model-and-chain-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="polyethylene-model-and-chain-architecture">Polyethylene model and chain architecture</h2>
+<p>This study uses a coarse grained (CG) polyethylene model developed by Salerno et al.<span class="citation" data-cites="salerno_dynamics_2016"><sup><a href="#ref-salerno_dynamics_2016" role="doc-biblioref">6</a></sup></span> (generously provided over email) where each simulation bead represents four monomers. A CG model was selected to exchange some of the detail of all atom (also referred to as atomistic) simulations in exchange for computational ease. This tradeoff allows these simulations to access length and time scales typically inaccessible<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> to atomistic simulations<span class="citation" data-cites="gartner_modeling_2019"><sup><a href="#ref-gartner_modeling_2019" role="doc-biblioref">7</a></sup></span>.</p>
+<p>The coarse-grained polyethylene model (CG4) groups four methylene units into each interior bead, reducing the number of interaction sites while retaining chain connectivity<span class="citation" data-cites="salerno_dynamics_2016"><sup><a href="#ref-salerno_dynamics_2016" role="doc-biblioref">6</a></sup></span>. The model uses tabulated bond, angle, and nonbonded potentials with a nonbonded cutoff of 11.925 Å. At each branch junction, the linear-chain angle potential applies to all three pairs of incident bonds.</p>
+<p>Each periodic cell contains 32 chains at a target temperature of <span class="math inline">\(500\,\mathrm{K}\)</span> and a density of <span class="math inline">\(0.72\,\mathrm{g\,cm^{-3}}\)</span> (See <a href="#fig-methods" class="quarto-xref">Figure&nbsp;1</a> (a)). Both aims cross one through four evenly spaced branch points with arms of 8 or 24 beads, counted beyond the junction. Aim 1 holds the total chain size at 192 beads by replacing backbone beads with arm beads. Aim 2 holds the backbone at 192 beads and adds arm beads. Three independently initialized melts per architecture and three shared 192-bead linear controls give 51 runs.</p>
+</section>
+<section id="melt-preparation-and-uniaxial-extension" class="level2">
+<h2 class="anchored" data-anchor-id="melt-preparation-and-uniaxial-extension">Melt preparation and uniaxial extension</h2>
+<p>To relax overlaps in the initial packings, soft dissipative particle dynamics (DPD) repulsion was applied for 2.19 ns and its strength increased over 24.1 ps<span class="citation" data-cites="sliozberg_fast_2012"><sup><a href="#ref-sliozberg_fast_2012" role="doc-biblioref">8</a></sup></span>. The soft stage uses a reference length of 5.625 Å, an interior bead molar mass of <span class="math inline">\(56.108\,\mathrm{g\,mol^{-1}}\)</span>, and a thermal energy of <span class="math inline">\(0.994\,\mathrm{kcal\,mol^{-1}}\)</span> at 500 K. The full nonbonded potential is then restored and each melt relaxed with a DPD thermostat for 26.5 ns at a 20 fs time step, followed by six 26.5 ns intervals at 10 fs. Early- and late-block measurements of radius of gyration, backbone end-to-end distance, and internal distances assess equilibration and residual structural drift (See Appendix A for more details on equilibration).</p>
+<p>A 1 ns zero-flow pressure baseline at fixed volume was collected with a Nosé–Hoover thermostat, then constant-volume uniaxial extension along <span class="math inline">\(z\)</span> was imposed using the uniform extensional flow (UEF) implementation in the Large-scale Atomic/Molecular Massively Parallel Simulator (LAMMPS)<span class="citation" data-cites="LAMMPS nicholson_molecular_2016"><sup><a href="#ref-LAMMPS" role="doc-biblioref">9</a>,<a href="#ref-nicholson_molecular_2016" role="doc-biblioref">10</a></sup></span>, a free and open source simulation package. All simulations ran on UD’s Caviness HPC cluster using 16 MPI ranks (CPU cores per job).<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> See Appendix C for a breakdown of how the CPU hours were spent.</p>
+<p>The baseline and flow stages use a 10 fs time step and a 20 ps thermostat damping time. The axial rate is <span class="math inline">\(\dot{\epsilon}=1.488\times10^{9}\,\mathrm{s^{-1}}\)</span>, with transverse rates of <span class="math inline">\(-\dot{\epsilon}/2\)</span>. Each run reaches Hencky strain <span class="math inline">\(\epsilon_H=\dot{\epsilon}t=5\)</span>. This corresponds to a <span class="math inline">\(\mathrm{Wi}\approx 50-100\)</span> (computed from simulation trajectories), similar to industrial film blowing processes (See Appendix B for <span class="math inline">\(\mathrm{Wi}\)</span> calculation).</p>
+</section>
+<section id="stress-and-viscosity-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="stress-and-viscosity-analysis">Stress and viscosity analysis</h2>
+<p>The flow-frame pressure tensor is sampled every 1 ps and the tensile stress difference <span class="math inline">\(S_E\)</span> and extensional viscosity <span class="math inline">\(\eta_E^+\)</span> are defined as</p>
+<p><span class="math display">\[
+S_E(t)=\frac{P_{xx}(t)+P_{yy}(t)}{2}-P_{zz}(t)
+\qquad
+\eta_E^+(t)=\frac{S_E(t)-\overline{S}_{E,0}}{\dot{\epsilon}}
+\]</span></p>
+<p>where <span class="math inline">\(\overline{S}_{E,0}\)</span> is the mean over the final 0.8 ns of the zero-flow baseline. <span class="math inline">\(\eta_E^+\)</span> is plotted against Hencky strain and each trajectory is averaged over <span class="math inline">\(\epsilon_H=4.5\)</span> to <span class="math inline">\(5\)</span> for the branch-count comparison (See <a href="#fig-methods" class="quarto-xref">Figure&nbsp;1</a> (d)). Each independently initialized melt contributes one value to the condition mean and sample standard deviation. Error bars therefore reflect variation across three replicas.</p>
+</section>
+</section>
+<section id="results-discussion" class="level1">
+<h1>Results &amp; Discussion</h1>
+<p>The effect of adding branches depends on what is held fixed (<a href="#fig-extensional-branch-count" class="quarto-xref">Figure&nbsp;2</a>). With 24 beads per arm, the mean extensional viscosity falls by 33% from one to four branches at fixed total chain size and rises by 31% over the same range at fixed backbone length. The comparison uses three independent runs per architecture at an extension rate of <span class="math inline">\(1.49\times10^9\,\mathrm{s}^{-1}\)</span>. In all 51 runs, the transient viscosity <span class="math inline">\(\eta_E^+(\varepsilon_H)\)</span> rises sharply between <span class="math inline">\(\varepsilon_H \approx 1\)</span> and <span class="math inline">\(2.5\)</span> for all three architectures and then levels off, so the <span class="math inline">\(4.5\)</span>–<span class="math inline">\(5\)</span> averaging window (grey region, <a href="#fig-methods" class="quarto-xref">Figure&nbsp;1</a> (d)) lies on a plateau for each.</p>
+<div id="fig-extensional-branch-count" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-extensional-branch-count-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/extensional_branch_count_trend.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Extensional viscosity as a function of the number of branch sites per chain. The left panel holds the total chain size at 192 beads (Aim 1), and the right panel holds the backbone length at 192 beads (Aim 2). Each marker represents one independent run at its exact branch count. Blue circles indicate 8 beads per arm, and red squares indicate 24 beads per arm. Black diamonds at zero branches show the same three linear control runs in both panels."><img src="figures/extensional_branch_count_trend.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-extensional-branch-count-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Extensional viscosity as a function of the number of branch sites per chain. The left panel holds the total chain size at 192 beads (Aim 1), and the right panel holds the backbone length at 192 beads (Aim 2). Each marker represents one independent run at its exact branch count. Blue circles indicate 8 beads per arm, and red squares indicate 24 beads per arm. Black diamonds at zero branches show the same three linear control runs in both panels.
+</figcaption>
+</figure>
+</div>
+<section id="aim-1-fixed-molecular-weight" class="level2">
+<h2 class="anchored" data-anchor-id="aim-1-fixed-molecular-weight">Aim 1: Fixed molecular weight</h2>
+<p>At fixed total chain size, the 24-bead arms give a lower mean viscosity than the 8-bead arms at every branch count. For the 24-bead series, the mean decreases at each step, from <span class="math inline">\(0.070\,\mathrm{Pa\,s}\)</span> at one branch to <span class="math inline">\(0.047\,\mathrm{Pa\,s}\)</span> at four branches, about 52% below the linear control. For the 8-bead series, the mean falls from <span class="math inline">\(0.092\,\mathrm{Pa\,s}\)</span> at one branch to <span class="math inline">\(0.081\,\mathrm{Pa\,s}\)</span> at three branches, then returns to <span class="math inline">\(0.092\,\mathrm{Pa\,s}\)</span> at four branches. The three-branch condition also has the largest spread among the short-arm runs, so the apparent minimum remains uncertain. Adding branches in this series moves beads from the backbone into the arms, with the largest reductions in backbone length occurring for the longer arms.</p>
+</section>
+<section id="aim-2-fixed-backbone-length" class="level2">
+<h2 class="anchored" data-anchor-id="aim-2-fixed-backbone-length">Aim 2: Fixed backbone length</h2>
+<p>At fixed backbone length, the mean viscosity rises overall for both arm lengths. The 8-bead series increases from <span class="math inline">\(0.094\)</span> to <span class="math inline">\(0.112\,\mathrm{Pa\,s}\)</span>, with a small dip between two and three branches. The 24-bead series increases at each step, from <span class="math inline">\(0.085\)</span> to <span class="math inline">\(0.110\,\mathrm{Pa\,s}\)</span>. At four branches, both means exceed the linear control mean of <span class="math inline">\(0.097\,\mathrm{Pa\,s}\)</span>, and their difference is smaller than the run-to-run standard deviation within either group. Adding arms also increases the molar mass, so the trend captures the combined effects of adding branches and adding material to the chain.</p>
+<p>The opposite trends for the 24-bead arms show why the backbone constraint matters when comparing comb architectures. A model developed by Lentzakis et al.<span class="citation" data-cites="lentzakis_pom-pom-like_2014"><sup><a href="#ref-lentzakis_pom-pom-like_2014" role="doc-biblioref">11</a></sup></span> links extensional stress growth to the coupled stretch of backbone segments between branch points. Backbone shortening is therefore one possible contributor to the decrease in Aim 1.</p>
+</section>
+<section id="structural-analysis-and-mechanistic-insights" class="level2">
+<h2 class="anchored" data-anchor-id="structural-analysis-and-mechanistic-insights">Structural analysis and mechanistic insights</h2>
+<p>For each chain, the radius of gyration is computed as</p>
+<p><span class="math display">\[
+R_g = \left( \frac{1}{N} \sum_{k=1}^{N} \left| \mathbf{r}_k - \bar{\mathbf{r}} \right|^2 \right)^{1/2},
+\]</span></p>
+<p>where <span class="math inline">\(\bar{\mathbf{r}}\)</span> is the centroid of the <span class="math inline">\(N = 192\)</span> beads. The value of <span class="math inline">\(R_g\)</span> was averaged over the chains in each run, and the mean and standard deviation across the three replicas were reported. Inter-chain contacts were defined as bead pairs from different molecules separated by less than 6 Å. The total was divided by the number of chains and by the beads per chain to yield a contacts-per-bead value.</p>
+<p><span class="math inline">\(R_g\)</span> and contacts per bead against branch points per chain is shared in <a href="#fig-rg-interchain" class="quarto-xref">Figure&nbsp;3</a>. Both decrease as branching increases. The linear control has <span class="math inline">\(R_g = 200\)</span> Å and 2.03 contacts per bead. The most compact case, four 24-bead branches, has <span class="math inline">\(R_g = 99\)</span> Å and 1.75 contacts per bead. Long arms drive the decrease more strongly than short arms at every branch number, which makes sense, and the 8-bead arms only modestly reduce <span class="math inline">\(R_g\)</span> to 163 Å at four branches.</p>
+<div id="fig-rg-interchain" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rg-interchain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/topology_matched_192bead.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Radius of gyration R_g and inter-chain bead contacts per bead for aim 1 polyethylene chains in the final extensional frame. Contacts are bead pairs from different chains within 6 Å, periodic, divided by chain bead count. Linear is the shared control; aim 1 chains have n_b branch points with arms of n_s beads."><img src="figures/topology_matched_192bead.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rg-interchain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Radius of gyration <span class="math inline">\(R_g\)</span> and inter-chain bead contacts per bead for aim 1 polyethylene chains in the final extensional frame. Contacts are bead pairs from different chains within <span class="math inline">\(6\)</span> Å, periodic, divided by chain bead count. Linear is the shared control; aim 1 chains have <span class="math inline">\(n_b\)</span> branch points with arms of <span class="math inline">\(n_s\)</span> beads.
+</figcaption>
+</figure>
+</div>
+<p>The Gauss linking integral, <span class="math inline">\(\mathrm{Lk}_{ij}\)</span>, measures how strongly each pair of molecules is threaded through each other, a topological constraint on chain motion that does not depend on how close the chains happen to be, capturing entanglement rather than just proximity. For each pair of molecules <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, the Gauss linking integral for open chains was computed as</p>
+<p><span class="math display">\[
+\mathrm{Lk}_{ij} = \frac{1}{4\pi} \sum_{p \in i} \sum_{q \in j} \Omega_{pq},
+\]</span></p>
+<p>where <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> run over all bond segments of the two molecules, so that arms contribute as well as the backbone. The segment-pair contribution, <span class="math inline">\(\Omega_{pq}\)</span>, was evaluated as the sum of two signed solid angles of triangles built from the four endpoint-difference vectors <span class="math inline">\(\mathbf{P}_1,\dots,\mathbf{P}_4\)</span> of the segment pair<span class="citation" data-cites="van_oosterom_solid_1983"><sup><a href="#ref-van_oosterom_solid_1983" role="doc-biblioref">12</a></sup></span>. For each run, the mean <span class="math inline">\(|\mathrm{Lk}|\)</span> over molecule pairs and the fraction of pairs with <span class="math inline">\(|\mathrm{Lk}| &gt; 0.5\)</span> were reported.</p>
+<p>How linking varies with branch points is shown in <a href="#fig-linking-matched-192bead" class="quarto-xref">Figure&nbsp;4</a>. Mean <span class="math inline">\(|\mathrm{Lk}|\)</span> rises monotonically with branching, from 0.046 for the linear control to 0.160 for four 24-bead branches. The fraction of pairs with <span class="math inline">\(|\mathrm{Lk}| &gt; 0.5\)</span> follows the same trend, from zero for linear chains to 0.056. The 8-bead arms show a weaker rise. Linking therefore increases as branching adds more topological constraints between molecules, even as the contact count falls.</p>
+<div id="fig-linking-matched-192bead" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-linking-matched-192bead-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/topology_linking_matched_192bead.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Gauss linking numbers for aim 1 polyethylene chains in the final extensional frame. (a) Mean |\mathrm{Lk}| per molecule pair and (b) fraction of molecule pairs with |\mathrm{Lk}| > 0.5, plotted against branch points per chain for 8-bead and 24-bead arms. The linear control is shown at zero branch points. Points are means over three replicas and error bars are the replica standard deviation."><img src="figures/topology_linking_matched_192bead.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-linking-matched-192bead-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Gauss linking numbers for aim 1 polyethylene chains in the final extensional frame. (a) Mean <span class="math inline">\(|\mathrm{Lk}|\)</span> per molecule pair and (b) fraction of molecule pairs with <span class="math inline">\(|\mathrm{Lk}| &gt; 0.5\)</span>, plotted against branch points per chain for <span class="math inline">\(8\)</span>-bead and <span class="math inline">\(24\)</span>-bead arms. The linear control is shown at zero branch points. Points are means over three replicas and error bars are the replica standard deviation.
+</figcaption>
+</figure>
+</div>
+<p>The steady state extensional viscosity is plotted for each run against mean <span class="math inline">\(|\mathrm{Lk}|\)</span> and against <span class="math inline">\(R_g\)</span> in <a href="#fig-viscosity-topology-matched-192bead" class="quarto-xref">Figure&nbsp;5</a>. Viscosity falls as linking rises (Pearson <span class="math inline">\(r = -0.87\)</span>), with the 24-bead branched runs spanning about 0.047–0.067 Pa·s and the linear controls near 0.097 Pa·s. It appears that for short branches (blue circles) <span class="math inline">\(\eta_E\)</span> does not vary much as <span class="math inline">\(|\mathrm{Lk}|\)</span> changes, but for the 24-bead arms there is a more steady decrease. Viscosity rises with <span class="math inline">\(R_g\)</span> (<span class="math inline">\(r = 0.95\)</span>). <span class="math inline">\(R_g\)</span> largely tracks backbone length, which shortens as branches are added at fixed total mass, explaining the trend in <a href="#fig-viscosity-topology-matched-192bead" class="quarto-xref">Figure&nbsp;5</a> (b).</p>
+<p>The trend shown in <a href="#fig-viscosity-topology-matched-192bead" class="quarto-xref">Figure&nbsp;5</a> (b) is opposite to the result of Wijesinghe et al.<span class="citation" data-cites="wijesinghe_polymer_2018"><sup><a href="#ref-wijesinghe_polymer_2018" role="doc-biblioref">3</a></sup></span>, who found that zero-shear viscosity increases with branch length at fixed molecular weight. The two results are compatible because they probe different relaxation processes. Zero-shear viscosity depends on the slowest relaxation modes, which in combs are set by the arms, so longer arms raise it. Steady extension at high Hencky strain, a non-linear response, instead depends on how much backbone is stretched between branch points, as in the pom-pom picture of McLeish and Larson<span class="citation" data-cites="mcleish1998"><sup><a href="#ref-mcleish1998" role="doc-biblioref">2</a></sup></span>.</p>
+<div id="fig-viscosity-topology-matched-192bead" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-viscosity-topology-matched-192bead-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/topology_viscosity_matched_192bead.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Steady state extensional viscosity against topology metrics for aim 1 polyethylene chains in the final extensional frame. (a) Mean |\mathrm{Lk}| per molecule pair and (b) final radius of gyration R_g. Each point is one run (three replicas per condition); 8-bead and 24-bead arm conditions are shown with circles and squares, and the linear control with triangles."><img src="figures/topology_viscosity_matched_192bead.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-viscosity-topology-matched-192bead-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Steady state extensional viscosity against topology metrics for aim 1 polyethylene chains in the final extensional frame. (a) Mean <span class="math inline">\(|\mathrm{Lk}|\)</span> per molecule pair and (b) final radius of gyration <span class="math inline">\(R_g\)</span>. Each point is one run (three replicas per condition); <span class="math inline">\(8\)</span>-bead and <span class="math inline">\(24\)</span>-bead arm conditions are shown with circles and squares, and the linear control with triangles.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="connection-to-class" class="level1">
+<h1>Connection to Class</h1>
+<p>The definition of the transient extensional viscosity <span class="math inline">\(\eta_E^+(t)\)</span> follows Eq. (1.4-10) of the course text (MEM, pp.&nbsp;34–35). The extensional thickening mechanism of stretched molecules (Ch. 1) is the backdrop for the branched-melt trends discussed above.</p>
+<p>Section 1.4 notes that steady uniaxial flow is hard to reach in a filament-stretching rheometer because the sample runs out of travel length. That limitation is the reason the transient viscosity is defined at all. Uniform extensional flow in a periodic box (this work) has no free ends, so the flow can be run to <span class="math inline">\(\varepsilon\)</span> 5 without a travel limit.</p>
+<p>Chapter 10 (p.&nbsp;679), specifically about extensional rheology, surveys real instruments: boundary-driven (Sec. 10.2), capillarity-driven (Sec. 10.3), and pressure-driven (Sec. 10.4) devices. Each has its own end effects and flow artifacts, and the simulation avoids those geometries.</p>
+</section>
+<section id="conclusions" class="level1">
+<h1>Conclusions</h1>
+<p>Branching changes the extensional viscosity of PE melts, and the sign of the change depends on which length is held fixed. At a fixed total chain size, moving beads from the backbone into the arms lowers <span class="math inline">\(\eta_E\)</span>. Long arms have a much stronger effect than short ones: four 24-bead arms reach 0.047 Pa s, compared with 0.097 Pa s for the linear control. At a fixed backbone length, adding arms raises <span class="math inline">\(\eta_E\)</span> by up to 31%. With four branches, the 8-bead and 24-bead arms differ by less than the spread between replicas.</p>
+<p>In the fixed-size melts, branching makes the chains smaller and lowers the number of interchain contacts, while interchain linking goes up. Viscosity drops as linking rises, so, interestingly, the extra topological constraints do not seem to stiffen the melt in extension. The shorter backbone is the more likely cause of the lower viscosity, which agrees well with pom-pom-type models where stress comes from stretching the backbone between branch points.</p>
+</section>
+<section id="code-and-data-availability" class="level1">
+<h1>Code and data availability</h1>
+<p>All code (python and LAMMPS) is available on GitHub at <a href="https://github.com/kylecapybara/667-final-proj" class="uri">https://github.com/kylecapybara/667-final-proj</a>.</p>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-doi1986" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(1) </div><div class="csl-right-inline">Doi, M.; Edwards, S. F. <em>The Theory of Polymer Dynamics</em>; Oxford University Press, 1986.</div>
+</div>
+<div id="ref-mcleish1998" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(2) </div><div class="csl-right-inline">McLeish, T. C. B.; Larson, R. G. Molecular Constitutive Equations for a Class of Branched Polymers: The Pom-Pom Polymer. <em>Journal of Rheology</em> <strong>1998</strong>, <em>42</em> (1), 81–110.</div>
+</div>
+<div id="ref-wijesinghe_polymer_2018" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(3) </div><div class="csl-right-inline">Wijesinghe, S.; Perahia, D.; Grest, G. S. Polymer Topology Effects on Dynamics of Comb Polymer Melts. <em>Macromolecules</em> <strong>2018</strong>, <em>51</em> (19), 7621–7628. <a href="https://doi.org/10.1021/acs.macromol.8b01449">https://doi.org/10.1021/acs.macromol.8b01449</a>.</div>
+</div>
+<div id="ref-murashima_elongational_2018" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(4) </div><div class="csl-right-inline">Murashima, T.; Hagita, K.; Kawakatsu, T. Elongational Viscosity of Weakly Entangled Polymer Melt via Coarse-Grained Molecular Dynamics Simulation. <em>J. Soc. Rheol., Jpn</em> <strong>2018</strong>, <em>46</em> (5), 207–220. <a href="https://doi.org/10.1678/rheology.46.207">https://doi.org/10.1678/rheology.46.207</a>.</div>
+</div>
+<div id="ref-oconnor_relating_2018" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(5) </div><div class="csl-right-inline">O’Connor, T. C.; Alvarez, N. J.; Robbins, M. O. Relating Chain Conformations to Extensional Stress in Entangled Polymer Melts. <em>Phys. Rev. Lett.</em> <strong>2018</strong>, <em>121</em> (4), 047801. <a href="https://doi.org/10.1103/PhysRevLett.121.047801">https://doi.org/10.1103/PhysRevLett.121.047801</a>.</div>
+</div>
+<div id="ref-salerno_dynamics_2016" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(6) </div><div class="csl-right-inline">Salerno, K. M.; Agrawal, A.; Peters, B. L.; Perahia, D.; Grest, G. S. Dynamics in Entangled Polyethylene Melts. <em>Eur. Phys. J. Spec. Top.</em> <strong>2016</strong>, <em>225</em> (8), 1707–1722. <a href="https://doi.org/10.1140/epjst/e2016-60142-7">https://doi.org/10.1140/epjst/e2016-60142-7</a>.</div>
+</div>
+<div id="ref-gartner_modeling_2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(7) </div><div class="csl-right-inline">Gartner, T. E.; Jayaraman, A. Modeling and <span>Simulations</span> of <span>Polymers</span>: <span>A</span> <span>Roadmap</span>. <em>Macromolecules</em> <strong>2019</strong>, <em>52</em> (3), 755–786. <a href="https://doi.org/10.1021/acs.macromol.8b01836">https://doi.org/10.1021/acs.macromol.8b01836</a>.</div>
+</div>
+<div id="ref-sliozberg_fast_2012" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(8) </div><div class="csl-right-inline">Sliozberg, Y. R.; Andzelm, J. W. Fast Protocol for Equilibration of Entangled and Branched Polymer Chains. <em>Chemical Physics Letters</em> <strong>2012</strong>, <em>523</em>, 139–143. <a href="https://doi.org/10.1016/j.cplett.2011.12.040">https://doi.org/10.1016/j.cplett.2011.12.040</a>.</div>
+</div>
+<div id="ref-LAMMPS" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(9) </div><div class="csl-right-inline">Thompson, A. P.; Aktulga, H. M.; Berger, R.; Bolintineanu, D. S.; Brown, W. M.; Crozier, P. S.; Veld, P. J. in ’t; Kohlmeyer, A.; Moore, S. G.; Nguyen, T. D.; Shan, R.; Stevens, M. J.; Tranchida, J.; Trott, C.; Plimpton, S. J. <span>LAMMPS</span> - a Flexible Simulation Tool for Particle-Based Materials Modeling at the Atomic, Meso, and Continuum Scales. <em>Comp. Phys. Comm.</em> <strong>2022</strong>, <em>271</em>, 108171. <a href="https://doi.org/10.1016/j.cpc.2021.108171">https://doi.org/10.1016/j.cpc.2021.108171</a>.</div>
+</div>
+<div id="ref-nicholson_molecular_2016" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(10) </div><div class="csl-right-inline">Nicholson, D. A.; Rutledge, G. C. Molecular Simulation of Flow-Enhanced Nucleation in n-Eicosane Melts Under Steady Shear and Uniaxial Extension. <em>J. Chem. Phys.</em> <strong>2016</strong>, <em>145</em> (24), 244903. <a href="https://doi.org/10.1063/1.4972894">https://doi.org/10.1063/1.4972894</a>.</div>
+</div>
+<div id="ref-lentzakis_pom-pom-like_2014" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(11) </div><div class="csl-right-inline">Lentzakis, H.; Das, C.; Vlassopoulos, D.; Read, D. J. Pom-Pom-Like Constitutive Equations for Comb Polymers. <em>Journal of Rheology</em> <strong>2014</strong>, <em>58</em> (6), 1855–1875. <a href="https://doi.org/10.1122/1.4895606">https://doi.org/10.1122/1.4895606</a>.</div>
+</div>
+<div id="ref-van_oosterom_solid_1983" class="csl-entry" role="listitem">
+<div class="csl-left-margin">(12) </div><div class="csl-right-inline">Van Oosterom, A.; Strackee, J. The Solid Angle of a Plane Triangle. <em><span>IEEE</span> Trans. Biomed. Eng.</em> <strong>1983</strong>, <em><span>BME</span>-30</em> (2), 125–126. <a href="https://doi.org/10.1109/TBME.1983.325207">https://doi.org/10.1109/TBME.1983.325207</a>.</div>
+</div>
+</div>
+</section>
+<section id="appendix-a-structural-equilibration" class="level1">
+<h1>Appendix A: Structural equilibration</h1>
+<p>After the initial configurations were ‘warmed up’ with the DPD, the system was relaxed at 500 K and a density of 0.72 g cm<span class="math inline">\(^{-3}\)</span> for about <span class="math inline">\(1.33\times10^{6}\)</span> steps. Structural stationarity was checked over this full-potential stage, and the analysis window in the figures below starts after the soft stages.</p>
+<p>Quick note: the Rg in this section uses unwrapped coordinates, and the box is larger than the stretched chain. This is why <a href="#fig-viscosity-topology-matched-192bead" class="quarto-xref">Figure&nbsp;5</a> shows a max <span class="math inline">\(R_g\)</span> around 200 Å, while the figures in this appendix share <span class="math inline">\(R_g \approx 50\)</span>.</p>
+<p><span class="math inline">\(R_g\)</span> is roughly flat for each architecture in both aims. The linear control drifts down by about 1 Å, from about 49.3 to 48.3 Å. The MSID at <span class="math inline">\(s=16\)</span> and <span class="math inline">\(s=32\)</span> is noisy but roughly flat. The MSID at <span class="math inline">\(s=64\)</span> shows a visible downward drift for the 4-branch, 8-bead arm case, from about 78 to 70 Å<span class="math inline">\(^2\)</span>, and the other cases scatter without a clear trend. These are block averages over 100k-step blocks, with the shaded band showing the spread across replicas.</p>
+<p>Some drift remains, and the run is not stationary to a tight tolerance. The mean temperature was 509.8 K, about 10 K above the 500 K target, while the density held at 0.72 g cm<span class="math inline">\(^{-3}\)</span>. The structures are therefore close to stationary in Rg and MSID but not fully equilibrated in every chain-dimension metric, and the residual offset in temperature is carried into the extension runs.</p>
+<div id="fig-aim1-rg-msid" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aim1-rg-msid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/relaxation_aim1_rg_msid_block100k.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Radius of gyration R_g and mean squared internal distance (MSID) versus cumulative timestep for the aim 1 architectures and the linear control, block-averaged over 100k-step blocks. Points are means across replicas and shaded bands show \pm1 standard deviation across replicas."><img src="figures/relaxation_aim1_rg_msid_block100k.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aim1-rg-msid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Radius of gyration <span class="math inline">\(R_g\)</span> and mean squared internal distance (MSID) versus cumulative timestep for the aim 1 architectures and the linear control, block-averaged over 100k-step blocks. Points are means across replicas and shaded bands show <span class="math inline">\(\pm1\)</span> standard deviation across replicas.
+</figcaption>
+</figure>
+</div>
+<div id="fig-aim2-rg-msid" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aim2-rg-msid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/relaxation_aim2_rg_msid_block100k.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Radius of gyration R_g and MSID (backbone R^2(s)/s at s=16, 32 and 64) versus cumulative timestep for the aim 2 architectures and the linear control, block-averaged over 100k-step blocks. Points are means across replicas and shaded bands show \pm1 standard deviation across replicas."><img src="figures/relaxation_aim2_rg_msid_block100k.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aim2-rg-msid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Radius of gyration <span class="math inline">\(R_g\)</span> and MSID (backbone <span class="math inline">\(R^2(s)/s\)</span> at <span class="math inline">\(s=16\)</span>, <span class="math inline">\(32\)</span> and <span class="math inline">\(64\)</span>) versus cumulative timestep for the aim 2 architectures and the linear control, block-averaged over 100k-step blocks. Points are means across replicas and shaded bands show <span class="math inline">\(\pm1\)</span> standard deviation across replicas.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="appendix-b-weissenberg-number-calculation" class="level1">
+<h1>Appendix B: Weissenberg number calculation</h1>
+<p>The chain relaxation time was estimated from the autocorrelation of the backbone end-to-end vector <span class="math inline">\(\mathbf{R}\)</span>, which connects the two terminal beads of each backbone. Coordinates were unwrapped with their periodic image flags, and the autocorrelation</p>
+<p><span class="math display">\[
+C(t) = \frac{\langle \mathbf{R}(t_0+t)\cdot\mathbf{R}(t_0)\rangle}{\langle R^2\rangle}
+\]</span></p>
+<p>was averaged over all chains and all pairs of time origins. A single exponential, <span class="math inline">\(C(t)=\exp(-t/\tau)\)</span>, was then fitted to <span class="math inline">\(\ln C\)</span> with the intercept fixed at <span class="math inline">\(C(0)=1\)</span>. The Weissenberg number follows as <span class="math inline">\(Wi=\dot{\epsilon}\tau\)</span>. The fit used re-equilibration trajectories of 256-chain melts at 500 K, with snapshots saved every 13.25 ns over 26.5 ns. For the linear control, <span class="math inline">\(C(t)\)</span> fell only to 0.72 by 26.5 ns, which gives <span class="math inline">\(\tau\approx72\)</span> ns and <span class="math inline">\(Wi\approx107\)</span>. For the melt with four 24-bead arms, <span class="math inline">\(C(t)\)</span> fell to 0.50, which gives <span class="math inline">\(\tau\approx35\)</span> ns and <span class="math inline">\(Wi\approx52\)</span>. Both trajectories are shorter than the fitted <span class="math inline">\(\tau\)</span>, and three frames cannot resolve the shape of the decay, so these values are order-of-magnitude estimates. Running longer equilibrations is certainly at the top of the list of future work for this project (as it would strengthen both Appendix A and Appendix B). They still place every run well above <span class="math inline">\(Wi=1\)</span>.</p>
+</section>
+<section id="appendix-c-cpu-hours" class="level1">
+<h1>Appendix C: CPU hours</h1>
+<p>Note: if you feed this pdf into an AI it will raise an issue that in the footnote I say a different number of CPU hours than in the table below. The allocated CPU hours are different than the actual spent CPU hours. Allocated CPU-hours measure how long Caviness reserved the CPUs for my jobs, while actual CPU-hours measure how much time those CPUs spent executing the jobs.</p>
+<div id="tbl-cg4-caviness-cpu-hours" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cg4-caviness-cpu-hours-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Allocated CPU-hours for the CG4 project on Caviness from October 25 through November 26, 2026.
+</figcaption>
+<div aria-describedby="tbl-cg4-caviness-cpu-hours-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Campaign</th>
+<th style="text-align: right;">Allocated CPU-hours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Branching relaxation and shear follow-up</td>
+<td style="text-align: right;">3,200.11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UEF size and replicate checks</td>
+<td style="text-align: right;">951.26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Initial branching relaxation and shear</td>
+<td style="text-align: right;">406.62</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Final shear</td>
+<td style="text-align: right;">357.97</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Final uniaxial extension</td>
+<td style="text-align: right;">351.96</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Early pilots and UEF validation</td>
+<td style="text-align: right;">208.90</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;"><strong>5,476.82</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>At roughly 10 ¢ per CPU hour, this is about $550!</p>
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>Though, who knows! Maybe in the near future machine learned force fields (MLFFs) and machine learned interatomic potentials (MLIPs) will allow simulations to have the best of both worlds.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>In total this project used 5,438.7 CPU hours!<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../about.html">
+<p>About</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/kylecapybara">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="mailto:kwode@udel.edu">
+<p>Contact</p>
+</a>
+  </li>  
+</ul>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/kylecapybara/kylecapybara.github.io/blob/main/projects/rheology-final/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
