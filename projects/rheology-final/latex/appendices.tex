@@ -1,0 +1,60 @@
+
+\section*{Appendix A: Structural equilibration}
+
+After the initial configurations were 'warmed up' with the DPD, the system was relaxed at 500 K and a density of 0.72 g cm$^{-3}$ for about $1.33\times10^{6}$ steps. Structural stationarity was checked over this full-potential stage, and the analysis window in the figures below starts after the soft stages.
+
+Quick note: the Rg in this section uses unwrapped coordinates, and the box is larger than the stretched chain. This is why Fig.~\ref{fig:viscosity_topology_matched_192bead} shows a max $R_g$ around 200~\AA, while the figures in this appendix share $R_g \approx 50$
+
+$R_g$ is roughly flat for each architecture in both aims. The linear control drifts down by about 1 \AA, from about 49.3 to 48.3 \AA. The MSID at $s=16$ and $s=32$ is noisy but roughly flat. The MSID at $s=64$ shows a visible downward drift for the 4-branch, 8-bead arm case, from about 78 to 70 \AA$^2$, and the other cases scatter without a clear trend. These are block averages over 100k-step blocks, with the shaded band showing the spread across replicas.
+
+Some drift remains, and the run is not stationary to a tight tolerance. The mean temperature was 509.8 K, about 10 K above the 500 K target, while the density held at 0.72 g cm$^{-3}$. The structures are therefore close to stationary in Rg and MSID but not fully equilibrated in every chain-dimension metric, and the residual offset in temperature is carried into the extension runs.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/relaxation_aim1_rg_msid_block100k.pdf}
+    \caption{Radius of gyration $R_g$ and mean squared internal distance (MSID) versus cumulative timestep for the aim 1 architectures and the linear control, block-averaged over 100k-step blocks. Points are means across replicas and shaded bands show $\pm1$ standard deviation across replicas.}
+    \label{fig:aim1_rg_msid}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figures/relaxation_aim2_rg_msid_block100k.pdf}
+    \caption{Radius of gyration $R_g$ and MSID (backbone $R^2(s)/s$ at $s=16$, $32$ and $64$) versus cumulative timestep for the aim 2 architectures and the linear control, block-averaged over 100k-step blocks. Points are means across replicas and shaded bands show $\pm1$ standard deviation across replicas.}
+    \label{fig:aim2_rg_msid}
+\end{figure}
+
+\pagebreak
+\section*{Appendix B: Weissenberg number Calculation}
+
+The chain relaxation time was estimated from the autocorrelation of the backbone end-to-end vector $\mathbf{R}$, which connects the two terminal beads of each backbone. Coordinates were unwrapped with their periodic image flags, and the autocorrelation
+\begin{equation}
+    C(t) = \frac{\langle \mathbf{R}(t_0+t)\cdot\mathbf{R}(t_0)\rangle}{\langle R^2\rangle}
+\end{equation}
+was averaged over all chains and all pairs of time origins. A single exponential, $C(t)=\exp(-t/\tau)$, was then fitted to $\ln C$ with the intercept fixed at $C(0)=1$. The Weissenberg number follows as $Wi=\dot{\epsilon}\tau$. The fit used re-equilibration trajectories of 256-chain melts at 500~K, with snapshots saved every 13.25~ns over 26.5~ns. For the linear control, $C(t)$ fell only to 0.72 by 26.5~ns, which gives $\tau\approx72$~ns and $Wi\approx107$. For the melt with four 24-bead arms, $C(t)$ fell to 0.50, which gives $\tau\approx35$~ns and $Wi\approx52$. Both trajectories are shorter than the fitted $\tau$, and three frames cannot resolve the shape of the decay, so these values are order-of-magnitude estimates. Running longer equilibrations is certainly at the top of the list of future work for this project (as it would strengthen both Appendix A and Appendix B). They still place every run well above $Wi=1$.
+
+\section*{Appendix C: CPU Hours}
+
+Note: if you feed this pdf into an AI it will raise an issue that in the footnote I say a different number of CPU hours than in the table below. The allocated CPU hours are different than the actual spent CPU hours. Allocated CPU-hours measure how long Caviness reserved the CPUs for my jobs, while actual CPU-hours measure how much time those CPUs spent executing the jobs.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Allocated CPU-hours for the CG4 project on Caviness from
+    October 25 through November 26, 2026.}
+  \label{tab:cg4-caviness-cpu-hours}
+  \begin{tabular}{@{}p{0.65\linewidth}r@{}}
+    \toprule
+    Campaign & Allocated CPU-hours \\
+    \midrule
+    Branching relaxation and shear follow-up & 3,200.11 \\
+    UEF size and replicate checks & 951.26 \\
+    Initial branching relaxation and shear & 406.62 \\
+    Final shear & 357.97 \\
+    Final uniaxial extension & 351.96 \\
+    Early pilots and UEF validation & 208.90 \\
+    \midrule
+    \textbf{Total} & \textbf{5,476.82} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+At roughly 10 \textcent/CPU hour, this is about \$550!

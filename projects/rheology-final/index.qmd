@@ -1,0 +1,184 @@
+---
+toc: true
+categories:
+  - rheology
+  - simulation
+  - python
+date: '2026-12-20'
+title: "Simulating Extensional Rheology of Branched Polyethylene Melts"
+subtitle: "Uniform extensional flow in LAMMPS for coarse-grained comb polyethylene melts"
+author: Kyle Wodehouse
+image: figures/methods-figure.png
+image-alt: "Simulation snapshots of a polyethylene melt and a plot of extensional viscosity versus Hencky strain"
+bibliography: latex/references.bib
+csl: acs.csl
+---
+
+
+> This project simulates uniaxial extension of coarse-grained comb polyethylene melts in LAMMPS with the uniform extensional flow method. It asks how branch number and arm length change the extensional viscosity, and finds that backbone length, more than added entanglement, appears to set the response.
+
+[<i class="bi bi-github"></i> View source](https://github.com/kylecapybara/667-final-proj){.view-source}
+
+# Abstract
+
+Uniaxial extension of coarse-grained comb polyethylene melts was simulated with the uniform extensional flow method in LAMMPS. The melts had one to four branches with arms of 8 or 24 beads, and each condition used three independent replicas. At a fixed total chain size of 192 beads, four 24-bead arms lower the extensional viscosity by 52% relative to the linear control. At a fixed backbone length of 192 beads, adding branches raises it by up to 31%, and arm length makes little difference. In the fixed-molecular weight melts, the viscosity strongly follows $R_g$ ($r = 0.95$) and falls as interchain linking rises ($r = -0.87$). This pattern suggests backbone length, more than added entanglement, sets the extensional response, in agreement with prior studies on shear responses.
+
+# Introduction
+
+Extensional flows are essential for all sorts of polymer processing like blowing films, calendaring, blowing non-wovens, and fiber spinning, among others. Polyethylene (PE), and especially its branched variant low-density polyethylene, is of great interest as it is widely used in garbage bags Ziploc bags, and other flexible applications.
+
+Tube-based constitutive models provide the standard framework for branched melts. Doi and Edwards [@doi1986] developed the reptation picture for entangled linear chains, in which each chain is confined to a tube and relaxes by curvilinear diffusion. McLeish and Larson [@mcleish1998] extended this to branched chains with the pom-pom model, where stress in extension is carried by the backbone segments between branch points while the arms relax quickly. Prior simulation studies have used coarse-grained (CG) molecular dynamics (MD) to calculate the stress relaxation and zero-shear viscosity of entangled comb-shaped polyethylene melts while varying side-arm length and branch density [@wijesinghe_polymer_2018]. Wijesinghe et al. [@wijesinghe_polymer_2018] found branch length impacts the stress relaxation and zero shear viscosity much more than branch number, and that zero-shear viscosity rises exponentially with branch length.
+
+Until contributions from Murashima et al. [@murashima_elongational_2018], achieving a steady state *extensional* viscosity would require an unreasonably large system size to reach a Hencky strain ($\dot\varepsilon$) of 5-6 where polymer melts typically reach steady state [@oconnor_relating_2018]. Smaller systems would diverge as the width of the simulation cell approached the cutoff radius of the force field used. However, with Murashima et al.'s [@murashima_elongational_2018] uniform extensional flow method this information ($\eta_E^+(t)$) is accessible.
+
+The current study extends prior work by generating a library of PE structures with different branching topologies and measuring the time dependent extensional viscosity, $\eta^+_E(t)$, and the steady state extensional viscosity, $\eta_E$. This study broadly is separated into two aims: **aim 1** is interested in the effects of branching at a fixed molecular weight, while **aim 2** studies the effects of branching at a fixed backbone length. Keeping the molecular weight constant, increasing branch length decreases the extensional viscosity much more than increasing the number of branches. However, at a fixed backbone length the extensional viscosity does not vary much between 32-monomer long branches and 96-monomer long branches. These findings may be of rheological interest for low molecular weight polyethylene melts.
+
+# Methods
+
+![Snapshots and transient extensional viscosity. (A) Single highlighted chain at zero flow. (B) Melt before extension. (C) Cell at $\varepsilon_H = 5$. (D) $\eta_E^+$ versus Hencky strain for the linear control (black), aim 1 (blue), and aim 2 (red) four-branch, 24-bead-arm melts. Lines are means over three replicas; bands are $\pm1$ SD. Grey region: steady-state averaging window ($\varepsilon_H = 4.5$--$5$).](figures/methods-figure.png){#fig-methods}
+
+## Polyethylene model and chain architecture
+
+This study uses a coarse grained (CG) polyethylene model developed by Salerno et al. [@salerno_dynamics_2016] (generously provided over email) where each simulation bead represents four monomers. A CG model was selected to exchange some of the detail of all atom (also referred to as atomistic) simulations in exchange for computational ease. This tradeoff allows these simulations to access length and time scales typically inaccessible[^1] to atomistic simulations [@gartner_modeling_2019].
+
+The coarse-grained polyethylene model (CG4) groups four methylene units into each interior bead, reducing the number of interaction sites while retaining chain connectivity [@salerno_dynamics_2016]. The model uses tabulated bond, angle, and nonbonded potentials with a nonbonded cutoff of 11.925 Å. At each branch junction, the linear-chain angle potential applies to all three pairs of incident bonds.
+
+Each periodic cell contains 32 chains at a target temperature of $500\,\mathrm{K}$ and a density of $0.72\,\mathrm{g\,cm^{-3}}$ (See @fig-methods (a)). Both aims cross one through four evenly spaced branch points with arms of 8 or 24 beads, counted beyond the junction. Aim 1 holds the total chain size at 192 beads by replacing backbone beads with arm beads. Aim 2 holds the backbone at 192 beads and adds arm beads. Three independently initialized melts per architecture and three shared 192-bead linear controls give 51 runs.
+
+## Melt preparation and uniaxial extension
+
+To relax overlaps in the initial packings, soft dissipative particle dynamics (DPD) repulsion was applied for 2.19 ns and its strength increased over 24.1 ps [@sliozberg_fast_2012]. The soft stage uses a reference length of 5.625 Å, an interior bead molar mass of $56.108\,\mathrm{g\,mol^{-1}}$, and a thermal energy of $0.994\,\mathrm{kcal\,mol^{-1}}$ at 500 K. The full nonbonded potential is then restored and each melt relaxed with a DPD thermostat for 26.5 ns at a 20 fs time step, followed by six 26.5 ns intervals at 10 fs. Early- and late-block measurements of radius of gyration, backbone end-to-end distance, and internal distances assess equilibration and residual structural drift (See Appendix A for more details on equilibration).
+
+A 1 ns zero-flow pressure baseline at fixed volume was collected with a Nosé--Hoover thermostat, then constant-volume uniaxial extension along $z$ was imposed using the uniform extensional flow (UEF) implementation in the Large-scale Atomic/Molecular Massively Parallel Simulator (LAMMPS) [@LAMMPS; @nicholson_molecular_2016], a free and open source simulation package. All simulations ran on UD's Caviness HPC cluster using 16 MPI ranks (CPU cores per job).[^2] See Appendix C for a breakdown of how the CPU hours were spent.
+
+The baseline and flow stages use a 10 fs time step and a 20 ps thermostat damping time. The axial rate is $\dot{\epsilon}=1.488\times10^{9}\,\mathrm{s^{-1}}$, with transverse rates of $-\dot{\epsilon}/2$. Each run reaches Hencky strain $\epsilon_H=\dot{\epsilon}t=5$. This corresponds to a $\mathrm{Wi}\approx 50-100$ (computed from simulation trajectories), similar to industrial film blowing processes (See Appendix B for $\mathrm{Wi}$ calculation).
+
+## Stress and viscosity analysis
+
+The flow-frame pressure tensor is sampled every 1 ps and the tensile stress difference $S_E$ and extensional viscosity $\eta_E^+$ are defined as
+
+$$
+S_E(t)=\frac{P_{xx}(t)+P_{yy}(t)}{2}-P_{zz}(t)
+\qquad
+\eta_E^+(t)=\frac{S_E(t)-\overline{S}_{E,0}}{\dot{\epsilon}}
+$$
+
+where $\overline{S}_{E,0}$ is the mean over the final 0.8 ns of the zero-flow baseline. $\eta_E^+$ is plotted against Hencky strain and each trajectory is averaged over $\epsilon_H=4.5$ to $5$ for the branch-count comparison (See @fig-methods (d)). Each independently initialized melt contributes one value to the condition mean and sample standard deviation. Error bars therefore reflect variation across three replicas.
+
+# Results & Discussion
+
+The effect of adding branches depends on what is held fixed (@fig-extensional-branch-count). With 24 beads per arm, the mean extensional viscosity falls by 33% from one to four branches at fixed total chain size and rises by 31% over the same range at fixed backbone length. The comparison uses three independent runs per architecture at an extension rate of $1.49\times10^9\,\mathrm{s}^{-1}$. In all 51 runs, the transient viscosity $\eta_E^+(\varepsilon_H)$ rises sharply between $\varepsilon_H \approx 1$ and $2.5$ for all three architectures and then levels off, so the $4.5$--$5$ averaging window (grey region, @fig-methods (d)) lies on a plateau for each.
+
+![Extensional viscosity as a function of the number of branch sites per chain. The left panel holds the total chain size at 192 beads (Aim 1), and the right panel holds the backbone length at 192 beads (Aim 2). Each marker represents one independent run at its exact branch count. Blue circles indicate 8 beads per arm, and red squares indicate 24 beads per arm. Black diamonds at zero branches show the same three linear control runs in both panels.](figures/extensional_branch_count_trend.png){#fig-extensional-branch-count}
+
+## Aim 1: Fixed molecular weight
+
+At fixed total chain size, the 24-bead arms give a lower mean viscosity than the 8-bead arms at every branch count. For the 24-bead series, the mean decreases at each step, from $0.070\,\mathrm{Pa\,s}$ at one branch to $0.047\,\mathrm{Pa\,s}$ at four branches, about 52% below the linear control. For the 8-bead series, the mean falls from $0.092\,\mathrm{Pa\,s}$ at one branch to $0.081\,\mathrm{Pa\,s}$ at three branches, then returns to $0.092\,\mathrm{Pa\,s}$ at four branches. The three-branch condition also has the largest spread among the short-arm runs, so the apparent minimum remains uncertain. Adding branches in this series moves beads from the backbone into the arms, with the largest reductions in backbone length occurring for the longer arms.
+
+## Aim 2: Fixed backbone length
+
+At fixed backbone length, the mean viscosity rises overall for both arm lengths. The 8-bead series increases from $0.094$ to $0.112\,\mathrm{Pa\,s}$, with a small dip between two and three branches. The 24-bead series increases at each step, from $0.085$ to $0.110\,\mathrm{Pa\,s}$. At four branches, both means exceed the linear control mean of $0.097\,\mathrm{Pa\,s}$, and their difference is smaller than the run-to-run standard deviation within either group. Adding arms also increases the molar mass, so the trend captures the combined effects of adding branches and adding material to the chain.
+
+The opposite trends for the 24-bead arms show why the backbone constraint matters when comparing comb architectures. A model developed by Lentzakis et al. [@lentzakis_pom-pom-like_2014] links extensional stress growth to the coupled stretch of backbone segments between branch points. Backbone shortening is therefore one possible contributor to the decrease in Aim 1.
+
+## Structural analysis and mechanistic insights
+
+For each chain, the radius of gyration is computed as
+
+$$
+R_g = \left( \frac{1}{N} \sum_{k=1}^{N} \left| \mathbf{r}_k - \bar{\mathbf{r}} \right|^2 \right)^{1/2},
+$$
+
+where $\bar{\mathbf{r}}$ is the centroid of the $N = 192$ beads. The value of $R_g$ was averaged over the chains in each run, and the mean and standard deviation across the three replicas were reported. Inter-chain contacts were defined as bead pairs from different molecules separated by less than 6 Å. The total was divided by the number of chains and by the beads per chain to yield a contacts-per-bead value.
+
+$R_g$ and contacts per bead against branch points per chain is shared in @fig-rg-interchain. Both decrease as branching increases. The linear control has $R_g = 200$ Å and 2.03 contacts per bead. The most compact case, four 24-bead branches, has $R_g = 99$ Å and 1.75 contacts per bead. Long arms drive the decrease more strongly than short arms at every branch number, which makes sense, and the 8-bead arms only modestly reduce $R_g$ to 163 Å at four branches.
+
+![Radius of gyration $R_g$ and inter-chain bead contacts per bead for aim 1 polyethylene chains in the final extensional frame. Contacts are bead pairs from different chains within $6$ Å, periodic, divided by chain bead count. Linear is the shared control; aim 1 chains have $n_b$ branch points with arms of $n_s$ beads.](figures/topology_matched_192bead.png){#fig-rg-interchain}
+
+The Gauss linking integral, $\mathrm{Lk}_{ij}$, measures how strongly each pair of molecules is threaded through each other, a topological constraint on chain motion that does not depend on how close the chains happen to be, capturing entanglement rather than just proximity. For each pair of molecules $i$ and $j$, the Gauss linking integral for open chains was computed as
+
+$$
+\mathrm{Lk}_{ij} = \frac{1}{4\pi} \sum_{p \in i} \sum_{q \in j} \Omega_{pq},
+$$
+
+where $p$ and $q$ run over all bond segments of the two molecules, so that arms contribute as well as the backbone. The segment-pair contribution, $\Omega_{pq}$, was evaluated as the sum of two signed solid angles of triangles built from the four endpoint-difference vectors $\mathbf{P}_1,\dots,\mathbf{P}_4$ of the segment pair [@van_oosterom_solid_1983]. For each run, the mean $|\mathrm{Lk}|$ over molecule pairs and the fraction of pairs with $|\mathrm{Lk}| > 0.5$ were reported.
+
+How linking varies with branch points is shown in @fig-linking-matched-192bead. Mean $|\mathrm{Lk}|$ rises monotonically with branching, from 0.046 for the linear control to 0.160 for four 24-bead branches. The fraction of pairs with $|\mathrm{Lk}| > 0.5$ follows the same trend, from zero for linear chains to 0.056. The 8-bead arms show a weaker rise. Linking therefore increases as branching adds more topological constraints between molecules, even as the contact count falls.
+
+![Gauss linking numbers for aim 1 polyethylene chains in the final extensional frame. (a) Mean $|\mathrm{Lk}|$ per molecule pair and (b) fraction of molecule pairs with $|\mathrm{Lk}| > 0.5$, plotted against branch points per chain for $8$-bead and $24$-bead arms. The linear control is shown at zero branch points. Points are means over three replicas and error bars are the replica standard deviation.](figures/topology_linking_matched_192bead.png){#fig-linking-matched-192bead}
+
+The steady state extensional viscosity is plotted for each run against mean $|\mathrm{Lk}|$ and against $R_g$ in @fig-viscosity-topology-matched-192bead. Viscosity falls as linking rises (Pearson $r = -0.87$), with the 24-bead branched runs spanning about 0.047–0.067 Pa·s and the linear controls near 0.097 Pa·s. It appears that for short branches (blue circles) $\eta_E$ does not vary much as $|\mathrm{Lk}|$ changes, but for the 24-bead arms there is a more steady decrease. Viscosity rises with $R_g$ ($r = 0.95$). $R_g$ largely tracks backbone length, which shortens as branches are added at fixed total mass, explaining the trend in @fig-viscosity-topology-matched-192bead (b).
+
+The trend shown in @fig-viscosity-topology-matched-192bead (b) is opposite to the result of Wijesinghe et al. [@wijesinghe_polymer_2018], who found that zero-shear viscosity increases with branch length at fixed molecular weight. The two results are compatible because they probe different relaxation processes. Zero-shear viscosity depends on the slowest relaxation modes, which in combs are set by the arms, so longer arms raise it. Steady extension at high Hencky strain, a non-linear response, instead depends on how much backbone is stretched between branch points, as in the pom-pom picture of McLeish and Larson [@mcleish1998].
+
+![Steady state extensional viscosity against topology metrics for aim 1 polyethylene chains in the final extensional frame. (a) Mean $|\mathrm{Lk}|$ per molecule pair and (b) final radius of gyration $R_g$. Each point is one run (three replicas per condition); $8$-bead and $24$-bead arm conditions are shown with circles and squares, and the linear control with triangles.](figures/topology_viscosity_matched_192bead.png){#fig-viscosity-topology-matched-192bead}
+
+# Connection to Class
+
+The definition of the transient extensional viscosity $\eta_E^+(t)$ follows Eq. (1.4-10) of the course text (MEM, pp. 34--35). The extensional thickening mechanism of stretched molecules (Ch. 1) is the backdrop for the branched-melt trends discussed above.
+
+Section 1.4 notes that steady uniaxial flow is hard to reach in a filament-stretching rheometer because the sample runs out of travel length. That limitation is the reason the transient viscosity is defined at all. Uniform extensional flow in a periodic box (this work) has no free ends, so the flow can be run to $\varepsilon$ 5 without a travel limit.
+
+Chapter 10 (p. 679), specifically about extensional rheology, surveys real instruments: boundary-driven (Sec. 10.2), capillarity-driven (Sec. 10.3), and pressure-driven (Sec. 10.4) devices. Each has its own end effects and flow artifacts, and the simulation avoids those geometries.
+
+# Conclusions
+
+Branching changes the extensional viscosity of PE melts, and the sign of the change depends on which length is held fixed. At a fixed total chain size, moving beads from the backbone into the arms lowers $\eta_E$. Long arms have a much stronger effect than short ones: four 24-bead arms reach 0.047 Pa s, compared with 0.097 Pa s for the linear control. At a fixed backbone length, adding arms raises $\eta_E$ by up to 31%. With four branches, the 8-bead and 24-bead arms differ by less than the spread between replicas.
+
+In the fixed-size melts, branching makes the chains smaller and lowers the number of interchain contacts, while interchain linking goes up. Viscosity drops as linking rises, so, interestingly, the extra topological constraints do not seem to stiffen the melt in extension. The shorter backbone is the more likely cause of the lower viscosity, which agrees well with pom-pom-type models where stress comes from stretching the backbone between branch points.
+
+# Code and data availability
+
+All code (python and LAMMPS) is available on GitHub at <https://github.com/kylecapybara/667-final-proj>.
+
+
+# References
+
+::: {#refs}
+:::
+
+# Appendix A: Structural equilibration
+
+After the initial configurations were 'warmed up' with the DPD, the system was relaxed at 500 K and a density of 0.72 g cm$^{-3}$ for about $1.33\times10^{6}$ steps. Structural stationarity was checked over this full-potential stage, and the analysis window in the figures below starts after the soft stages.
+
+Quick note: the Rg in this section uses unwrapped coordinates, and the box is larger than the stretched chain. This is why @fig-viscosity-topology-matched-192bead shows a max $R_g$ around 200 Å, while the figures in this appendix share $R_g \approx 50$.
+
+$R_g$ is roughly flat for each architecture in both aims. The linear control drifts down by about 1 Å, from about 49.3 to 48.3 Å. The MSID at $s=16$ and $s=32$ is noisy but roughly flat. The MSID at $s=64$ shows a visible downward drift for the 4-branch, 8-bead arm case, from about 78 to 70 Å$^2$, and the other cases scatter without a clear trend. These are block averages over 100k-step blocks, with the shaded band showing the spread across replicas.
+
+Some drift remains, and the run is not stationary to a tight tolerance. The mean temperature was 509.8 K, about 10 K above the 500 K target, while the density held at 0.72 g cm$^{-3}$. The structures are therefore close to stationary in Rg and MSID but not fully equilibrated in every chain-dimension metric, and the residual offset in temperature is carried into the extension runs.
+
+![Radius of gyration $R_g$ and mean squared internal distance (MSID) versus cumulative timestep for the aim 1 architectures and the linear control, block-averaged over 100k-step blocks. Points are means across replicas and shaded bands show $\pm1$ standard deviation across replicas.](figures/relaxation_aim1_rg_msid_block100k.png){#fig-aim1-rg-msid}
+
+![Radius of gyration $R_g$ and MSID (backbone $R^2(s)/s$ at $s=16$, $32$ and $64$) versus cumulative timestep for the aim 2 architectures and the linear control, block-averaged over 100k-step blocks. Points are means across replicas and shaded bands show $\pm1$ standard deviation across replicas.](figures/relaxation_aim2_rg_msid_block100k.png){#fig-aim2-rg-msid}
+
+# Appendix B: Weissenberg number calculation
+
+The chain relaxation time was estimated from the autocorrelation of the backbone end-to-end vector $\mathbf{R}$, which connects the two terminal beads of each backbone. Coordinates were unwrapped with their periodic image flags, and the autocorrelation
+
+$$
+C(t) = \frac{\langle \mathbf{R}(t_0+t)\cdot\mathbf{R}(t_0)\rangle}{\langle R^2\rangle}
+$$
+
+was averaged over all chains and all pairs of time origins. A single exponential, $C(t)=\exp(-t/\tau)$, was then fitted to $\ln C$ with the intercept fixed at $C(0)=1$. The Weissenberg number follows as $Wi=\dot{\epsilon}\tau$. The fit used re-equilibration trajectories of 256-chain melts at 500 K, with snapshots saved every 13.25 ns over 26.5 ns. For the linear control, $C(t)$ fell only to 0.72 by 26.5 ns, which gives $\tau\approx72$ ns and $Wi\approx107$. For the melt with four 24-bead arms, $C(t)$ fell to 0.50, which gives $\tau\approx35$ ns and $Wi\approx52$. Both trajectories are shorter than the fitted $\tau$, and three frames cannot resolve the shape of the decay, so these values are order-of-magnitude estimates. Running longer equilibrations is certainly at the top of the list of future work for this project (as it would strengthen both Appendix A and Appendix B). They still place every run well above $Wi=1$.
+
+# Appendix C: CPU hours
+
+Note: if you feed this pdf into an AI it will raise an issue that in the footnote I say a different number of CPU hours than in the table below. The allocated CPU hours are different than the actual spent CPU hours. Allocated CPU-hours measure how long Caviness reserved the CPUs for my jobs, while actual CPU-hours measure how much time those CPUs spent executing the jobs.
+
+| Campaign                                       | Allocated CPU-hours |
+|:-----------------------------------------------|--------------------:|
+| Branching relaxation and shear follow-up       |            3,200.11 |
+| UEF size and replicate checks                  |              951.26 |
+| Initial branching relaxation and shear         |              406.62 |
+| Final shear                                    |              357.97 |
+| Final uniaxial extension                       |              351.96 |
+| Early pilots and UEF validation                |              208.90 |
+| **Total**                                      |        **5,476.82** |
+
+: Allocated CPU-hours for the CG4 project on Caviness from October 25 through November 26, 2026. {#tbl-cg4-caviness-cpu-hours}
+
+At roughly 10 ¢ per CPU hour, this is about \$550!
+
+[^1]: Though, who knows! Maybe in the near future machine learned force fields (MLFFs) and machine learned interatomic potentials (MLIPs) will allow simulations to have the best of both worlds.
+
+[^2]: In total this project used 5,438.7 CPU hours!

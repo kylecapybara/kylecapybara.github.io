@@ -1,0 +1,121 @@
+\usepackage{textcomp}
+\usepackage{graphicx} 
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{chemfig}
+\usepackage[version=4]{mhchem}
+\setchemfig{bond offset=2pt, atom sep=2.3em}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{wrapfig}
+\usepackage{multirow}
+\usepackage{threeparttable}
+\usepackage{subcaption}  % add to preamble
+\usepackage{mathtools}
+\usepackage{siunitx}
+\usepackage{microtype}
+
+
+
+% setting up shiz for citations. use \cite{} 
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!80!black,
+  citecolor=blue!80!black,
+  urlcolor=blue!80!black
+]{hyperref}
+\usepackage[style=chem-acs, autocite=superscript]{biblatex}
+\addbibresource{references.bib}
+\ExecuteBibliographyOptions{doi=true}
+\usepackage{cleveref}
+\setcounter{tocdepth}{2}
+\let\cite\autocite
+
+%%%%%%%%%% clever setup
+% Fully spelled out, lowercase
+\crefname{figure}{figure}{figures}
+\crefname{table}{table}{tables}
+\crefname{section}{section}{sections}
+\crefname{equation}{equation}{equations}
+
+% No parentheses for equations
+\creflabelformat{equation}{#2#1#3}
+
+% Uniform style
+\crefformat{figure}{#2Figure~#1#3}
+\crefformat{table}{#2Table~#1#3}
+\crefformat{section}{#2Section~#1#3}
+\crefformat{equation}{#2Equation~#1#3}
+
+\Crefformat{figure}{#2Figure~#1#3}
+\Crefformat{table}{#2Table~#1#3}
+\Crefformat{section}{#2Section~#1#3}
+\Crefformat{equation}{#2Equation~#1#3}
+%%%%%%%%%%
+
+
+% changing TOC to have smaller "contents" word
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+
+
+
+\usepackage{caption} \captionsetup{justification=raggedright,singlelinecheck=false} \setlength{\captionmargin}{0pt}
+
+\usepackage{etoolbox}
+
+\pretocmd{\appendix}{
+  \crefname{section}{appendix}{appendices}
+  \crefname{subsection}{appendix}{appendices}
+  \crefname{subsubsection}{appendix}{appendices}
+
+  \Crefname{section}{Appendix}{Appendices}
+  \Crefname{subsection}{Appendix}{Appendices}
+  \Crefname{subsubsection}{Appendix}{Appendices}
+}{}{}
+
+% Define a real "appendix" type
+\crefname{appendix}{appendix}{appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+\crefformat{appendix}{#2Appendix~#1#3}
+\Crefformat{appendix}{#2Appendix~#1#3}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}{outputs/}}
+
+% space between paragraphs
+\usepackage{parskip}
+
+
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+
+% Define custom colors for the AI statement box
+\definecolor{aiAccent}{HTML}{2B5B84} % Deep slate blue
+\definecolor{aiBg}{HTML}{F4F7FA}     % Very soft blue-gray tint
+
+% Define the reusable AI statement environment
+\newtcolorbox{aistatement}[1][AI Use Statement]{
+  enhanced,
+  breakable,
+  colback=aiBg,
+  colframe=aiBg,
+  borderline west={3pt}{0pt}{aiAccent},
+  arc=2pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  title={#1},
+  fonttitle=\bfseries\sffamily\color{aiAccent},
+  colbacktitle=aiBg,
+  attach title to upper={\par\vspace{4pt}},
+  before skip=12pt,
+  after skip=12pt
+}
+
+\renewcommand{\thefootnote}{\textcolor{red}{\textbf{\arabic{footnote}}}}
