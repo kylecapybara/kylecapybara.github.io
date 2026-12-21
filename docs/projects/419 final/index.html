@@ -208,12 +208,14 @@ window.Quarto = {
   <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research Questions</a></li>
   <li><a href="#models-and-pretrained-weights" id="toc-models-and-pretrained-weights" class="nav-link" data-scroll-target="#models-and-pretrained-weights">Models and Pretrained Weights</a></li>
   <li><a href="#svd-compression" id="toc-svd-compression" class="nav-link" data-scroll-target="#svd-compression">SVD Compression</a></li>
+  <li><a href="#spectral-energy-analysis" id="toc-spectral-energy-analysis" class="nav-link" data-scroll-target="#spectral-energy-analysis">Spectral Energy Analysis</a></li>
   <li><a href="#layer-sensitivity-analysis" id="toc-layer-sensitivity-analysis" class="nav-link" data-scroll-target="#layer-sensitivity-analysis">Layer Sensitivity Analysis</a></li>
   <li><a href="#feature-visualization" id="toc-feature-visualization" class="nav-link" data-scroll-target="#feature-visualization">Feature Visualization</a></li>
   </ul></li>
   <li><a href="#results-discussion" id="toc-results-discussion" class="nav-link" data-scroll-target="#results-discussion">Results &amp; Discussion</a>
   <ul class="collapse">
   <li><a href="#global-compression" id="toc-global-compression" class="nav-link" data-scroll-target="#global-compression">Global Compression</a></li>
+  <li><a href="#sec-spectral-energy" id="toc-sec-spectral-energy" class="nav-link" data-scroll-target="#sec-spectral-energy">Spectral Energy and Classification Accuracy</a></li>
   <li><a href="#individual-layer-compression" id="toc-individual-layer-compression" class="nav-link" data-scroll-target="#individual-layer-compression">Individual Layer Compression</a></li>
   <li><a href="#feature-visualization-1" id="toc-feature-visualization-1" class="nav-link" data-scroll-target="#feature-visualization-1">Feature Visualization</a></li>
   </ul></li>
@@ -269,11 +271,11 @@ window.Quarto = {
 <p><a href="https://github.com/kylecapybara/math419" class="view-source"><i class="bi bi-github"></i> View source</a></p>
 <section id="abstract" class="level1">
 <h1>Abstract</h1>
-<p>I investigate SVD weight compression applied to VGG-16 and ResNet-18, examining how low-rank approximation affects classification accuracy and internal feature representations. Compressing all layers simultaneously at rank ratio r = 0.5, VGG-16 retains over 60% Top-1 accuracy while ResNet-18 collapses to roughly 13%, indicating substantially greater redundancy in VGG-16’s large fully-connected layers. Layer-wise sensitivity analysis reveals ResNet-18 is more uniformly sensitive to compression, with extra sensitivity in early convolutional layers. Feature visualizations show moderate compression (r = 0.9) preserves semantic patterns in both architectures, while aggressive compression (r = 0.2) disrupts ResNet-18’s representations far more severely than VGG. These results are consistent with the hypothesis that architectures with concentrated parameterization (e.g., large fully-connected layers) show greater tolerance to low-rank approximation than those with distributed representations.</p>
+<p>I investigate SVD weight compression applied to VGG-16 and ResNet-18, examining how low-rank approximation affects classification accuracy and internal feature representations, and whether the spectral energy each network retains explains the difference between them. Compressing all eligible layers simultaneously at rank ratio r = 0.5, VGG-16 retains over 60% Top-1 accuracy while ResNet-18 collapses to roughly 13%. Spectral energy does not appear to explain this gap, as the median layer retains about 84% of its energy in both models at this rank ratio. Layer-wise sensitivity analysis reveals ResNet-18 is more uniformly sensitive to compression, with extra sensitivity in early convolutional layers. Feature visualizations of selected neurons show moderate compression (r = 0.9) largely preserves their patterns in both architectures, while aggressive compression (r = 0.2) visibly disrupts ResNet-18’s patterns more than VGG-16’s. Redundancy in VGG-16’s large fully-connected layers, differences in how error propagates through each network, and sensitivity to particular input directions remain hypotheses for why VGG-16 tolerates this truncation better.</p>
 </section>
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
-<p>Deep neural networks have achieved human-level performance across a wide range of computer vision tasks <span class="citation" data-cites="krizhevsky_imagenet_2012 szegedy_going_2014 chollet_xception_2016 howard_mobilenets_2017 sandler_mobilenetv2_2018 zoph_learning_2017 tan_efficientnet_2019 al_husaini_thermalbased_2022"><a href="#ref-krizhevsky_imagenet_2012" role="doc-biblioref">[1]</a>, <a href="#ref-szegedy_going_2014" role="doc-biblioref">[2]</a>, <a href="#ref-chollet_xception_2016" role="doc-biblioref">[3]</a>, <a href="#ref-howard_mobilenets_2017" role="doc-biblioref">[4]</a>, <a href="#ref-sandler_mobilenetv2_2018" role="doc-biblioref">[5]</a>, <a href="#ref-zoph_learning_2017" role="doc-biblioref">[6]</a>, <a href="#ref-tan_efficientnet_2019" role="doc-biblioref">[7]</a>, <a href="#ref-al_husaini_thermalbased_2022" role="doc-biblioref">[8]</a></span>. This success has come at a cost: modern architectures contain millions or billions of parameters, making deployment on resource-constrained hardware challenging. Can one reduce the complexity of these models without substantially sacrificing their performance? One mathematically principled answer is <em>weight compression via Singular Value Decomposition (SVD)</em>, which exploits the idea that learned weight matrices are often approximately low-rank. In this work, I investigate how SVD-based compression affects both the predictive performance and feature visualization of two convolutional neural network architectures: VGG-16 and ResNet-18. Rather than proposing a new compression method, this work examines how architectural differences between VGG-16 and ResNet-18 manifest under SVD compression.</p>
+<p>Deep neural networks have achieved human-level performance across a wide range of computer vision tasks <span class="citation" data-cites="krizhevsky_imagenet_2012 szegedy_going_2014 chollet_xception_2016 howard_mobilenets_2017 sandler_mobilenetv2_2018 zoph_learning_2017 tan_efficientnet_2019 al_husaini_thermalbased_2022"><a href="#ref-krizhevsky_imagenet_2012" role="doc-biblioref">[1]</a>, <a href="#ref-szegedy_going_2014" role="doc-biblioref">[2]</a>, <a href="#ref-chollet_xception_2016" role="doc-biblioref">[3]</a>, <a href="#ref-howard_mobilenets_2017" role="doc-biblioref">[4]</a>, <a href="#ref-sandler_mobilenetv2_2018" role="doc-biblioref">[5]</a>, <a href="#ref-zoph_learning_2017" role="doc-biblioref">[6]</a>, <a href="#ref-tan_efficientnet_2019" role="doc-biblioref">[7]</a>, <a href="#ref-al_husaini_thermalbased_2022" role="doc-biblioref">[8]</a></span>. This success has come at a cost: modern architectures contain millions or billions of parameters, making deployment on resource-constrained hardware challenging. Can one reduce the complexity of these models without substantially sacrificing their performance? One mathematically principled answer is <em>weight compression via Singular Value Decomposition (SVD)</em>, which exploits the idea that learned weight matrices are often approximately low-rank. In this work, I investigate how SVD-based compression affects both the predictive performance and feature visualization of two convolutional neural network architectures: VGG-16 and ResNet-18. Rather than proposing a new compression method, this work examines how architectural differences between VGG-16 and ResNet-18 manifest under SVD compression. In particular, I ask whether VGG-16 retains more of its weight matrices’ spectral energy when truncated, and whether that explains why its accuracy falls less than ResNet-18’s.</p>
 </section>
 <section id="methods" class="level1">
 <h1>Methods</h1>
@@ -298,12 +300,12 @@ Figure&nbsp;1: Truncated SVD approximation of a grayscale image at increasing ra
 </figcaption>
 </figure>
 </div>
-<p>In the context of neural networks, replacing a weight matrix <span class="math inline">\(A\)</span> with its rank-<span class="math inline">\(k\)</span> approximation <span class="math inline">\(A_k = U_k \Sigma_k V_k^\top\)</span> can be interpreted as decomposing a single linear layer into two successive linear layers with weight matrices <span class="math inline">\(U_k \Sigma_k \in \mathbb{R}^{m \times k}\)</span> and <span class="math inline">\(V_k^\top \in \mathbb{R}^{k \times n}\)</span>. This reduces the parameter count from <span class="math inline">\(m \cdot n\)</span> to <span class="math inline">\(k\cdot(m + n)\)</span>, which is advantageous when <span class="math inline">\(k \ll \text{rank}(A)\)</span>. For convolutional layers, whose weights form a 4-dimensional tensor of shape <span class="math inline">\((C_\text{out}, C_\text{in}, k_H, k_W)\)</span>, following <span class="citation" data-cites="denton_exploiting_2014"><a href="#ref-denton_exploiting_2014" role="doc-biblioref">[11]</a></span>, I first reshape the tensor into a matrix of shape <span class="math inline">\((C_\text{out}, C_\text{in} \cdot k_H \cdot k_W)\)</span> before applying the truncated SVD, then decompose the original convolution into two successive convolutions with reduced rank.</p>
+<p>In the context of neural networks, replacing a weight matrix <span class="math inline">\(A\)</span> with its rank-<span class="math inline">\(k\)</span> approximation <span class="math inline">\(A_k = U_k \Sigma_k V_k^\top\)</span> can be interpreted as decomposing a single linear layer into two successive linear layers with weight matrices <span class="math inline">\(U_k \Sigma_k \in \mathbb{R}^{m \times k}\)</span> and <span class="math inline">\(V_k^\top \in \mathbb{R}^{k \times n}\)</span>. Storing these two factors in place of <span class="math inline">\(A\)</span> would reduce the parameter count from <span class="math inline">\(m \cdot n\)</span> to <span class="math inline">\(k\cdot(m + n)\)</span>, which is advantageous when <span class="math inline">\(k &lt; mn / (m + n)\)</span>. For convolutional layers, whose weights form a 4-dimensional tensor of shape <span class="math inline">\((C_\text{out}, C_\text{in}, k_H, k_W)\)</span>, following <span class="citation" data-cites="denton_exploiting_2014"><a href="#ref-denton_exploiting_2014" role="doc-biblioref">[11]</a></span>, I first reshape the tensor into a matrix of shape <span class="math inline">\((C_\text{out}, C_\text{in} \cdot k_H \cdot k_W)\)</span> before applying the truncated SVD, then reshape the result back to the original kernel shape. In principle, the original convolution could also be decomposed into two successive convolutions with reduced rank.</p>
 </section>
 <section id="vgg-16" class="level2">
 <h2 class="anchored" data-anchor-id="vgg-16">VGG-16</h2>
 <p>VGG-16 <span class="citation" data-cites="simonyan_very_2014"><a href="#ref-simonyan_very_2014" role="doc-biblioref">[12]</a></span> is a deep convolutional neural network introduced as part of the VGGNet family, which demonstrated network depth using small (<span class="math inline">\(3 \times 3\)</span>) convolutional filters may show strong performance on large-scale image recognition. The architecture consists of 13 convolutional layers organized into five blocks of increasing channel depth (64, 128, 256, 512, 512), each followed by ReLU activations and max-pooling, and three fully-connected layers at the end. This architecture is shown in <a href="#fig-architectures" class="quarto-xref">Figure&nbsp;5</a>.</p>
-<p>VGG-16 contains 138.4 million parameters, the vast majority of which reside in the fully-connected (FC) layers: the two <span class="math inline">\(4096 \times 4096\)</span> matrices alone account for roughly 67 million parameters, nearly half the total. This concentration of parameters in a small number of large FC layers makes VGG-16 a natural candidate for truncated SVD compression. Just as a rank-<span class="math inline">\(k\)</span> approximation of a natural image retains perceptual fidelity at a fraction of the storage cost (<a href="#fig-svd" class="quarto-xref">Figure&nbsp;1</a>), one might hope a rank-<span class="math inline">\(k\)</span> approximation of a large FC weight matrix retains predictive fidelity at a fraction of the parameter cost.</p>
+<p>VGG-16 contains 138.4 million parameters, the vast majority of which reside in the fully-connected (FC) layers: the weight matrices of the two hidden layers, <span class="math inline">\(4096 \times 25088\)</span> and <span class="math inline">\(4096 \times 4096\)</span>, alone account for about 119.5 million weights, roughly 86% of the total. This concentration of parameters in a small number of large FC layers makes VGG-16 a natural candidate for truncated SVD compression. Just as a rank-<span class="math inline">\(k\)</span> approximation of a natural image retains perceptual fidelity at a fraction of the storage cost (<a href="#fig-svd" class="quarto-xref">Figure&nbsp;1</a>), one might hope a rank-<span class="math inline">\(k\)</span> approximation of a large FC weight matrix retains predictive fidelity at a fraction of the parameter cost.</p>
 </section>
 <section id="resnet-18" class="level2">
 <h2 class="anchored" data-anchor-id="resnet-18">ResNet-18</h2>
@@ -318,7 +320,8 @@ Figure&nbsp;1: Truncated SVD approximation of a grayscale image at increasing ra
 <h2 class="anchored" data-anchor-id="research-questions">Research Questions</h2>
 <ol type="1">
 <li><strong>Layer sensitivity:</strong> Which layers, when compressed individually, cause the greatest degradation in classification accuracy? Does this sensitivity profile differ between the two architectures? Do ResNet-18’s skip connections make its conv layers more or less sensitive to SVD compression than VGG-16’s conv layers?</li>
-<li><strong>Global compression:</strong> When all layers are compressed simultaneously at a fixed rank ratio <span class="math inline">\(r = k / \text{rank}(A)\)</span>, how does the accuracy degrade?</li>
+<li><strong>Global compression:</strong> When all eligible layers are compressed simultaneously at a fixed rank ratio <span class="math inline">\(r\)</span>, the target fraction of each layer’s maximum possible rank, how does the accuracy degrade?</li>
+<li><strong>Spectral energy:</strong> Does VGG-16 retain more spectral energy under rank truncation, and does that explain why its accuracy falls less than ResNet-18’s?</li>
 <li><strong>Representational fidelity:</strong> Do the internal representations learned by compressed networks remain semantically coherent?</li>
 </ol>
 </section>
@@ -328,11 +331,28 @@ Figure&nbsp;1: Truncated SVD approximation of a grayscale image at increasing ra
 </section>
 <section id="svd-compression" class="level2">
 <h2 class="anchored" data-anchor-id="svd-compression">SVD Compression</h2>
-<p>Truncated SVD compression was applied to all fully-connected and convolutional layers as described in <a href="#sec-svd" class="quarto-xref">Section&nbsp;3.1</a>. Bias vectors were left uncompressed in all cases. Compression was controlled by a single rank ratio <span class="math inline">\(r \in (0, 1]\)</span>, where <span class="math inline">\(r = 1\)</span> recovers the original weight matrix exactly. No fine-tuning (like additional training) was performed after compression; results reflect the immediate effect of low-rank approximation without recovery.</p>
+<p>Truncated SVD compression was applied to all eligible layers as described in <a href="#sec-svd" class="quarto-xref">Section&nbsp;3.1</a>. A layer is eligible if it is convolutional or fully-connected, except for the final classifier in each network. Bias vectors were left uncompressed in all cases. Compression was controlled by a single rank ratio <span class="math inline">\(r \in (0, 1]\)</span>, the target fraction of the maximum possible rank <span class="math inline">\(\min(m, n)\)</span>, where <span class="math inline">\(r = 1\)</span> recovers the original weight matrix exactly. After truncation, the factors were multiplied back into a dense weight tensor of the original shape. The compressed models therefore have the same number of parameters as the originals, and the storage savings described in <a href="#sec-svd" class="quarto-xref">Section&nbsp;3.1</a> are theoretical. I did not measure a reduction in parameters, FLOPs, or runtime. No fine-tuning (like additional training) was performed after compression; results reflect the immediate effect of low-rank approximation without recovery.</p>
+</section>
+<section id="spectral-energy-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="spectral-energy-analysis">Spectral Energy Analysis</h2>
+<p>To measure how much of each weight matrix survives truncation, I calculated the <em>spectral energy</em> retained by its truncated SVD. For a layer’s weight matrix <span class="math inline">\(A \in \mathbb{R}^{m \times n}\)</span> with singular values in descending order, the maximum possible rank <span class="math inline">\(d\)</span> and the truncated rank <span class="math inline">\(k\)</span> at rank ratio <span class="math inline">\(r\)</span> are</p>
+<p><span class="math display">\[
+d = \min(m, n), \quad k = \max(1, \lfloor r d \rfloor)
+\]</span></p>
+<p>and the spectral energy retained at rank <span class="math inline">\(k\)</span> is</p>
+<p><span class="math display">\[
+E(k) = \frac{\sum_{i=1}^{k} \sigma_i^2}{\sum_{i=1}^{d} \sigma_i^2}
+\]</span></p>
+<p><span class="math inline">\(E(k)\)</span> is the fraction of the squared Frobenius norm of <span class="math inline">\(A\)</span> preserved by truncation. It also gives the relative error of the approximation,</p>
+<p><span class="math display">\[
+\frac{\|A - A_k\|_F}{\|A\|_F} = \sqrt{1 - E(k)}
+\]</span></p>
+<p>For a target energy <span class="math inline">\(q\)</span>, the required rank fraction is the smallest <span class="math inline">\(k/d\)</span> with <span class="math inline">\(E(k) \geq q\)</span>. I used <span class="math inline">\(q = 0.95\)</span> and <span class="math inline">\(q = 0.99\)</span>. Each quantity was summarized by its unweighted median across the eligible layers of each model, so every layer counts once regardless of its size.</p>
+<p>This analysis used the original pretrained weights (the ImageNet-1K V1 checkpoints from <code>torchvision</code>), with convolutional kernels reshaped to <span class="math inline">\((C_\text{out}, C_\text{in} \cdot k_H \cdot k_W)\)</span> as before. The squared singular values were obtained from the eigenvalues of the smaller of <span class="math inline">\(AA^\top\)</span> and <span class="math inline">\(A^\top A\)</span> in double precision. For VGG-16, this covers the 13 convolutional layers and two hidden fully-connected layers. For ResNet-18, it covers 20 convolutional layers, including the projection shortcuts. The final classifiers, biases, and normalization parameters were excluded.</p>
 </section>
 <section id="layer-sensitivity-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="layer-sensitivity-analysis">Layer Sensitivity Analysis</h2>
-<p>To identify which layers are most sensitive to SVD compression (perhaps which layers are least approximately low rank), each compressible layer was compressed individually at <span class="math inline">\(r = 0.2\)</span> while all other layers were left intact. The drop in Top-1 accuracy relative to the uncompressed baseline was recorded as a sensitivity score for that layer. This was repeated for every compressible layer in both VGG-16 and ResNet-18.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>To identify which layers are most sensitive to SVD compression, each compressible layer was compressed individually at <span class="math inline">\(r = 0.2\)</span> while all other layers were left intact. The drop in Top-1 accuracy relative to the uncompressed baseline was recorded as a sensitivity score for that layer. This was repeated for every compressible layer in both VGG-16 and ResNet-18.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 </section>
 <section id="feature-visualization" class="level2">
 <h2 class="anchored" data-anchor-id="feature-visualization">Feature Visualization</h2>
@@ -347,7 +367,7 @@ Figure&nbsp;1: Truncated SVD approximation of a grayscale image at increasing ra
 <h1>Results &amp; Discussion</h1>
 <section id="global-compression" class="level2">
 <h2 class="anchored" data-anchor-id="global-compression">Global Compression</h2>
-<p>To examine the overall sensitivity of each model to truncated SVD, all layers were simultaneously compressed to the same rank ratio <span class="math inline">\(r \in \{0.2, 0.5, 0.9\}\)</span>. Top-1 and Top-5 accuracy were evaluated on the full 50,000-image ImageNet validation set using the refined labels from <span class="citation" data-cites="beyer_are_2020"><a href="#ref-beyer_are_2020" role="doc-biblioref">[16]</a></span>. Results are presented in <a href="#tbl-global" class="quarto-xref">Table&nbsp;1</a>.</p>
+<p>To examine the overall sensitivity of each model to truncated SVD, all eligible layers were simultaneously compressed to the same rank ratio <span class="math inline">\(r \in \{0.2, 0.5, 0.9\}\)</span>. Top-1 and Top-5 accuracy were evaluated on the full 50,000-image ImageNet validation set using the refined labels from <span class="citation" data-cites="beyer_are_2020"><a href="#ref-beyer_are_2020" role="doc-biblioref">[16]</a></span>. Results are presented in <a href="#tbl-global" class="quarto-xref">Table&nbsp;1</a>.</p>
 <div id="tbl-global" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-global-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -417,7 +437,78 @@ Table&nbsp;1: Global compression performance for each model at different rank ra
 </div>
 </figure>
 </div>
-<p>VGG-16 demonstrates significantly greater robustness to global low-rank compression than ResNet-18. At <span class="math inline">\(r=0.5\)</span>, VGG-16 retains over 60% Top-1 accuracy, whereas ResNet-18 collapses to approximately 13%. Even at the aggressive compression level of <span class="math inline">\(r=0.2\)</span>, VGG-16 maintains marginally higher performance. Both models remain relatively robust at mild compression (<span class="math inline">\(r=0.9\)</span>), with only modest degradation from their uncompressed baselines. These results suggest VGG-16 possesses substantially more representational redundancy across its parameters, particularly in its large fully-connected layers, compared to the more compact and optimized ResNet-18 architecture.</p>
+<p>VGG-16 demonstrates significantly greater robustness to global low-rank compression than ResNet-18. At <span class="math inline">\(r=0.5\)</span>, VGG-16 retains over 60% Top-1 accuracy, whereas ResNet-18 collapses to approximately 13%. Even at the aggressive compression level of <span class="math inline">\(r=0.2\)</span>, VGG-16 maintains marginally higher performance. Both models remain relatively robust at mild compression (<span class="math inline">\(r=0.9\)</span>), with only modest degradation from their uncompressed baselines. One possible explanation for this difference is VGG-16 has more redundancy across its parameters, particularly in its large fully-connected layers, compared to the more compact ResNet-18 architecture. If this redundancy meant its weights were closer to low rank, VGG-16 should also retain more spectral energy than ResNet-18 at the same rank ratio.</p>
+</section>
+<section id="sec-spectral-energy" class="level2">
+<h2 class="anchored" data-anchor-id="sec-spectral-energy">Spectral Energy and Classification Accuracy</h2>
+<p>To test this, I compared the spectral energy retained by the layers of each model with the accuracy results in <a href="#tbl-global" class="quarto-xref">Table&nbsp;1</a>. Results are presented in <a href="#tbl-spectral-energy" class="quarto-xref">Table&nbsp;2</a>, and the values for each individual layer are available <a href="Layer-rank-comparison.csv" download="">as a CSV file</a>.</p>
+<div id="tbl-spectral-energy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-spectral-energy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Truncated SVD of pretrained weights and ImageNet classification performance. Accuracy uses the refined labels from <span class="citation" data-cites="beyer_are_2020"><a href="#ref-beyer_are_2020" role="doc-biblioref">[16]</a></span>. Spectral statistics are medians across the layers analyzed in each model.
+</figcaption>
+<div aria-describedby="tbl-spectral-energy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 73%">
+<col style="width: 12%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric</th>
+<th style="text-align: right;">VGG-16</th>
+<th style="text-align: right;">ResNet-18</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Layers analyzed</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Baseline top-1 accuracy</td>
+<td style="text-align: right;">79.029%</td>
+<td style="text-align: right;">77.291%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Top-1 accuracy at <span class="math inline">\(r=0.5\)</span></td>
+<td style="text-align: right;">60.849%</td>
+<td style="text-align: right;">12.872%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Top-1 accuracy loss at <span class="math inline">\(r=0.5\)</span> (percentage points)</td>
+<td style="text-align: right;">18.180</td>
+<td style="text-align: right;">64.419</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Median spectral energy retained at <span class="math inline">\(r=0.5\)</span></td>
+<td style="text-align: right;">84.12%</td>
+<td style="text-align: right;">84.36%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Median relative Frobenius error at <span class="math inline">\(r=0.5\)</span></td>
+<td style="text-align: right;">39.85%</td>
+<td style="text-align: right;">39.54%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Median fraction of maximum rank needed for 95% energy</td>
+<td style="text-align: right;">76.71%</td>
+<td style="text-align: right;">75.00%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Median fraction of maximum rank needed for 99% energy</td>
+<td style="text-align: right;">93.75%</td>
+<td style="text-align: right;">92.77%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>At <span class="math inline">\(r=0.5\)</span>, the two models retained nearly the same spectral energy. Yet VGG-16 lost 18.2 percentage points of Top-1 accuracy, while ResNet-18 lost 64.4. VGG-16 also did not need a smaller fraction of its maximum rank to reach 95% or 99% energy. The fraction of spectral energy retained in a typical layer therefore gives little indication of the accuracy gap in this experiment.</p>
+<p>The median does hide differences between layers. At <span class="math inline">\(r=0.5\)</span>, VGG-16’s first hidden fully-connected layer retained 85.1% of its spectral energy, close to the median, while the second retained 95.1%. These medians alone do not say whether VGG-16 is intrinsically lower rank or whether its fully-connected layers caused the difference in accuracy. The gap could also come from how error propagates through each network, or from ResNet-18 being more sensitive to the particular input directions removed by truncation. To test whether these directions matter for classification, a follow-up could measure how much each layer’s outputs change on the same validation images.</p>
 </section>
 <section id="individual-layer-compression" class="level2">
 <h2 class="anchored" data-anchor-id="individual-layer-compression">Individual Layer Compression</h2>
@@ -443,7 +534,7 @@ Figure&nbsp;3: Layer sensitivity for ResNet-18 <span class="citation" data-cites
 </figure>
 </div>
 <p>Comparing <a href="#fig-vgg-sens" class="quarto-xref">Figure&nbsp;2</a> and <a href="#fig-resnet-sens" class="quarto-xref">Figure&nbsp;3</a>, as they have the same y-axis limits, it is clear ResNet-18 is overall more sensitive to truncated SVD. The sensitivity for ResNet seems to be much higher before layer 8 and more tame afterwards. Interestingly, layer 8 is a down sampling layer. The most sensitive layer, the 4th layer, is a 2D convolution layer with a <span class="math inline">\(3 \times 3\)</span> kernel and stride of 1. It is the exact same layer type as the second layer, but nearly 4 times more sensitive to truncated SVD compression.</p>
-<p>In contrast, VGG-16 shows lower overall sensitivity across most layers, with fewer extreme drops in accuracy. This suggests VGG-16 contains more redundancy in its weights, making it more tolerant to low-rank approximations. While some layers in VGG-16 still exhibit notable sensitivity, like the 4th layer, the magnitude of the accuracy drops is generally smaller than those observed in ResNet-18.</p>
+<p>In contrast, VGG-16 shows lower overall sensitivity across most layers, with fewer extreme drops in accuracy. This could mean VGG-16 contains more redundancy in its weights, but the similar medians in <a href="#tbl-spectral-energy" class="quarto-xref">Table&nbsp;2</a> do not show its weights are closer to low rank, so this remains a hypothesis. The error from compressing a single layer may also propagate differently through each network. While some layers in VGG-16 still exhibit notable sensitivity, like the 4th layer, the magnitude of the accuracy drops is generally smaller than those observed in ResNet-18.</p>
 </section>
 <section id="feature-visualization-1" class="level2">
 <h2 class="anchored" data-anchor-id="feature-visualization-1">Feature Visualization</h2>
@@ -464,8 +555,8 @@ Figure&nbsp;4: Feature visualizations by neuron activation optimization for vari
 </section>
 <section id="conclusion" class="level1">
 <h1>Conclusion</h1>
-<p>This work investigated the effectiveness of truncated SVD for compressing VGG-16 and ResNet-18, studying both predictive performance and the preservation of internal representations. I found VGG-16 is more robust to both global and layer-wise low-rank compression than ResNet-18, likely due to the high redundancy present in its large fully-connected layers. ResNet-18, despite having far fewer parameters, proved more sensitive overall, highlighting important architectural differences in how redundancy is distributed.</p>
-<p>Feature visualizations via activation maximization further revealed that moderate compression (<span class="math inline">\(r=0.9\)</span>) largely preserves semantic patterns in both networks, while aggressive compression (<span class="math inline">\(r=0.2\)</span>) degrades representations more severely in ResNet-18 than in VGG-16. These results suggest ResNet-18 is less tolerant to low-rank approximation than VGG-16 under this compression setting.</p>
+<p>This work investigated the effectiveness of truncated SVD for compressing VGG-16 and ResNet-18, studying both predictive performance and the preservation of internal representations. I found VGG-16 is more robust to both global and layer-wise low-rank compression than ResNet-18. However, VGG-16 did not retain more spectral energy under truncation. At <span class="math inline">\(r=0.5\)</span>, the median layer retained about 84% of its spectral energy in both models, while Top-1 accuracy fell by 18.2 percentage points for VGG-16 and 64.4 for ResNet-18. The spectral energy retained in a typical layer therefore does not explain why VGG-16’s accuracy falls less. Redundancy in VGG-16’s large fully-connected layers, differences in how error propagates through each network, and sensitivity to particular input directions are all possible explanations, but these experiments cannot separate them.</p>
+<p>For the neurons I visualized via activation maximization, moderate compression (<span class="math inline">\(r=0.9\)</span>) largely preserves the patterns in both networks, while aggressive compression (<span class="math inline">\(r=0.2\)</span>) visibly degrades them more in ResNet-18 than in VGG-16. This comparison is only qualitative, but it agrees with the accuracy results, where ResNet-18 is less tolerant to low-rank approximation than VGG-16 under this compression setting.</p>
 <p>Future work could explore adaptive rank selection per layer or the application of these insights to more recent architectures. While not crucial to these research questions, it would be interesting to see what images from the validation set also activate the neurons explored during feature visualization.</p>
 </section>
 <section id="code" class="level1 unnumbered">
@@ -483,10 +574,10 @@ Figure&nbsp;4: Feature visualizations by neuron activation optimization for vari
 <div id="fig-vgg16-arch" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-vgg16-arch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="figures/vgg16.png" class="lightbox" data-gallery="fig-architectures" title="Figure&nbsp;5&nbsp;(a): VGG-16: 13 convolutional layers organized into five blocks of increasing channel depth, followed by three fully-connected (FC) layers. The two large FC layers (fc6, fc7), each of dimension 4096, account for the majority of the network’s 138 million parameters and are the primary targets of SVD compression."><img src="figures/vgg16.png" class="img-fluid figure-img" data-ref-parent="fig-architectures"></a>
+<a href="figures/vgg16.png" class="lightbox" data-gallery="fig-architectures" title="Figure&nbsp;5&nbsp;(a): VGG-16: 13 convolutional layers organized into five blocks of increasing channel depth, followed by three fully-connected (FC) layers. The two large FC layers (fc6, fc7), with weight matrices of 4096 \times 25088 and 4096 \times 4096, account for the majority of the network’s 138 million parameters."><img src="figures/vgg16.png" class="img-fluid figure-img" data-ref-parent="fig-architectures"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-vgg16-arch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) VGG-16: 13 convolutional layers organized into five blocks of increasing channel depth, followed by three fully-connected (FC) layers. The two large FC layers (fc6, fc7), each of dimension 4096, account for the majority of the network’s 138 million parameters and are the primary targets of SVD compression.
+(a) VGG-16: 13 convolutional layers organized into five blocks of increasing channel depth, followed by three fully-connected (FC) layers. The two large FC layers (fc6, fc7), with weight matrices of <span class="math inline">\(4096 \times 25088\)</span> and <span class="math inline">\(4096 \times 4096\)</span>, account for the majority of the network’s 138 million parameters.
 </figcaption>
 </figure>
 </div>
@@ -515,11 +606,11 @@ Figure&nbsp;5: Architecture diagrams of the two models investigated in this work
 </section>
 <section id="sec-app-validation" class="level1">
 <h1>Appendix II: Full Validation Set Results for Select Layers</h1>
-<p>The first few layers of VGG-16 were individually compressed and the model’s performance evaluated on all 50,000 validation set images. The findings are shown in <a href="#tbl-1k50k" class="quarto-xref">Table&nbsp;2</a>. The results are roughly in agreement with a sample of 1,000 images.</p>
+<p>The first few layers of VGG-16 were individually compressed and the model’s performance evaluated on all 50,000 validation set images. The findings are shown in <a href="#tbl-1k50k" class="quarto-xref">Table&nbsp;3</a>. The results are roughly in agreement with a sample of 1,000 images.</p>
 <div id="tbl-1k50k" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-1k50k-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: Comparison between 1k and 50k samples for top-1 accuracy drop. The trends are captured, and the largest difference is 1.6%.
+Table&nbsp;3: Comparison between 1k and 50k samples for top-1 accuracy drop. The trends are captured, and the largest difference is 1.6%.
 </figcaption>
 <div aria-describedby="tbl-1k50k-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -634,7 +725,7 @@ Table&nbsp;2: Comparison between 1k and 50k samples for top-1 accuracy drop. The
 </div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
-<li id="fn1"><p>The last layer was not compressed, though.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Unlike the global compression, this includes the final classifier, which is the last layer shown for each model.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
